@@ -14,13 +14,25 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('dash');
+    return view('pages.home');
+});
+
+Route::get('/invoices', function () {
+    return view('pages.invoice');
+});
+
+Route::get('/locations', function () {
+    return view('pages.location');
+});
+
+Route::get('/members', function () {
+    return view('pages.member');
 });
 
 Route::get('/login', function () {
-    return view('login')
+    return view('auth.login');
 });
 
 Route::get('/register', function () {
-    return view('register')
+    return view('auth.register');
 });
