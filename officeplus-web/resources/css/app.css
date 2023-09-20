@@ -9,3 +9,11 @@
 .bg-accent {
     background-color: var(--tw-accent);
 }
+
+.text-accent {
+    color: var(--tw-accent);
+}
+
+.ring-accent {
+    --tw-ring-color: var(--tw-accent);
+}

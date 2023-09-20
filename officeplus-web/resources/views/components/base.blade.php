@@ -1,34 +1,27 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+@extends("layouts.app")
 
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+@section("title")
+{{ $title }}
+@stop
 
-        <title>OfficePlus | {{ $title }}</title>
+@section("head")
+<script lang="javascript">
+    const toggleSlideover = () => {
+        document.getElementById('slideover-container').classList.toggle('invisible');
+        document.getElementById('slideover-bg').classList.toggle('opacity-0');
+        document.getElementById('slideover-bg').classList.toggle('opacity-50');
+        document.getElementById('slideover').classList.toggle('translate-x-full');
+    };
+</script>
+@stop
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,600&display=swap" rel="stylesheet" />
-
-        <!-- Favicon -->
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-
-        <!-- Font Awesome -->
-        <script src="https://kit.fontawesome.com/91da3ec797.js" crossorigin="anonymous"></script>
-
-        <!-- Vite Resources -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-
-    <body class="antialiased">
-        <div class="wrapper flex flex-row">
-            <header class="min-h-screen flex-none w-64 shadow-sm">
-                <x-sidebar :active="$current" />
-            </header>
-            <main class="min-h-screen w-full bg-gray-100">
-                {{ $slot }}
-            </main>
-        </div>
-    </body>
-</html>
+@section("body")
+<div class="wrapper flex flex-row">
+    <header class="min-h-screen flex-none w-64 shadow-sm">
+        <x-sidebar :active="$current" />
+    </header>
+    <main class="min-h-screen w-full bg-gray-100">
+        {{ $slot }}
+    </main>
+</div>
+@stop
