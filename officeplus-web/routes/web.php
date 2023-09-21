@@ -25,8 +25,8 @@ Route::get('/locations', function () {
     return view('pages.location');
 });
 
-Route::get('/members', function () {
-    return view('pages.member');
+Route::get('/users', function () {
+    return view('pages.user');
 });
 
 Route::get('/login', function () {

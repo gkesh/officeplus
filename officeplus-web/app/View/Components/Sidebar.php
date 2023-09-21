@@ -41,9 +41,9 @@ class Sidebar extends Component
                 "house-chimney-window",
                 false
             ),
-            "members" => new SidebarItem(
-                "/members",
-                "Members",
+            "users" => new SidebarItem(
+                "/users",
+                "Users",
                 "user-group",
                 false
             ),
