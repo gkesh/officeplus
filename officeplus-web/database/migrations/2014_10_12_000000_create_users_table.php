@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('password');
             $table->enum('type', ['ADMIN', 'STAFF', 'MEMBER']);
             $table->string('profile')->nullable();
-            $table->boolean('status')->default(false);
+            $table->boolean('active')->default(false);
             $table->rememberToken();
             $table->timestamps();
         });

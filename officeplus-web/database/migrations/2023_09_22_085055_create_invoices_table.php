@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('client_id')->references('id')->on('users');
+            $table->foreignId('location_id')->references('id')->on('locations');
+            $table->integer('duration')->nullable(false);
             $table->timestamps();
         });
     }
