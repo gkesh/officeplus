@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('subscriptions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('location_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->integer('duration')->nullable(false);
+            $table->enum('duration_unit', ['HOUR', 'DAY']);
+            $table->boolean('active')->default(true);
             $table->timestamps();
         });
     }
@@ -22,6 +27,11 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::table('invoices', function (Blueprint $table) {
+            $table->dropForeign('invoices_user_id_foreign');
+            $table->dropForeign('invoices_location_id_foreign');
+        });
+
         Schema::dropIfExists('subscriptions');
     }
 };

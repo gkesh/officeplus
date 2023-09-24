@@ -13,6 +13,17 @@ return new class extends Migration
     {
         Schema::create('locations', function (Blueprint $table) {
             $table->id();
+            $table->string('title')->unique();
+            $table->longText('description')->default(null);
+            $table->string('address')->nullable(false);
+            $table->float('latitude')->nullable(false);
+            $table->float('longitude')->nullable(false);
+            $table->enum('type', ['DESK', 'ROOM', 'STORAGE']);
+            $table->boolean('active')->default(true);
+            $table->string('image');
+            $table->enum('state', ['AVAILABLE', 'OCCUPIED', 'MAINTENANCE']);
+            $table->float('rate_hourly')->nullable(true);
+            $table->float('rate_daily')->nullable(true);
             $table->timestamps();
         });
     }

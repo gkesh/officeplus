@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('subscription_id')->constrained()->cascadeOnDelete();
+            $table->boolean('complete')->default(false);
+            $table->string('transaction_code');
+            $table->float('amount')->nullable(false);
+            $table->enum('mode', ['IPAYMU', 'CREDIT', 'DEBIT', 'EMPLOYEE_CREDIT']);
             $table->timestamps();
         });
     }
@@ -22,6 +27,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::table('transactions', function (Blueprint $table) {
+            $table->dropForeign('transactions_subscription_id_foreign');
+        });
+
         Schema::dropIfExists('transactions');
     }
 };
