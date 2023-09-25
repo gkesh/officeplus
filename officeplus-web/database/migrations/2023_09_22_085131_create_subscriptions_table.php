@@ -27,9 +27,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('invoices', function (Blueprint $table) {
-            $table->dropForeign('invoices_user_id_foreign');
-            $table->dropForeign('invoices_location_id_foreign');
+        Schema::table('subscriptions', function (Blueprint $table) {
+            $table->dropForeign('subscriptions_user_id_foreign');
+            $table->dropForeign('subscriptions_location_id_foreign');
         });
 
         Schema::dropIfExists('subscriptions');

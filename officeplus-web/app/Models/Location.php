@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-enum Type: string {
+enum LocationType: string {
     case DESK = 'desk';
     case ROOM = 'room';
     case STORAGE = 'storage';
@@ -37,7 +37,7 @@ class Location extends Model
 
     protected $casts = [
         'active' => 'boolean',
-        'type' => Type::class,
+        'type' => LocationType::class,
         'state' => State::class
     ];
 }
