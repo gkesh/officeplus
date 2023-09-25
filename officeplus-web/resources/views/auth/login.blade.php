@@ -7,7 +7,7 @@
 @section('body')
     <div class="wrapper flex flex-row">
         <section class="backdrop flex-auto w-3/4 max-sm:hidden h-screen overflow-hidden">
-            <img class="h-full w-full" src="{{ Vite::asset('resources/img/login.jpg') }}" alt="Background">
+            <img class="h-full w-auto max-w-fit" src="{{ Vite::asset('resources/img/login.jpg') }}" alt="Background">
         </section>
         <section class="form flex-auto bg-white h-screen w-1/4 max-sm:w-full flex justify-center items-center">
             <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
