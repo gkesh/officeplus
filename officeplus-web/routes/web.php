@@ -15,28 +15,24 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('pages.home');
-});
+})->middleware('auth:web');
 
 Route::get('/invoices', function () {
     return view('pages.invoice');
-});
+})->middleware('auth:web');;
 
 Route::get('/locations', function () {
     return view('pages.location');
-});
+})->middleware('auth:web');;
 
 Route::get('/users', function () {
     return view('pages.user');
-});
+})->middleware('auth:web');;
 
 Route::get('/login', function () {
     return view('auth.login');
-});
+})->name('login');
 
 Route::get('/register', function () {
     return view('auth.register');
-});
-
-Route::post('/', function () {
-    return view('pages.home');
 });

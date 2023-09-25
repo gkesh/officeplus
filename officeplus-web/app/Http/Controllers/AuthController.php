@@ -23,9 +23,9 @@ class AuthController extends Controller
             return response()->json($loginValidator->errors(), 422);
         }
 
-        $userType = User::wherePhone($request->input('phone'))->first()->type;
+        $user = User::wherePhone($request->input('phone'))->first();
 
-        if ($userType->type == UserType::ADMIN) {
+        if ($user->type == UserType::ADMIN && $user->active) {
             return response()->json(['error' => 'Invalid user type, please user member account.'], 401);
         }
 
