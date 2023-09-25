@@ -33,10 +33,10 @@
                                 <div
                                     class="mt-2 flex justify-center rounded-xl p-4 border border-dashed border-gray-900/25 px-6 py-10">
                                     <div class="text-center">
-                                        <h1 class="text-lg"><i class="fa-solid fa-camera-retro"></i></h1>
+                                        <h1 class="text-2xl text-gray-500"><i class="fa-solid fa-camera-retro"></i></h1>
                                         <div class="mt-4 flex text-sm leading-6 text-gray-600">
                                             <label for="image"
-                                                class="relative cursor-pointer rounded-xl bg-white font-semibold text-red-400 focus-within:outline-none focus-within:ring-2 focus-within:ring-red-400 focus-within:ring-offset-2 hover:text-red-400">
+                                                class="relative cursor-pointer rounded-xl bg-white font-semibold text-red-300 focus-within:outline-none hover:text-red-400">
                                                 <span>Upload a file</span>
                                                 <input id="image" name="image" type="file" class="sr-only">
                                             </label>
@@ -46,20 +46,22 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </div>
 
-                    <div class="sm:col-span-3">
-                        <label for="type" class="block text-sm font-semibold leading-6 text-gray-900">Type of
-                            Location</label>
-                        <div class="mt-2">
-                            <select id="type" name="type"
-                                class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:max-w-xs sm:text-sm sm:leading-6"
-                                required>
-                                <option value="DESK">Desk</option>
-                                <option value="STORAGE">Storage</option>
-                                <option value="ROOM">Room</option>
-                            </select>
+                            <div class="sm:col-span-3">
+                                <label for="type" class="block text-sm font-semibold leading-6 text-gray-900">Type of
+                                    Location</label>
+                                <div class="mt-2">
+                                    <select id="type" name="type"
+                                        class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:max-w-xs sm:text-sm sm:leading-6"
+                                        onchange="toggleRateFields()"
+                                        required>
+                                        <option value="-1" selected>Select a type</option>
+                                        <option value="DESK">Desk</option>
+                                        <option value="STORAGE">Storage</option>
+                                        <option value="ROOM">Room</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -84,7 +86,7 @@
                                     class="block text-sm font-semibold leading-6 text-gray-900">Latitude</label>
                                 <div class="mt-2">
                                     <input type="text" name="latitude" id="latitude"
-                                        class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:text-sm sm:leading-6">
+                                        class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:text-sm sm:leading-6" placeholder="1.008802">
                                 </div>
                             </div>
 
@@ -93,42 +95,42 @@
                                     class="block text-sm font-semibold leading-6 text-gray-900">Longitude</label>
                                 <div class="mt-2">
                                     <input type="text" name="longitude" id="longitude"
-                                        class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:text-sm sm:leading-6">
+                                        class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:text-sm sm:leading-6"  placeholder="-0.002002">
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="border-b border-gray-900/10 pb-12">
-                    <h2 class="text-base font-semibold leading-7 text-gray-900">Pricing</h2>
-                    <p class="mt-1 text-sm leading-6 text-gray-600">Let us set the pricing for the location which will
-                        be set in terms of hourly or daily usage. <br><i>All the rates will be in Rupiyah (Rp).</i></p>
+                    <div class="border-b border-gray-900/10 pb-12">
+                        <h2 class="text-base font-semibold leading-7 text-gray-900">Pricing</h2>
+                        <p class="mt-1 text-sm leading-6 text-gray-600">Let us set the pricing for the location which will
+                            be set in terms of hourly or daily usage. <br><i>All the rates will be in Rupiyah (Rp).</i></p>
 
-                    <div class="mt-6 space-y-6">
-                        <div class="sm:col-span-3">
-                            <label for="rate_hourly" class="block text-sm font-semibold leading-6 text-gray-900">Hourly
-                                Rate</label>
-                            <div class="mt-2">
-                                <div
-                                    class="flex rounded-xl p-4 shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-red-400 sm:max-w-md">
-                                    <span
-                                        class="flex select-none items-center px-3 font-semibold text-gray-500 sm:text-sm">Rp.</span>
-                                    <input type="text" name="rate_hourly" id="rate_hourly"
-                                        class="block flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0 sm:text-sm sm:leading-6">
+                        <div class="col-span-full flex flex-row xs:flex-col gap-6 mt-6">
+                            <div id="hourly" class="flex-1">
+                                <label for="rate_hourly" class="block text-sm font-semibold leading-6 text-gray-900">Hourly
+                                    Rate</label>
+                                <div class="mt-2">
+                                    <div
+                                        class="flex rounded-xl p-4 shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-red-400 sm:max-w-md">
+                                        <span
+                                            class="flex select-none items-center px-3 font-semibold text-gray-500 sm:text-sm">Rp.</span>
+                                        <input type="number" name="rate_hourly" id="rate_hourly"
+                                            class="block flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0 sm:text-sm sm:leading-6" placeholder="10000">
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="sm:col-span-3">
-                            <label for="rate_daily" class="block text-sm font-semibold leading-6 text-gray-900">Daily
-                                Rate</label>
-                            <div class="mt-2">
-                                <div
-                                    class="flex rounded-xl p-4 shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-red-400 sm:max-w-md">
-                                    <span
-                                        class="flex select-none items-center px-3 font-semibold text-gray-500 sm:text-sm">Rp.</span>
-                                    <input type="text" name="rate_daily" id="rate_daily"
-                                        class="block flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0 sm:text-sm sm:leading-6">
+                            <div class="flex-1">
+                                <label for="rate_daily" class="block text-sm font-semibold leading-6 text-gray-900">Daily
+                                    Rate</label>
+                                <div class="mt-2">
+                                    <div
+                                        class="flex rounded-xl p-4 shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-red-400 sm:max-w-md">
+                                        <span
+                                            class="flex select-none items-center px-3 font-semibold text-gray-500 sm:text-sm">Rp.</span>
+                                        <input type="number" name="rate_daily" id="rate_daily"
+                                            class="block flex-1 border-0 bg-transparent text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-0 sm:text-sm sm:leading-6" placeholder="200000">
+                                    </div>
                                 </div>
                             </div>
                         </div>

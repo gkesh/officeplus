@@ -4,16 +4,33 @@
 {{ $title }}
 @stop
 
-@section("head")
-<script lang="javascript">
-    const toggleSlideover = () => {
-        document.getElementById('slideover-container').classList.toggle('invisible');
-        document.getElementById('slideover-bg').classList.toggle('opacity-0');
-        document.getElementById('slideover-bg').classList.toggle('opacity-50');
-        document.getElementById('slideover').classList.toggle('translate-x-full');
-    };
-</script>
-@stop
+@if($current == "locations" || $current == "invoices")
+    @section("head")
+    <script lang="javascript">
+        const toggleSlideover = () => {
+            document.getElementById('slideover-container').classList.toggle('invisible');
+            document.getElementById('slideover-bg').classList.toggle('opacity-0');
+            document.getElementById('slideover-bg').classList.toggle('opacity-50');
+            document.getElementById('slideover').classList.toggle('translate-x-full');
+        };
+
+        const toggleRateFields = () => {
+            const type = document.querySelector("#type")?.value;
+            if (!type) return;
+
+            const hourly = document.querySelector("#hourly");
+            if (!hourly) return;
+
+            if (type !== "DESK") {
+                hourly.style.display = "none";
+                return;
+            }
+
+            hourly.style.display = "block";
+        };
+    </script>
+    @stop
+@endif
 
 @section("body")
 <div class="wrapper flex flex-row">
