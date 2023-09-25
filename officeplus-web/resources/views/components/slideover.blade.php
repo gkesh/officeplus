@@ -8,7 +8,7 @@
             <h1 class="text-xl font-bold mb-4">{{ $title }}</h1>
             <p class="italic text-gray-600 leading-5">{{ $subtitle }}</p>
         </div>
-        <div class="slideover-body p-8">
+        <div class="slideover-body overflow-auto max-h-full">
             {{ $slot }}
         </div>
     </div>
