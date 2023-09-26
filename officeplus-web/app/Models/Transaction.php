@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 enum Mode: string {
-    case IPAYMU = 'ipaymu';
-    case CREDIT = 'credit';
-    case DEBIT = 'debit';
-    case EMPLOYEE_CREDIT = 'employee_credit';
+    case IPAYMU = 'IPAYMU';
+    case CREDIT = 'CREDIT';
+    case DEBIT = 'DEBIT';
+    case EMPLOYEE_CREDIT = 'EMPLOYEE_CREDIT';
 }
 
 class Transaction extends Model

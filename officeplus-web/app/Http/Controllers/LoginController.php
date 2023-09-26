@@ -22,7 +22,7 @@ class LoginController extends Controller
     {
         $user = User::wherePhone($request->input('phone'))->first();
 
-        if ($user->type == UserType::ADMIN && $user->active) {
+        if ($user && $user->type == UserType::ADMIN && $user->active) {
             $credentials = $request->validate([
                 'phone' => ['required', 'string', 'min:10'],
                 'password' => ['required'],

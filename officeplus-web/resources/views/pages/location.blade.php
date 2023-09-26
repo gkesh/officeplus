@@ -54,7 +54,7 @@
                                 <div class="mt-2">
                                     <select id="type" name="type"
                                         class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:max-w-xs sm:text-sm sm:leading-6"
-                                        onchange="toggleRateFields()"
+                                        onchange="toggleRateFields(event)"
                                         required>
                                         <option value="-1" selected>Select a type</option>
                                         <option value="DESK">Desk</option>

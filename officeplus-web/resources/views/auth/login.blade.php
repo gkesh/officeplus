@@ -4,6 +4,28 @@
     Login
 @stop
 
+@section('head')
+<script lang="javascript">
+    const togglePasswordVisibility = (event) => {
+        const toggler = event.target;
+        const password = document.querySelector("#password");
+
+        if (!password) return;
+
+        password.type = password.type === "password" ? "text": "password";
+
+        if (toggler && toggler.classList.contains("fa-eye")) {
+            toggler.classList.remove("fa-eye");
+            toggler.classList.add("fa-eye-slash");
+            return;
+        }
+
+        toggler.classList.remove("fa-eye-slash");
+        toggler.classList.add("fa-eye");
+    };
+</script>
+@stop
+
 @section('body')
     <div class="wrapper flex flex-row">
         <section class="backdrop flex-auto w-3/4 max-sm:hidden h-screen overflow-hidden">
@@ -20,17 +42,17 @@
                     <form class="space-y-6" action="{{ route('authenticate') }}" method="POST">
                         @csrf
                         <div>
-                            <label for="phone" class="block text-sm font-medium leading-6 text-gray-900">Phone Number</label>
+                            <label for="phone" class="block text-sm font-semibold leading-6 text-gray-900">Phone Number</label>
                             <div class="mt-2">
                                 <input id="phone" name="phone" type="phone" autocomplete="phone" required class="block w-full rounded-xl border-0 p-4 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent sm:text-sm sm:leading-6">
                             </div>
                         </div>
                         <div>
                             <div class="flex items-center justify-between">
-                                <label for="password" class="block text-sm font-medium leading-6 text-gray-900">Password</label>
-                                {{-- <div class="text-sm">
-                                    <a href="/reset" class="font-semibold text-accent hover:text-gray-950">Forgot password?</a>
-                                </div> --}}
+                                <label for="password" class="block text-sm font-semibold leading-6 text-gray-900">Password</label>
+                                <div class="text-sm mr-2">
+                                    <button type="button" class="bg-transparent border-none font-semibold text-accent hover:text-gray-950"><i onclick="togglePasswordVisibility(event)" class="fa-solid fa-eye"></i></button>
+                                </div>
                             </div>
                             <div class="mt-2">
                                 <input id="password" name="password" type="password" autocomplete="current-password" required class="block w-full rounded-xl border-0 p-4 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent sm:text-sm sm:leading-6">

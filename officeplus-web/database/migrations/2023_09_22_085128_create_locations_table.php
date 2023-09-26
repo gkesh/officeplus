@@ -24,7 +24,8 @@ return new class extends Migration
             $table->enum('state', ['AVAILABLE', 'OCCUPIED', 'MAINTENANCE']);
             $table->float('rate_hourly')->nullable(true);
             $table->float('rate_daily')->nullable(true);
-            $table->timestamps();
+            $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
+            $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
         });
     }
 

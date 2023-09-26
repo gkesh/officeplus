@@ -18,7 +18,8 @@ return new class extends Migration
             $table->integer('duration')->nullable(false);
             $table->enum('duration_unit', ['HOUR', 'DAY']);
             $table->boolean('active')->default(true);
-            $table->timestamps();
+            $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
+            $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));
         });
     }
 

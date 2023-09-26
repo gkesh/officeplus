@@ -3,6 +3,7 @@
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,22 +21,25 @@ Route::get('/', function () {
     return view('pages.home');
 })->middleware('auth:web');
 
-Route::get('/invoices', function () {
-})->middleware('auth:web');
-
-Route::controller(InvoiceController::class)->group(function () {
-    Route::get('/invoices', 'index')->middleware('auth:web');
-    Route::post('/invoices', 'store')->middleware('auth:web');
+Route::prefix('invoices')->group(function () {
+    Route::controller(InvoiceController::class)->group(function () {
+        Route::get('/', 'index')->middleware('auth:web');
+        Route::post('/', 'store')->middleware('auth:web');
+    });
 });
 
-Route::controller(LocationController::class)->group(function () {
-    Route::get('/locations', 'index')->middleware('auth:web');
-    Route::post('/locations', 'store')->middleware('auth:web');
+Route::prefix('locations')->group(function () {
+    Route::controller(LocationController::class)->group(function () {
+        Route::get('/', 'index')->middleware('auth:web');
+        Route::post('/', 'store')->middleware('auth:web');
+    });
 });
 
-Route::get('/users', function () {
-    return view('pages.user');
-})->middleware('auth:web');
+Route::prefix('users')->group(function () {
+    Route::controller(UserController::class)->group(function () {
+        Route::get('/', 'index')->middleware('auth:web');
+    });
+});
 
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'index')->name('login');

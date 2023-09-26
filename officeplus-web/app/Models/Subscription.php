@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 enum DurationUnit: string {
-    case HOUR = 'hour';
-    case DAY = 'day';
+    case HOUR = 'HOUR';
+    case DAY = 'DAY';
 }
 
 class Subscription extends Model

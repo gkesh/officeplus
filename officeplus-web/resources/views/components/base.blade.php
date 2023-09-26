@@ -14,8 +14,8 @@
             document.getElementById('slideover').classList.toggle('translate-x-full');
         };
 
-        const toggleRateFields = () => {
-            const type = document.querySelector("#type")?.value;
+        const toggleRateFields = (event) => {
+            const type = event.target?.value;
             if (!type) return;
 
             const hourly = document.querySelector("#hourly");
@@ -36,10 +36,10 @@
 
 @section("body")
 <div class="wrapper flex flex-row">
-    <header class="min-h-screen flex-none w-64 shadow-sm">
+    <header class="max-h-screen flex-none w-64 shadow-sm">
         <x-sidebar :active="$current" />
     </header>
-    <main class="min-h-screen w-full bg-gray-100">
+    <main class="max-h-screen min-h-screen overflow-auto w-full bg-gray-100">
         {{ $slot }}
     </main>
 </div>
