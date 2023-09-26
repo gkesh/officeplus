@@ -41,5 +41,4 @@ Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'index')->name('login');
     Route::get('/logout', 'logout')->name('logout');
     Route::post('/login', 'authenticate')->name('authenticate');
-
 });
