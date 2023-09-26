@@ -10,6 +10,6 @@
         </div>
     </div>
     <div class="sidebar-bottom my-8">
-        <x-tabitem link="/logout" icon="door-open" text="Logout" :active="false" />
+        <x-tabitem link="{{ route('logout') }}" icon="door-open" text="Logout" :active="false" />
     </div>
 </section>

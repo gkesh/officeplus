@@ -12,15 +12,8 @@ class InvoiceController extends Controller
      */
     public function index()
     {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        // Show all invoices
+        return view('pages.invoice');
     }
 
     /**
@@ -28,7 +21,7 @@ class InvoiceController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // TODO: Implement persistence
     }
 
     /**

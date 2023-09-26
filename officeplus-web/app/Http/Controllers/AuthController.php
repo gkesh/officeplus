@@ -15,7 +15,7 @@ class AuthController extends Controller
 
     public function login(Request $request) {
         $loginValidator = Validator::make($request -> all(), [
-            'phone' => 'required|tel',
+            'phone' => 'required',
             'password' => 'required|string|min:6',
         ]);
 

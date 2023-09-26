@@ -23,10 +23,12 @@
 
             if (type !== "DESK") {
                 hourly.style.display = "none";
+                hourly.required = false;
                 return;
             }
 
             hourly.style.display = "block";
+            hourly.required = true;
         };
     </script>
     @stop

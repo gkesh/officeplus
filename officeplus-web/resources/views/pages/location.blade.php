@@ -3,7 +3,8 @@
         <h1>Locations</h1>
         <x-slideover title="Add new location"
             subtitle="Please make sure to fill the details correctly before submitting, as the submission are posted as products to the app.">
-            <form class="h-auto m-8 pb-36">
+            <form class="h-auto m-8 pb-36" method="POST" action="/locations">
+                @csrf
                 <div class="space-y-12">
                     <div class="border-b border-gray-900/10 pb-12">
                         <div class="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
@@ -120,7 +121,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="flex-1">
+                            <div id="daily" class="flex-1">
                                 <label for="rate_daily" class="block text-sm font-semibold leading-6 text-gray-900">Daily
                                     Rate</label>
                                 <div class="mt-2">
