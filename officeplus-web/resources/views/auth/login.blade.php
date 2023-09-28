@@ -27,6 +27,12 @@
 @stop
 
 @section('body')
+    @php
+        $messages = session()->get('messages');
+    @endphp
+    @if($messages)
+        <x-messages :messages="$messages" />
+    @endisset
     <div class="wrapper flex flex-row">
         <section class="backdrop flex-auto w-3/4 max-sm:hidden h-screen overflow-hidden">
             <img class="h-full w-auto max-w-fit" src="{{ Vite::asset('resources/img/login.jpg') }}" alt="Background">

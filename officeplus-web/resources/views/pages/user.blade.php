@@ -1,26 +1,11 @@
 @php
     use App\Models\UserType;
-
-    function badge(UserType $type): array
-    {
-        return match ($type) {
-            UserType::MEMBER => [
-                'color' => 'gray',
-                'icon' => 'money-bills',
-            ],
-            UserType::STAFF => [
-                'color' => 'purple',
-                'icon' => 'helmet-safety',
-            ],
-            UserType::ADMIN => [
-                'color' => 'red',
-                'icon' => 'toolbox',
-            ],
-        };
-    }
 @endphp
 
 <x-base title="Users" current="users">
+    @isset($messages)
+        <x-messages :messages="$messages" />
+    @endisset
     <section class="h-full w-full">
         <div class="w-full px-4">
             <div class="py-8">
@@ -68,12 +53,11 @@
                                         </td>
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                             @php
-                                                $color = badge($user->type)['color'];
-                                                $icon = badge($user->type)['icon'];
+                                                $badge = $user->type->badge();
                                             @endphp
                                             <p class="my-1 text-gray-900 whitespace-no-wrap">
-                                                <span class="text-[0.8em] font-semibold px-3 py-[6px] rounded-full bg-{{ $color }}-200 text-{{ $color }}-600 capitalize">
-                                                    <i class="fa-solid fa-{{ $icon }} mr-1"></i>
+                                                <span class="text-[0.8em] font-semibold px-3 py-[6px] rounded-full bg-{{ $badge->color }}-200 text-{{ $badge->color }}-600 capitalize">
+                                                    <i class="fa-solid fa-{{ $badge->icon }} mr-1"></i>
                                                     <span class="inline-block lowercase first-letter:uppercase">{{ $user->type }}</span>
                                                 </span>
                                             </p>
@@ -89,12 +73,10 @@
                                             <p class="text-gray-600 whitespace-no-wrap">{{ $interval->d }} days ago</p>
                                         </td>
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
-                                            <span
-                                                class="relative inline-block px-3 py-1 text-{{ $user->active ? 'green' : 'red' }}-900 leading-tight">
-                                                <span aria-hidden
-                                                    class="absolute inset-0 bg-{{ $user->active ? 'green' : 'red' }}-200 opacity-50 rounded-full"></span>
-                                                <span class="relative">{{ $user->active ? 'Active' : 'Inactive' }}</span>
-                                            </span>
+                                            <label class="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" class="sr-only peer" {{ $user->active ? 'checked': '' }}>
+                                                <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
+                                            </label>
                                         </td>
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm text-right">
                                             <button type="button"
@@ -115,7 +97,6 @@
                     </div>
                 </div>
             </div>
-        </div>
         </div>
     </section>
 </x-base>

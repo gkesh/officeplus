@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Enumifier;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 enum Mode: string {
+    use Enumifier;
+
     case IPAYMU = 'IPAYMU';
     case CREDIT = 'CREDIT';
     case DEBIT = 'DEBIT';

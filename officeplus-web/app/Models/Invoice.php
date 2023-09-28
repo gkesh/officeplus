@@ -12,6 +12,7 @@ class Invoice extends Model
     protected $fillable = [
         'client_id',
         'location_id',
-        'duration'
+        'duration',
+        'paid'
     ];
 }

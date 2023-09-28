@@ -1,4 +1,7 @@
 <x-base title="Invoices" current="invoices">
+    @isset($messages)
+        <x-messages :messages="$messages" />
+    @endisset
     <section class="h-full w-full flex justify-center items-center">
         <h1>Invoices</h1>
         <x-slideover

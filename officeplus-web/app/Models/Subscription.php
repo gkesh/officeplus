@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\Enumifier;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 enum DurationUnit: string {
+    use Enumifier;
+
     case HOUR = 'HOUR';
     case DAY = 'DAY';
 }

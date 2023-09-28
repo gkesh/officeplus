@@ -56,7 +56,7 @@ class Sidebar extends Component
             "invoices" => new SidebarItem(
                 "/invoices",
                 "Invoices",
-                "file-invoice-dollar",
+                "money-bill",
                 false
             )
         );

@@ -11,7 +11,7 @@ class UserController extends Controller
 {
     public function index() {
         $currentUserId = Auth::user()->id;
-        $users = User::where('id', '!=', $currentUserId)->paginate(8);
+        $users = User::where('id', '!=', $currentUserId)->paginate(10);
 
         return view('pages.user', ['users' => $users]);
     }
