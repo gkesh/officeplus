@@ -28,6 +28,14 @@ enum UserType: string implements Badged {
             UserType::ADMIN => new Badge('red', 'toolbox')
         };
     }
+
+    public function text(): string {
+        return match($this) {
+            UserType::MEMBER => 'MEMBER',
+            UserType::STAFF => 'STAFF',
+            UserType::ADMIN => 'ADMIN'
+        };
+    }
 }
 
 class User extends Authenticatable implements JWTSubject

@@ -10,10 +10,14 @@ use Illuminate\Support\Facades\Validator;
 
 class LocationController extends Controller
 {
+    public function list(array $extras = []) {
+        $locations = Location::orderBy('created_at', 'desc')->paginate(10);
+        return view('pages.location', array_merge(['locations' => $locations], $extras));
+    }
+
     // Show locations
     public function index() {
-        $locations = Location::orderBy('created_at', 'desc')->paginate(10);
-        return view('pages.location', ['locations' => $locations]);
+        return $this->list();
     }
 
     // Create location
@@ -59,7 +63,20 @@ class LocationController extends Controller
             array_push($messages, new Message('Failed with error: '.$error->getMessage(), MessageType::ERROR));
         }
 
-        $locations = Location::orderBy('created_at', 'desc')->paginate(10);
-        return view('pages.location', ['locations' => $locations, 'messages' => $messages]);
+        return $this->list(['messages' => $messages]);
+    }
+
+    public function edit(Request $request, string $locationId) {
+        $location = Location::find($locationId);
+
+        if (!$location) {
+            return redirect('/locations');
+        }
+
+        return $this->list(['selectedLocation' => $location]);
+    }
+
+    public function update(Request $request) {
+        //
     }
 }

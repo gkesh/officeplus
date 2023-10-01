@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\UserType;
+use Illuminate\Support\Facades\Validator;
 
 class LoginController extends Controller
 {
@@ -25,14 +26,18 @@ class LoginController extends Controller
         $user = User::wherePhone($request->input('phone'))->first();
 
         if ($user && $user->type == UserType::ADMIN && $user->active) {
-            $credentials = $request->validate([
+            $validator = Validator::make($request->all(), [
                 'phone' => ['required', 'string', 'min:10'],
                 'password' => ['required'],
             ]);
 
-            if (Auth::attempt($credentials)) {
-                $request->session()->regenerate();
-                return redirect()->intended('/');
+            if (!$validator->fails()) {
+                $credentials = $validator->validated();
+
+                if (Auth::attempt($credentials)) {
+                    $request->session()->regenerate();
+                    return redirect()->intended('/');
+                }
             }
         }
 

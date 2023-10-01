@@ -39,6 +39,14 @@ enum State: string implements Badged {
             State::MAINTENANCE => new Badge('amber', '')
         };
     }
+
+    public function text(): string {
+        return match($this) {
+            State::AVAILABLE => 'AVAILABLE',
+            State::OCCUPIED => 'OCCUPIED',
+            State::MAINTENANCE => 'MAINTENANCE'
+        };
+    }
 }
 
 class Location extends Model

@@ -79,13 +79,10 @@
                                             </label>
                                         </td>
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm text-right">
-                                            <button type="button"
-                                                class="inline-block text-gray-500 hover:text-gray-700">
-                                                <svg class="inline-block h-6 w-6 fill-current" viewBox="0 0 24 24">
-                                                    <path
-                                                        d="M12 6a2 2 0 110-4 2 2 0 010 4zm0 8a2 2 0 110-4 2 2 0 010 4zm-2 6a2 2 0 104 0 2 2 0 00-4 0z" />
-                                                </svg>
-                                            </button>
+                                            <a href="/users/{{ $user->id }}/edit"
+                                                class="inline-block {{ $user->type->text() == 'ADMIN' ? 'pointer-events-none text-gray-400': 'text-gray-500 hover:text-gray-700' }}">
+                                                <i class="fa-solid fa-pen"></i>
+                                            </a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -98,5 +95,50 @@
                 </div>
             </div>
         </div>
+        @isset($selectedUser)
+            <x-slideover title="Edit User" :fixed="true" closeAction="location.href='/users'"
+                subtitle="Please make sure to choose the type carefully as this affects which system resources the person gets access to.">
+                <form class="h-auto m-8 pb-36" action="/users/{{ $selectedUser->id }}/update">
+                    @csrf
+                    @method('PUT')
+                    <div class="space-y-12">
+                        <div class="border-b border-gray-900/10 pb-12">
+                            <div class="mt-10 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+                                <div class="sm:col-span-full">
+                                    <label for="title"
+                                        class="block text-sm font-semibold leading-6 text-gray-900">Name</label>
+                                    <div class="mt-2">
+                                        <input type="text" id="name" value="{{ $selectedUser->name }}"
+                                            class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:text-sm sm:leading-6"
+                                            disabled readonly>
+                                    </div>
+                                </div>
+
+                                <div class="sm:col-span-3">
+                                    <label for="type" class="block text-sm font-semibold leading-6 text-gray-900">Membership Type</label>
+                                    <div class="mt-2">
+                                        <select id="type" name="type"
+                                            class="block w-full rounded-xl p-4 border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300  focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-400 sm:max-w-xs sm:text-sm sm:leading-6"
+                                            onchange="toggleRateFields(event)"
+                                            required>
+                                            <option value="MEMBER" {{ $selectedUser->type->text() == "MEMBER" ? 'selected': '' }}>Member</option>
+                                            <option value="STAFF" {{ $selectedUser->type->text() == "STAFF" ? 'selected': '' }}>Staff</option>
+                                            <option value="ADMIN" {{ $selectedUser->type->text() == "ADMIN" ? 'selected': '' }}>Admin</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex items-center justify-start gap-x-6">
+                        <button type="submit"
+                            class="rounded-xl px-8 py-4 bg-red-400 text-sm font-semibold text-white shadow-sm hover:bg-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">Update</button>
+
+                        <button type="button" onclick="location.href='/users'" class="text-sm font-semibold leading-6 text-gray-900">Cancel</button>
+                    </div>
+                </form>
+            </x-slideover>
+        @endisset
     </section>
 </x-base>

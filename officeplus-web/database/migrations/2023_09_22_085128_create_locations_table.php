@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('title')->unique();
             $table->longText('description')->default(null);
             $table->string('address')->nullable(false);
-            $table->float('latitude')->nullable(false);
-            $table->float('longitude')->nullable(false);
+            $table->float('latitude', 8, 6);
+            $table->float('longitude', 8, 6);
             $table->enum('type', ['DESK', 'ROOM', 'STORAGE']);
             $table->boolean('active')->default(true);
             $table->string('image');
