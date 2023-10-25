@@ -25,7 +25,7 @@ enum LocationType: string implements Badged {
     }
 }
 
-enum State: string implements Badged {
+enum LocationState: string implements Badged {
     use Enumifier;
 
     case AVAILABLE = 'AVAILABLE';
@@ -34,17 +34,17 @@ enum State: string implements Badged {
 
     public function badge(): Badge {
         return match($this) {
-            State::AVAILABLE => new Badge('green', ''),
-            State::OCCUPIED => new Badge('red', ''),
-            State::MAINTENANCE => new Badge('amber', '')
+            LocationState::AVAILABLE => new Badge('green', ''),
+            LocationState::OCCUPIED => new Badge('red', ''),
+            LocationState::MAINTENANCE => new Badge('amber', '')
         };
     }
 
     public function text(): string {
         return match($this) {
-            State::AVAILABLE => 'AVAILABLE',
-            State::OCCUPIED => 'OCCUPIED',
-            State::MAINTENANCE => 'MAINTENANCE'
+            LocationState::AVAILABLE => 'AVAILABLE',
+            LocationState::OCCUPIED => 'OCCUPIED',
+            LocationState::MAINTENANCE => 'MAINTENANCE'
         };
     }
 }
@@ -69,7 +69,9 @@ class Location extends Model
 
     protected $casts = [
         'active' => 'boolean',
+        'rate_hourly' => 'float',
+        'rate_daily' => 'float',
         'type' => LocationType::class,
-        'state' => State::class
+        'state' => LocationState::class
     ];
 }

@@ -28,7 +28,7 @@
                         <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow transform transition-all mb-4 w-full sm:w-1/3 sm:my-8">
                             <div class="bg-white p-5">
                                 <div class="sm:flex sm:items-start">
-                                    <div class="rounded-xl aspect-square bg-{{ $stat['color'] }}-200 text-{{ $stat['color'] }}-900 p-4 mr-4">
+                                    <div class="w-16 h-16 rounded-2xl flex justify-center items-center aspect-square bg-{{ $stat['color'] }}-200 text-{{ $stat['color'] }}-900 p-4 mr-4">
                                         <i class="fa-solid fa-{{ $stat['icon'] }}"></i>
                                     </div>
                                     <div class="text-center sm:mt-0 sm:ml-2 sm:text-left">

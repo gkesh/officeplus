@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
+    // Dummy data for home
     $stats = array(
         [
             'title' => 'Total Users',
@@ -46,29 +49,54 @@ Route::get('/', function () {
     );
 
     return view('pages.home', ['stats' => $stats]);
-})->middleware('auth:web');
+})->middleware('auth:web')->name('home');
 
 Route::prefix('invoices')->group(function () {
     Route::controller(InvoiceController::class)->group(function () {
-        Route::get('/', 'index')->middleware('auth:web');
+        Route::get('/', 'index')->middleware('auth:web')->name('invoices');
         Route::post('/', 'store')->middleware('auth:web');
+        Route::get('/search', 'search')->middleware('auth:web');
+        Route::get('/{invoiceId}/edit','edit')->middleware('auth:web');
+        Route::get('/{invoiceId}/delete','destroy')->middleware('auth:web');
+        Route::get('/{invoiceId}/toggle-paid', 'togglePaid')->middleware('auth:web');
+    });
+});
+
+Route::prefix('devices')->group(function () {
+    Route::controller(DeviceController::class)->group(function () {
+        Route::get('/', 'index')->middleware('auth:web')->name('devices');
+        Route::post('/', 'store')->middleware('auth:web');
+        Route::get('/search', 'search')->middleware('auth:web');
+        Route::get('/{deviceId}/delete','destroy')->middleware('auth:web');
+        Route::get('/{deviceId}/toggle-activation', 'toggleActivation')->middleware('auth:web');
     });
 });
 
 Route::prefix('locations')->group(function () {
     Route::controller(LocationController::class)->group(function () {
-        Route::get('/', 'index')->middleware('auth:web');
+        Route::get('/', 'index')->middleware('auth:web')->name('locations');
         Route::post('/', 'store')->middleware('auth:web');
+        Route::get('/search', 'search')->middleware('auth:web');
         Route::get('/{locationId}/edit', 'edit')->middleware('auth:web');
         Route::put('/{locationId}/update', 'update')->middleware('auth:web');
+        Route::get('/{locationId}/toggle-activation', 'toggleActivation')->middleware('auth:web');
     });
 });
 
 Route::prefix('users')->group(function () {
     Route::controller(UserController::class)->group(function () {
-        Route::get('/', 'index')->middleware('auth:web');
+        Route::get('/', 'index')->middleware('auth:web')->name('users');
+        Route::post('/', 'store')->middleware('auth:web');
+        Route::get('/search', 'search')->middleware('auth:web');
         Route::get('/{userId}/edit', 'edit')->middleware('auth:web');
         Route::put('/{userId}/update', 'update')->middleware('auth:web');
+        Route::get('/{userId}/toggle-activation', 'toggleActivation')->middleware('auth:web');
+    });
+});
+
+Route::prefix('transactions')->group(function () {
+    Route::controller(TransactionController::class)->group(function () {
+        Route::get('/', 'index')->middleware('auth:web');
     });
 });
 

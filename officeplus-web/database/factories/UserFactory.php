@@ -22,7 +22,7 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'phone' => strval(mt_rand(9800000000, 9899999999)),
-            'phone_verified_at' => now(),
+            'phone_verified_at' => fake()->dateTime(),
             'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
             'type' => ['ADMIN', 'STAFF', 'MEMBER'][mt_rand(0, 2)],
@@ -37,7 +37,7 @@ class UserFactory extends Factory
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+            'phone_verified_at' => null,
         ]);
     }
 }

@@ -73,10 +73,11 @@ class User extends Authenticatable implements JWTSubject
      * @var array<string, string>
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
+        'phone_verified_at' => 'datetime:Y-m-d H:i:s',
         'password' => 'hashed',
         'type' => UserType::class,
-        'status' => 'boolean'
+        'status' => 'boolean',
+        'created_at' => 'datetime'
     ];
 
     public function getJWTIdentifier() {

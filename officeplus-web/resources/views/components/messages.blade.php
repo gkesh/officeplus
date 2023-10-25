@@ -1,5 +1,5 @@
 @if ($messages)
-    <section class="messages flex-col gap-2 fixed top-4 right-4 ">
+    <section class="messages flex-col gap-2 fixed top-4 right-4 z-50">
         @foreach ($messages as $message)
             @php
                 $icon = $message->type->badge()->icon;

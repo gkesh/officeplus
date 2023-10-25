@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('subscription_id')->constrained()->cascadeOnDelete();
-            $table->boolean('complete')->default(false);
-            $table->string('transaction_code');
+            $table->enum('state', ['PAID', 'PENDING', 'FAILED', 'REFUNDED'])->default('PENDING');
+            $table->string('transaction_code')->unique();
             $table->float('amount')->nullable(false);
             $table->enum('mode', ['IPAYMU', 'CREDIT', 'DEBIT', 'EMPLOYEE_CREDIT']);
             $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));

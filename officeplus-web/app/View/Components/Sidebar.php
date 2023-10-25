@@ -44,7 +44,7 @@ class Sidebar extends Component
             "users" => new SidebarItem(
                 "/users",
                 "Users",
-                "user-group",
+                "users",
                 false
             ),
             "locations" => new SidebarItem(
@@ -56,6 +56,18 @@ class Sidebar extends Component
             "invoices" => new SidebarItem(
                 "/invoices",
                 "Invoices",
+                "money-check-dollar",
+                false
+            ),
+            "devices" => new SidebarItem(
+                "/devices",
+                "Devices",
+                "microchip",
+                false
+            ),
+            "transactions" => new SidebarItem(
+                "/transactions",
+                "Transactions",
                 "money-bill",
                 false
             )

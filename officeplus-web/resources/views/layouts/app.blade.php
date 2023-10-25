@@ -27,6 +27,12 @@
     </head>
 
     <body class="antialiased">
+        @if (session('messages'))
+            <x-messages :messages="session('messages')" />
+        @endif
+
         @yield('body')
+
+        @yield('events')
     </body>
 </html>

@@ -4,7 +4,7 @@
     @endisset
     <section class="h-full w-full">
         <div class="w-full px-4">
-            <div class="py-8">
+            <div class="py-4">
                 <div class="px-4 py-4 overflow-x-auto">
                     <div class="inline-block min-w-full shadow-md rounded-lg overflow-hidden">
                         <table class="min-w-full leading-normal">
@@ -28,19 +28,19 @@
                                     </th>
                                     <th
                                         class="px-5 py-3 border-b-2 border-gray-200 bg-red-200 text-left text-xs font-semibold text-red-600 uppercase tracking-wider">
-                                        Status
+                                        Active
                                     </th>
                                     <th class="px-5 py-3 border-b-2 border-gray-200 bg-red-200"></th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($locations as $location)
+                                @forelse ($locations as $location)
                                     <tr>
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                             <div class="flex">
                                                 <div class="flex-shrink-0 w-10 h-10">
                                                     <img class="w-full h-full rounded-full"
-                                                        src="{{ $location->image ? asset('products/'.$location->image) : asset('products/office.jpg') }}"
+                                                        src="{{ $location->image ? asset('products/'.$location->image) : asset('products/location_placeholder.png') }}"
                                                         alt="" />
                                                 </div>
                                                 <div class="ml-3">
@@ -90,23 +90,31 @@
                                         </td>
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                             <label class="relative inline-flex items-center cursor-pointer">
-                                                <input type="checkbox" class="sr-only peer" {{ $location->active ? 'checked': '' }}>
+                                                <input type="checkbox" class="sr-only peer" {{ $location->active ? 'checked': '' }} onchange="location.href='/locations/{{ $location->id }}/toggle-activation'">
                                                 <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
                                             </label>
                                         </td>
-                                        <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm text-right">
+                                        <td class="px-5 py-5 border-b border-gray-200 bg-white text-right">
                                             <a href="/locations/{{ $location->id }}/edit"
                                                 class="inline-block {{ $location->state->text() == 'OCCUPIED' ? 'pointer-events-none text-gray-400': 'text-gray-500 hover:text-gray-700' }}">
                                                 <i class="fa-solid fa-pen"></i>
                                             </a>
                                         </td>
                                     </tr>
-                                @endforeach
+                                @empty
+                                <tr>
+                                    <td colspan="6">
+                                        <p class="text-center italic text-gray-400 whitespace-no-wrap p-4 bg-white">
+                                            No Results
+                                        </p>
+                                    </td>
+                                </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
                     <div class="mt-4">
-                        {{ $locations->links() }}
+                        {{ $locations->withQueryString()->links() }}
                     </div>
                 </div>
             </div>
@@ -262,7 +270,7 @@
         @isset($selectedLocation)
             <x-slideover title="Edit location" :fixed="true" closeAction="location.href='/locations'"
                 subtitle="Please make sure to fill the details correctly before updating entries.">
-                <form class="h-auto m-8 pb-36" action="/locations/{{ $selectedLocation->id }}/update" enctype="multipart/form-data">
+                <form class="h-auto m-8 pb-36" action="/locations/{{ $selectedLocation->id }}/update" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
                     <div class="space-y-12">

@@ -23,6 +23,6 @@
     </head>
 
     <body class="antialiased">
-        {{ $request }}
+        {{ $requestUrl }}
     </body>
 </html>
