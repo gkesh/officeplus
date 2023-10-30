@@ -1,0 +1,133 @@
+import 'package:flutter/material.dart';
+import 'package:officeplus/src/components/custom_button.dart';
+import 'package:officeplus/src/components/custom_text_field.dart';
+import 'package:officeplus/src/custom_colors.dart';
+
+class LoginView extends StatelessWidget {
+  LoginView({
+    super.key
+  });
+
+  static const routeName = '/login';
+
+  // Controllers
+  final phoneNumberController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  void signIn() {}
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Top Spacing
+            const SizedBox(height: 50.0),
+
+            // Logo
+            Container(
+              margin: const EdgeInsets.all(20.0),
+              constraints: const BoxConstraints.expand(height: 80.0),
+              width: MediaQuery.sizeOf(context).width * 0.4,
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                    image: AssetImage('assets/images/logo.png'),
+                    fit: BoxFit.contain
+                )
+              ),
+            ),
+
+            // Header Text
+            Container(
+              alignment: Alignment.topLeft,
+              margin: const EdgeInsets.all(60.0),
+              width: MediaQuery.sizeOf(context).width,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Sign In',
+                    style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 32.0,
+                        fontWeight: FontWeight.w600
+                    ),
+                  ),
+
+                // Spacing
+                  const SizedBox(height: 10.0),
+
+                  Text(
+                    'Hi there! Nice to see you again.',
+                    style: TextStyle(
+                        color: Colors.grey.shade500,
+                        fontSize: 18.0,
+                        fontWeight: FontWeight.w500
+                    ),
+                  ),
+
+                  // Spacing
+                  const SizedBox(height: 30.0),
+
+                  // Phone Number Field
+                  CustomTextField(
+                      controller: phoneNumberController,
+                      label: 'Phone Number',
+                      hint: 'Enter Phone Number',
+                      hideText: false
+                  ),
+
+                  // Spacing
+                  const SizedBox(height: 30.0),
+
+                  // Password Field
+                  CustomTextField(
+                      controller: passwordController,
+                      label: 'Password',
+                      hint: 'Password',
+                      hideText: true
+                  ),
+
+                  // Login Button
+                  CustomButton(
+                    text: 'Sign In',
+                    onTap: signIn,
+                  ),
+
+                  // Spacing
+                  const SizedBox(height: 40.0),
+
+                  // Forgot or Signup
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                       Text(
+                         'Forgot Password?',
+                         style: TextStyle(
+                           color: Colors.grey.shade500,
+                           fontWeight: FontWeight.bold,
+                           fontSize: 14.0
+                         ),
+                       ),
+
+                      Text(
+                        'Sign Up',
+                        style: TextStyle(
+                          color: CustomColors.primary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14.0
+                        ),
+                      )
+                    ],
+                  )
+                ],
+              )
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

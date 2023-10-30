@@ -10,10 +10,12 @@ use App\Models\MessageType;
 use App\Models\Subscription;
 use App\Models\User;
 use App\Models\UserType;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class InvoiceController extends Controller
 {
@@ -95,6 +97,33 @@ class InvoiceController extends Controller
         $locations = Location::where('active', true)->where('state', LocationState::AVAILABLE)->get();
 
         return $this->list(['messages' => $messages, 'users' => $users, 'locations'=> $locations]);
+    }
+
+    public function print(Request $request, string $invoiceId) {
+        $messages = array();
+
+        try {
+            $invoice = Invoice::find($invoiceId);
+
+            if (! $invoice) {
+                throw new \Error('Cannot find invoice with ID: '.$invoiceId);
+            }
+
+            $pdf = Pdf::loadView('layouts.invoice', ['invoice'=> $invoice]);
+            return $pdf->setPaper('a4', 'portrait')->download('invoice_'.$invoice->id.'_'.$invoice->subscription->user->phone.'.pdf');
+        } catch (\Error $error) {
+            array_push($messages, new Message('Failed with error: '.$error->getMessage(), MessageType::ERROR));
+
+
+            $urlComponents =  explode('?', $request->session()->previousUrl());
+            $url = '/invoices';
+
+            if (count($urlComponents) > 1 && $urlComponents[1]) {
+                $url .= '?'.$urlComponents[1];
+            }
+
+            return redirect($url)->with('messages', $messages);
+        }
     }
 
     /**

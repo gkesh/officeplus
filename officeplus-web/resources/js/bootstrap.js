@@ -5,7 +5,10 @@
  */
 
 import axios from 'axios';
+import qrcode from 'qrcode';
+
 window.axios = axios;
+window.QRCode = qrcode;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 

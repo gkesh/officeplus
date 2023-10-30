@@ -56,6 +56,7 @@ Route::prefix('invoices')->group(function () {
         Route::get('/', 'index')->middleware('auth:web')->name('invoices');
         Route::post('/', 'store')->middleware('auth:web');
         Route::get('/search', 'search')->middleware('auth:web');
+        Route::get('/{invoiceId}/print', 'print')->middleware('auth:web');
         Route::get('/{invoiceId}/edit','edit')->middleware('auth:web');
         Route::get('/{invoiceId}/delete','destroy')->middleware('auth:web');
         Route::get('/{invoiceId}/toggle-paid', 'togglePaid')->middleware('auth:web');

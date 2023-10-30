@@ -20,7 +20,8 @@ class Invoice extends Model
 
     protected $casts = [
         'total' => 'float',
-        'paid' => 'boolean'
+        'paid' => 'boolean',
+        'created_at' => 'datetime:Y-m-d'
     ];
 
     public function user(): HasOne {

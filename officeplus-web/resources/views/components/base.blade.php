@@ -32,6 +32,26 @@
             };
         </script>
     @endif
+    @if($current == "locations")
+        <script lang="javascript">
+            const generateQR = (plain) => {
+                QRCode.toDataURL(plain, { errorCorrectionLevel: 'H' }, function (err, url) {
+                    if (err) {
+                        console.error(`Failed to generate QR Code: ${err}`);
+                        return;
+                    }
+
+                    const qrFile = document.createElement("a");
+                    qrFile.download = `location_${plain}_qr.png`;
+                    qrFile.href = url;
+                    document.body.appendChild(qrFile);
+                    qrFile.click();
+                    document.body.removeChild(qrFile);
+                    delete qrFile;
+                });
+            };
+        </script>
+    @endif
     <script lang="javascript">
         const search = (page) => {
             const keywords = document.getElementById("keyword")?.value;

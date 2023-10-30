@@ -83,7 +83,7 @@
                                                 <i class="fa-solid fa-trash"></i>
                                             </a>
                                             <a href="/invoices/{{ $invoice->id }}/print"
-                                                class="mr-4 inline-block text-gray-500 hover:text-gray-700">
+                                                class="inline-block text-gray-500 hover:text-gray-700">
                                                 <i class="fa-solid fa-print"></i>
                                             </a>
                                             {{-- <a href="/invoices/{{ $invoice->id }}/edit"

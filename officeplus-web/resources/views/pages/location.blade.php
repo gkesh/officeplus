@@ -95,6 +95,10 @@
                                             </label>
                                         </td>
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-right">
+                                            <a href="#" onclick="generateQR('{{ $location->id }}')"
+                                                class="mr-4 inline-block text-gray-500 hover:text-gray-700">
+                                                <i class="fa-solid fa-qrcode"></i>
+                                            </a>
                                             <a href="/locations/{{ $location->id }}/edit"
                                                 class="inline-block {{ $location->state->text() == 'OCCUPIED' ? 'pointer-events-none text-gray-400': 'text-gray-500 hover:text-gray-700' }}">
                                                 <i class="fa-solid fa-pen"></i>
