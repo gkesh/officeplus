@@ -18,9 +18,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: Colors.white,
       elevation: elevation,
-      leadingWidth: MediaQuery.sizeOf(context).width * 0.5,
+      leadingWidth: MediaQuery.sizeOf(context).width,
       leading: Container(
-        width: MediaQuery.sizeOf(context).width * 0.5,
+        width: MediaQuery.sizeOf(context).width,
         padding: const EdgeInsets.only(top: 20.0, left: 20.0),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,

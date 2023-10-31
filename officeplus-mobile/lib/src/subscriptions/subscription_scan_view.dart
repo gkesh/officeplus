@@ -3,16 +3,16 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:officeplus/src/components/custom_app_bar.dart';
 import 'package:officeplus/src/components/custom_qr_overlay.dart';
 
-class LocationScanView extends StatefulWidget {
-  const LocationScanView({ super.key });
+class SubscriptionScanView extends StatefulWidget {
+  const SubscriptionScanView({ super.key });
 
   static const routeName = '/';
 
   @override
-  State<LocationScanView> createState() => _LocationScanState();
+  State<SubscriptionScanView> createState() => _SubscriptionScanState();
 }
 
-class _LocationScanState extends State<LocationScanView> {
+class _SubscriptionScanState extends State<SubscriptionScanView> {
   bool scanComplete = false;
 
   void resetScan () {
@@ -71,6 +71,7 @@ class _LocationScanState extends State<LocationScanView> {
                         onDetect: (BarcodeCapture barcodes) {
                           if (!scanComplete) {
                             String code = barcodes.raw ?? '';
+
                             scanComplete = true;
                           }
                         },

@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:officeplus/src/auth/login_view.dart';
-import 'package:officeplus/src/auth/register_view.dart';
-import 'package:officeplus/src/locations/location_scan_view.dart';
+import 'package:officeplus/src/models/subscription.dart';
+import 'package:officeplus/src/subscriptions/subscription_detail_view.dart';
 
-import 'sample_feature/sample_item_details_view.dart';
-import 'sample_feature/sample_item_list_view.dart';
+import 'models/device.dart';
+import 'models/location.dart';
 import 'settings/settings_controller.dart';
 import 'settings/settings_view.dart';
 
@@ -77,16 +76,35 @@ class MyApp extends StatelessWidget {
                 switch (routeSettings.name) {
                   case SettingsView.routeName:
                     return SettingsView(controller: settingsController);
-                  case SampleItemDetailsView.routeName:
-                    return const SampleItemDetailsView();
-                  case SampleItemListView.routeName:
-                    return const SampleItemListView();
-                  case LoginView.routeName:
-                    return LoginView();
-                  case RegisterView.routeName:
-                    return RegisterView();
                   default:
-                    return const LocationScanView();
+                    return SubscriptionDetailView(subscription: Subscription(
+                      id: 1,
+                      expiryDate: DateTime(2023, 11, 10, 8, 52, 48),
+                      location: Location(
+                          id: 1,
+                          title: "DESK Main Loc A21",
+                          address: "Roan St. 12, Alonso Road, RT",
+                          description: "",
+                          image: "https://assets.wfcdn.com/im/65594355/compr-r85/1345/134556540/hubbert-55-unfinished-desk.jpg",
+                          latitude: -1.42112,
+                          longitude: 0.21311,
+                          type: LocationType.desk,
+                          devices: [
+                            Device(
+                              id: 1,
+                              code: "Ax01921",
+                              type: DeviceType.lock,
+                              status: true
+                            ),
+                            Device(
+                                id: 2,
+                                code: "Bx01138",
+                                type: DeviceType.light,
+                                status: false
+                            ),
+                          ]
+                      ),
+                    ));
                 }
               },
             );

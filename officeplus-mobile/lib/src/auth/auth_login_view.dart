@@ -3,8 +3,8 @@ import 'package:officeplus/src/components/custom_button.dart';
 import 'package:officeplus/src/components/custom_text_field.dart';
 import 'package:officeplus/src/custom_colors.dart';
 
-class LoginView extends StatelessWidget {
-  LoginView({
+class AuthLoginView extends StatelessWidget {
+  AuthLoginView({
     super.key
   });
 

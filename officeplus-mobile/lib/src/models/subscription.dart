@@ -35,6 +35,18 @@ class Subscription {
   int? duration;
   DurationUnit? unit;
   bool? active;
+  DateTime? expiryDate;
+
+  Subscription({
+    this.id,
+    this.locationId,
+    this.location,
+    this.userId,
+    this.duration,
+    this.unit,
+    this.expiryDate,
+    this.active = true
+  });
 
   Map<String, dynamic> json() => {
     'user_id': userId,

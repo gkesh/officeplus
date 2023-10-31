@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../models/invoice.dart';
-import '../models/subscription.dart';
+// import '../models/invoice.dart';
+// import '../models/subscription.dart';
 import '../models/user.dart';
 
 class HomeView extends StatefulWidget {
   final User user;
-  final List<Subscription>? subscriptions;
-  final List<Invoice>? invoices;
 
   const HomeView({
     super.key,
-    required this.user,
-    required this.subscriptions,
-    required this.invoices
+    required this.user
   });
 
   @override
@@ -21,9 +17,14 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeState extends State<HomeView> {
+  // late List<Subscription>? _subscriptions;
+  // late List<Invoice>? _invoices;
+
   @override
   void initState() {
     super.initState();
+    // _subscriptions = [];
+    // _invoices = [];
   }
 
   @override

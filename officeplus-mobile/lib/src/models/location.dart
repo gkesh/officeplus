@@ -1,3 +1,5 @@
+import 'package:officeplus/src/models/device.dart';
+
 enum LocationType {
   desk,
   room,
@@ -40,4 +42,18 @@ class Location {
   LocationType? type;
   bool? active;
   String? image;
+  List<Device>? devices;
+
+  Location({
+    this.id,
+    this.title,
+    this.address,
+    this.description,
+    this.longitude,
+    this.latitude,
+    this.type,
+    this.devices,
+    this.active = true,
+    this.image = ''
+  });
 }

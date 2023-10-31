@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:officeplus/src/components/custom_app_bar.dart';
 
 import 'settings_controller.dart';
 
@@ -16,11 +17,14 @@ class SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Settings'),
+      backgroundColor: Colors.white,
+      appBar: CustomAppBar(
+        title: "Settings",
+        onBack: () => {},
+        elevation: 0.0,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(25.0),
         // Glue the SettingsController to the theme selection DropdownButton.
         //
         // When a user selects a theme from the dropdown list, the
