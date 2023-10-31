@@ -6,8 +6,6 @@ import 'package:officeplus/src/components/custom_qr_overlay.dart';
 class SubscriptionScanView extends StatefulWidget {
   const SubscriptionScanView({ super.key });
 
-  static const routeName = '/';
-
   @override
   State<SubscriptionScanView> createState() => _SubscriptionScanState();
 }
@@ -26,7 +24,7 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
       appBar: CustomAppBar(
           title: 'New Order',
           elevation: 0,
-          onBack: () => {},
+          onBack: () => Navigator.pop(context),
       ),
       body: Container(
         width: double.infinity,
@@ -70,8 +68,7 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
                       MobileScanner(
                         onDetect: (BarcodeCapture barcodes) {
                           if (!scanComplete) {
-                            String code = barcodes.raw ?? '';
-
+                            // String code = barcodes.raw ?? '';
                             scanComplete = true;
                           }
                         },

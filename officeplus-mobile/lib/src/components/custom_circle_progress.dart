@@ -28,7 +28,7 @@ class CustomCircleProgress extends StatelessWidget {
       lineWidth: lineWidth,
       percent: percent,
       progressColor: progressColor,
-      backgroundColor: backgroundColor,
+      backgroundColor: backgroundColor.withOpacity(0.25),
       circularStrokeCap: CircularStrokeCap.round,
       center: Text(
         text,

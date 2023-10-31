@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:officeplus/src/components/custom_app_bar.dart';
+import 'package:officeplus/src/components/custom_maintenance.dart';
 
 import 'settings_controller.dart';
 
@@ -20,35 +21,14 @@ class SettingsView extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: "Settings",
-        onBack: () => {},
+        onBack: () => Navigator.pop(context),
         elevation: 0.0,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(25.0),
-        // Glue the SettingsController to the theme selection DropdownButton.
-        //
-        // When a user selects a theme from the dropdown list, the
-        // SettingsController is updated, which rebuilds the MaterialApp.
-        child: DropdownButton<ThemeMode>(
-          // Read the selected themeMode from the controller
-          value: controller.themeMode,
-          // Call the updateThemeMode method any time the user selects a theme.
-          onChanged: controller.updateThemeMode,
-          items: const [
-            DropdownMenuItem(
-              value: ThemeMode.system,
-              child: Text('System Theme'),
-            ),
-            DropdownMenuItem(
-              value: ThemeMode.light,
-              child: Text('Light Theme'),
-            ),
-            DropdownMenuItem(
-              value: ThemeMode.dark,
-              child: Text('Dark Theme'),
-            )
-          ],
-        ),
+      body: const Padding(
+        padding: EdgeInsets.all(25.0),
+        child: CustomMaintenance(
+          name: "Settings Page",
+        )
       ),
     );
   }

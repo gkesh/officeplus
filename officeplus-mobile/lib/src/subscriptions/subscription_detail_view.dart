@@ -7,8 +7,6 @@ import 'package:officeplus/src/custom_colors.dart';
 import 'package:officeplus/src/models/location.dart';
 import 'package:officeplus/src/models/subscription.dart';
 
-import '../models/device.dart';
-
 class SubscriptionDetailView extends StatefulWidget {
   final Subscription subscription;
 

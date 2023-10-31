@@ -39,6 +39,16 @@ class User {
   String? profile;
   bool? active;
 
+  User({
+    this.id,
+    this.name,
+    this.email,
+    this.phone,
+    this.type,
+    this.profile,
+    this.active = true
+  });
+
   Map<String, dynamic> json() => {
     'name': name,
     'email': email,

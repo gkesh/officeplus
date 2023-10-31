@@ -2,15 +2,43 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:officeplus/src/models/subscription.dart';
-import 'package:officeplus/src/subscriptions/subscription_detail_view.dart';
+import 'package:officeplus/src/auth/auth_login_view.dart';
+import 'package:officeplus/src/models/user.dart';
 
-import 'models/device.dart';
-import 'models/location.dart';
+import 'home/home_view.dart';
 import 'settings/settings_controller.dart';
-import 'settings/settings_view.dart';
 
-/// The Widget that configures your application.
+
+// Subscription Data
+// return SubscriptionDetailView(subscription: Subscription(
+//   id: 1,
+//   expiryDate: DateTime(2023, 11, 10, 8, 52, 48),
+//   location: Location(
+//     id: 1,
+//     title: "DESK Main Loc A21",
+//     address: "Roan St. 12, Alonso Road, RT",
+//     description: "",
+//     image: "https://assets.wfcdn.com/im/65594355/compr-r85/1345/134556540/hubbert-55-unfinished-desk.jpg",
+//     latitude: -1.42112,
+//     longitude: 0.21311,
+//     type: LocationType.desk,
+//     devices: [
+//       Device(
+//         id: 1,
+//         code: "Ax01921",
+//         type: DeviceType.lock,
+//         status: true
+//       ),
+//       Device(
+//         id: 2,
+//         code: "Bx01138",
+//         type: DeviceType.light,
+//         status: false
+//       ),
+//     ]
+//   ),
+// ));
+
 class MyApp extends StatelessWidget {
   const MyApp({
     super.key,
@@ -74,37 +102,22 @@ class MyApp extends StatelessWidget {
               settings: routeSettings,
               builder: (BuildContext context) {
                 switch (routeSettings.name) {
-                  case SettingsView.routeName:
-                    return SettingsView(controller: settingsController);
-                  default:
-                    return SubscriptionDetailView(subscription: Subscription(
-                      id: 1,
-                      expiryDate: DateTime(2023, 11, 10, 8, 52, 48),
-                      location: Location(
-                          id: 1,
-                          title: "DESK Main Loc A21",
-                          address: "Roan St. 12, Alonso Road, RT",
-                          description: "",
-                          image: "https://assets.wfcdn.com/im/65594355/compr-r85/1345/134556540/hubbert-55-unfinished-desk.jpg",
-                          latitude: -1.42112,
-                          longitude: 0.21311,
-                          type: LocationType.desk,
-                          devices: [
-                            Device(
-                              id: 1,
-                              code: "Ax01921",
-                              type: DeviceType.lock,
-                              status: true
-                            ),
-                            Device(
-                                id: 2,
-                                code: "Bx01138",
-                                type: DeviceType.light,
-                                status: false
-                            ),
-                          ]
+                  case AuthLoginView.routeName:
+                    return AuthLoginView();
+                  case HomeView.routeName:
+                    return HomeView(
+                      settingsController: settingsController,
+                      user: User(
+                        id: 1,
+                        name: "John Doe",
+                        type: UserType.member,
+                        email: "johndoe@mail.com",
+                        phone: "9864284002",
+                        profile: "https://pbs.twimg.com/media/FjU2lkcWYAgNG6d.jpg"
                       ),
-                    ));
+                    );
+                  default:
+                    return AuthLoginView();
                 }
               },
             );

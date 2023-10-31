@@ -1,4 +1,6 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:officeplus/src/auth/auth_register_view.dart';
 import 'package:officeplus/src/components/custom_button.dart';
 import 'package:officeplus/src/components/custom_text_field.dart';
 import 'package:officeplus/src/custom_colors.dart';
@@ -112,14 +114,15 @@ class AuthLoginView extends StatelessWidget {
                          ),
                        ),
 
-                      Text(
-                        'Sign Up',
+                      RichText(text: TextSpan(
+                        text: 'Sign Up',
                         style: TextStyle(
-                          color: CustomColors.primary,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14.0
+                            color: CustomColors.primary,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14.0
                         ),
-                      )
+                        recognizer: TapGestureRecognizer()..onTap = () => Navigator.push(context, MaterialPageRoute(builder: (context) => AuthRegisterView()))
+                      ))
                     ],
                   )
                 ],

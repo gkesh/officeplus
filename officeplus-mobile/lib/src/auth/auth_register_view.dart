@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:officeplus/src/components/custom_button.dart';
 import 'package:officeplus/src/components/custom_text_field.dart';
@@ -7,8 +8,6 @@ class AuthRegisterView extends StatelessWidget {
   AuthRegisterView({
     super.key
   });
-
-  static const routeName = '/register';
 
   // Controllers
   final phoneNumberController = TextEditingController();
@@ -130,14 +129,15 @@ class AuthRegisterView extends StatelessWidget {
                           ),
                         ),
 
-                        Text(
-                          'Sign In',
+                        RichText(text: TextSpan(
+                          text: 'Sign In',
                           style: TextStyle(
                               color: CustomColors.primary,
                               fontWeight: FontWeight.bold,
                               fontSize: 14.0
                           ),
-                        )
+                          recognizer: TapGestureRecognizer()..onTap = () => Navigator.pop(context)
+                        ))
                       ],
                     )
                   ],
