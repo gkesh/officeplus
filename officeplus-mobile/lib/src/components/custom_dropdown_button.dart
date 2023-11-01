@@ -18,6 +18,8 @@ class CustomDropdownButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    controller.text = selection;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -35,7 +35,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: '${_subscription.location!.type!.str}#${_subscription.location!.id}',
-        onBack: () => {},
+        onBack: () => Navigator.pop(context),
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -144,6 +144,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                 ),
               ),
               const SizedBox(height: 30.0),
+
               const Text(
                 "Interactibles",
                 style: TextStyle(
@@ -164,9 +165,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                 ),
               ),
 
-              const SizedBox(
-                height: 30.0,
-              ),
+              const SizedBox(height: 30.0),
 
               Wrap(
                   children: _subscription.location!.devices != null && _subscription.location!.devices!.isNotEmpty ? _subscription.location!.devices!.asMap().entries.map<Container>((entry) => Container(

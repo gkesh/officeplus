@@ -36,6 +36,7 @@ class Subscription {
   DurationUnit? unit;
   bool? active;
   DateTime? expiryDate;
+  DateTime? createdAt;
 
   Subscription({
     this.id,
@@ -45,6 +46,7 @@ class Subscription {
     this.duration,
     this.unit,
     this.expiryDate,
+    this.createdAt,
     this.active = true
   });
 
