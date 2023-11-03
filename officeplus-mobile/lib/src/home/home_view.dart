@@ -34,7 +34,7 @@ class HomeView extends StatefulWidget {
     required this.settingsController
   });
 
-  static const String routeName = '/home';
+  static const String routeName = '/';
 
   @override
   State<HomeView> createState() => _HomeState();

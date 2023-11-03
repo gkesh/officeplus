@@ -160,7 +160,7 @@
                                             <div id="dropdown-menu-location" class="hidden z-50 absolute w-11/12 max-h-72 overflow-scroll left-8 mt-2 rounded-2xl shadow-lg bg-white ring-1 ring-black ring-opacity-5 p-4 space-y-1">
                                                 <input id="search-input-location" class="block w-full p-4 mb-4 text-sm text-gray-800 border rounded-2xl  border-gray-300 focus:outline-none" type="text" placeholder="Search items" autocomplete="off">
                                                 @foreach($locations as $location)
-                                                    <a href="#" onclick="selectLocation({{ $location->id }}, '{{ $location->title }}')" class="flex flex-row items-center rounded-2xl p-4 hover:bg-gray-100">
+                                                    <a href="#" onclick="selectLocation({{ $location->id }}, '{{ $location->title }}', '{{ $location->type }}')" class="flex flex-row items-center rounded-2xl p-4 hover:bg-gray-100">
                                                         <img class="w-6 h-6 mr-2 rounded-full" src="{{ $location->image ? asset('products/'.$location->image) : asset('products/location_placeholder.png') }}" alt="">
                                                         <div class="ml-2 text-sm">
                                                             <label for="helper-radio-4" class="font-medium text-gray-900">
@@ -206,7 +206,6 @@
                     <div class="mt-6 flex items-center justify-start gap-x-6">
                         <button type="submit"
                             class="rounded-xl px-8 py-4 bg-red-400 text-sm font-semibold text-white shadow-sm hover:bg-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400">Save</button>
-
                         <button type="reset" onclick="toggleSlideover()" class="text-sm font-semibold leading-6 text-gray-900">Cancel</button>
                     </div>
                 </form>

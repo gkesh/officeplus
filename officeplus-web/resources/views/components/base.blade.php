@@ -98,7 +98,7 @@
                 const items = dropdownMenuLocation.querySelectorAll('a');
 
                 items.forEach((item) => {
-                    const text = item.querySelector(".searchable").textContent.toLowerCase();
+                    const text = item.querySelector('.searchable').textContent.toLowerCase();
                     if (text.includes(searchTerm)) {
                         item.style.display = 'flex';
                     } else {
@@ -107,10 +107,29 @@
                 });
             });
 
-            const selectLocation = (id, name) => {
+            const selectLocation = (id, name, type = null) => {
                 dropdownButtonLocation.innerText = name;
                 document.getElementById('locationId').value = id;
                 toggleDropdownLocation();
+
+                if (type !== null) {
+                    const dayOption = document.createElement('option');
+                    dayOption.value = 'DAY';
+                    dayOption.innerText = 'Day(s)';
+
+                    const options = [dayOption];
+
+                    if (type === 'DESK') {
+                        const hourOption = document.createElement('option');
+                        hourOption.value = 'HOUR';
+                        hourOption.innerText = 'Hour(s)';
+
+                        options.push(hourOption);
+                    }
+
+                    const select = document.getElementById('durationUnit');
+                    select.replaceChildren(...options);
+                }
             };
         </script>
     @endif

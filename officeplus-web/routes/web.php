@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LocationController;
@@ -19,37 +20,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    // Dummy data for home
-    $stats = array(
-        [
-            'title' => 'Total Users',
-            'value' => '101',
-            'color' => 'blue',
-            'icon' => 'user-group'
-        ],
-        [
-            'title' => 'Outstanding Invoices',
-            'value' => '190',
-            'color' => 'indigo',
-            'icon' => 'money-bill'
-        ],
-        [
-            'title' => 'Total Locations',
-            'value' => '350',
-            'color' => 'amber',
-            'icon' => 'user-group'
-        ],
-        [
-            'title' => 'Occupation Rate',
-            'value' => '24.57%',
-            'color' => 'green',
-            'icon' => 'lock-open'
-        ]
-    );
-
-    return view('pages.home', ['stats' => $stats]);
-})->middleware('auth:web')->name('home');
+Route::controller(DashController::class)->group(function () {
+    Route::get('/', 'index')->middleware('auth:web')->name('home');
+});
 
 Route::prefix('invoices')->group(function () {
     Route::controller(InvoiceController::class)->group(function () {
