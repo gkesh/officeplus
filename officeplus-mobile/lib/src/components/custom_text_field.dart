@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../custom_colors.dart';
+import '../theme.dart';
 
 class CustomTextField extends StatelessWidget {
   final dynamic controller;

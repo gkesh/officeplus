@@ -1,20 +1,9 @@
+import 'package:dart_casing/dart_casing.dart';
+
 enum UserType {
   member,
   staff,
   admin
-}
-
-extension UserTypeIndex on UserType {
-  operator [](String key) => (type) {
-    switch (type) {
-      case "MEMBER":
-        return UserType.member;
-      case "STAFF":
-        return UserType.staff;
-      case "ADMIN":
-        return UserType.admin;
-    }
-  }(key);
 }
 
 extension UserTypeString on UserType {
@@ -56,4 +45,15 @@ class User {
     'type': type?.index,
     'profile': profile
   };
+
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
+      id: json['id'] as int,
+      name: json['name'],
+      email: json['email'],
+      phone: json['phone'],
+      type: UserType.values.byName(Casing.camelCase(json['type'])),
+      profile: json['profile']
+    );
+  }
 }

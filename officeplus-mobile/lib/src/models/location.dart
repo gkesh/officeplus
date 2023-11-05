@@ -1,22 +1,10 @@
+import 'package:dart_casing/dart_casing.dart';
 import 'package:officeplus/src/models/device.dart';
 
 enum LocationType {
   desk,
   room,
   storage
-}
-
-extension LocationTypeIndex on LocationType {
-  operator [](String key) => (type) {
-    switch (type) {
-      case "DESK":
-        return LocationType.desk;
-      case "ROOM":
-        return LocationType.room;
-      case "STORAGE":
-        return LocationType.storage;
-    }
-  }(key);
 }
 
 extension LocationTypeString on LocationType {
@@ -56,4 +44,19 @@ class Location {
     this.active = true,
     this.image = ''
   });
+
+  factory Location.fromJson(Map<String, dynamic> json) {
+    return Location(
+      id: json['id'] as int,
+      title: json['title'],
+      address: json['address'],
+      description: json['description'],
+      longitude: json['longitude'] as double,
+      latitude: json['latitude'] as double,
+      type: LocationType.values.byName(Casing.camelCase(json['type'])),
+      devices: json['devices'].map((Map<String, dynamic> device) => Device.fromJson(device)),
+      active: json['active'],
+      image: json['image']
+    );
+  }
 }

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/components/custom_app_bar.dart';
-import 'package:officeplus/src/components/custom_maintenance.dart';
 
-import 'settings_controller.dart';
+import '../components/custom_app_bar.dart';
+import '../components/custom_maintenance.dart';
+
+import './settings_controller.dart';
 
 /// Displays the various settings that can be customized by the user.
 ///

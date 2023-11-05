@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:officeplus/src/custom_colors.dart';
-import 'package:officeplus/src/models/subscription.dart';
+
+import '../theme.dart';
+import '../models/subscription.dart';
 
 class HomeSubscriptionItem extends StatelessWidget {
   final Subscription subscription;

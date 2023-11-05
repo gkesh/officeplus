@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/custom_colors.dart';
+
+import '../theme.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -27,6 +28,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Material(
+              color: Colors.transparent,
               shape: const CircleBorder(),
               child: InkWell(
                 splashColor: CustomColors.primary.withOpacity(0.2),

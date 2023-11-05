@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../custom_colors.dart';
+import '../theme.dart';
 
 class CustomButton extends StatelessWidget {
   final Function()? onTap;

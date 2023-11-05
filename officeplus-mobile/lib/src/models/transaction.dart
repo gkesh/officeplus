@@ -1,3 +1,5 @@
+import 'package:dart_casing/dart_casing.dart';
+
 enum TransactionState {
   paid,
   pending,
@@ -10,21 +12,6 @@ enum TransactionMode {
   credit,
   debit,
   employeeCredit
-}
-
-extension TransactionStateIndex on TransactionState {
-  operator [](String key) => (type) {
-    switch (type) {
-      case "PAID":
-        return TransactionState.paid;
-      case "PENDING":
-        return TransactionState.pending;
-      case "FAILED":
-        return TransactionState.failed;
-      case "REFUNDED":
-        return TransactionState.refunded;
-    }
-  }(key);
 }
 
 extension TransactionStateString on TransactionState {
@@ -42,22 +29,6 @@ extension TransactionStateString on TransactionState {
   }
 }
 
-
-extension TransactionModeIndex on TransactionMode {
-  operator [](String key) => (type) {
-    switch (type) {
-      case "IPAYMU":
-        return TransactionMode.ipaymu;
-      case "CREDIT":
-        return TransactionMode.credit;
-      case "DEBIT":
-        return TransactionMode.debit;
-      case "EMPLOYEE_CREDIT":
-        return TransactionMode.employeeCredit;
-    }
-  }(key);
-}
-
 extension TransactionModeString on TransactionMode {
   String get str {
     switch (this) {
@@ -73,7 +44,7 @@ extension TransactionModeString on TransactionMode {
   }
 }
 
-class Transactions {
+class Transaction {
   int? id;
   int? subscriptionId;
   TransactionState? state;
@@ -81,11 +52,31 @@ class Transactions {
   TransactionMode? mode;
   double? amount;
 
+  Transaction({
+    this.id,
+    this.subscriptionId,
+    this.state,
+    this.code,
+    this.mode,
+    this.amount
+  });
+
   Map<String, dynamic> json() => {
     'subscription_id': subscriptionId,
-    'state': state?.index,
+    'state': state!.str,
     'transaction_code': code,
-    'mode': mode?.index,
+    'mode': mode!.str,
     'amount': amount
   };
+
+  factory Transaction.fromJson(Map<String, dynamic> json) {
+    return Transaction(
+      id: json['id'] as int,
+      subscriptionId: json['subscription_id'] as int,
+      state: TransactionState.values.byName(Casing.camelCase(json['state'])),
+      code: json['code'],
+      mode: TransactionMode.values.byName(Casing.camelCase(json['mode'])),
+      amount: json['amount'] as double
+    );
+  }
 }

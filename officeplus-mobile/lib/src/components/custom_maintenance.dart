@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/custom_colors.dart';
+
+import '../theme.dart';
 
 class CustomMaintenance extends StatelessWidget {
   final String name;

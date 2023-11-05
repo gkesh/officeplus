@@ -1,4 +1,4 @@
-class ApiConfig {
+class Routes {
   static const _serverUri = "http://localhost/api";
   static const locationApi = "$_serverUri/locations";
   static const subscriptionApi = "$_serverUri/subscriptions";

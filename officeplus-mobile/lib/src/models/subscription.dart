@@ -1,3 +1,4 @@
+import 'package:dart_casing/dart_casing.dart';
 import 'package:officeplus/src/models/location.dart';
 
 enum DurationUnit {
@@ -54,6 +55,19 @@ class Subscription {
     'user_id': userId,
     'location_id': locationId,
     'duration': duration,
-    'duration_unit': unit?.index
+    'duration_unit': unit!.str
   };
+
+  factory Subscription.fromJson(Map<String, dynamic> json) {
+    return Subscription(
+      id: json['id'] as int,
+      locationId: json['location_id'] as int,
+      location: Location.fromJson(json['location']),
+      userId: json['user_id'] as int,
+      duration: json['duration'] as int,
+      unit: DurationUnit.values.byName(Casing.camelCase(json['duration_unit'])),
+      expiryDate: DateTime.parse(json['expiry_date']),
+      createdAt: DateTime.parse(json['created_at'])
+    );
+  }
 }

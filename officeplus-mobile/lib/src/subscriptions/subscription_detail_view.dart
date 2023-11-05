@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/components/custom_app_bar.dart';
-import 'package:officeplus/src/components/custom_circle_progress.dart';
-import 'package:officeplus/src/components/custom_location_box.dart';
-import 'package:officeplus/src/components/custom_device_toggle.dart';
-import 'package:officeplus/src/custom_colors.dart';
-import 'package:officeplus/src/models/location.dart';
-import 'package:officeplus/src/models/subscription.dart';
+
+import '../components/custom_app_bar.dart';
+import '../components/custom_circle_progress.dart';
+import '../components/custom_location_box.dart';
+import '../components/custom_device_toggle.dart';
+
+import '../theme.dart';
+
+import '../models/location.dart';
+import '../models/subscription.dart';
 
 class SubscriptionDetailView extends StatefulWidget {
   final Subscription subscription;
@@ -172,11 +175,14 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                     margin: EdgeInsets.only(right: MediaQuery.sizeOf(context).width * 0.04),
                     width: MediaQuery.sizeOf(context).width * 0.25,
                     height: MediaQuery.sizeOf(context).width * 0.25,
-                    child: InkWell(
-                      onTap: () => {
-                        setState(() => _subscription.location!.devices![entry.key].status = !(_subscription.location!.devices![entry.key].status!))
-                      },
-                      child: CustomDeviceToggle(device: entry.value),
+                    child: Material(
+                      borderRadius: BorderRadius.circular(24.0),
+                      child: InkWell(
+                        onTap: () => {
+                          setState(() => _subscription.location!.devices![entry.key].status = !(_subscription.location!.devices![entry.key].status!))
+                        },
+                        child: CustomDeviceToggle(device: entry.value),
+                      ),
                     ),
                   )).toList() : [
                     Container(

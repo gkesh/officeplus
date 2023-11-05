@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:officeplus/src/components/custom_app_bar.dart';
-import 'package:officeplus/src/components/custom_qr_overlay.dart';
+
+import '../components/custom_app_bar.dart';
+import '../components/custom_qr_overlay.dart';
 
 class SubscriptionScanView extends StatefulWidget {
   const SubscriptionScanView({ super.key });

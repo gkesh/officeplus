@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:officeplus/src/auth/auth_register_view.dart';
 import 'package:officeplus/src/components/custom_button.dart';
 import 'package:officeplus/src/components/custom_text_field.dart';
-import 'package:officeplus/src/custom_colors.dart';
+import 'package:officeplus/src/theme.dart';
 
 class AuthLoginView extends StatelessWidget {
   AuthLoginView({

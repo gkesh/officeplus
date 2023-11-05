@@ -2,7 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:officeplus/src/components/custom_button.dart';
 import 'package:officeplus/src/components/custom_text_field.dart';
-import 'package:officeplus/src/custom_colors.dart';
+import 'package:officeplus/src/theme.dart';
 
 class AuthRegisterView extends StatelessWidget {
   AuthRegisterView({

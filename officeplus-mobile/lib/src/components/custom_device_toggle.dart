@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/custom_colors.dart';
-import 'package:officeplus/src/models/device.dart';
+
+import '../theme.dart';
+import '../models/device.dart';
 
 class CustomDeviceToggle extends StatelessWidget {
   final Device device;

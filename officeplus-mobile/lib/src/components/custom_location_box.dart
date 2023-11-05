@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/models/location.dart';
 
-import '../custom_colors.dart';
+import '../models/location.dart';
+import '../theme.dart';
 
 class CustomLocationView extends StatelessWidget {
   final Location location;

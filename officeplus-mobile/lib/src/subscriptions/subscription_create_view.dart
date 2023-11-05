@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/components/custom_button.dart';
-import 'package:officeplus/src/components/custom_dropdown_button.dart';
-import 'package:officeplus/src/components/custom_location_box.dart';
-import 'package:officeplus/src/components/custom_text_field.dart';
+
+import '../components/custom_button.dart';
+import '../components/custom_dropdown_button.dart';
+import '../components/custom_location_box.dart';
+import '../components/custom_text_field.dart';
 
 import '../components/custom_app_bar.dart';
 import '../models/location.dart';

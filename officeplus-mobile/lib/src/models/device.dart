@@ -1,26 +1,17 @@
+import 'package:dart_casing/dart_casing.dart';
+
 enum DeviceType {
   light,
   lock
-}
-
-extension DeviceTypeIndex on DeviceType {
-  operator [](String key) => (type) {
-    switch (type) {
-      case "LIGHT":
-        return DeviceType.light;
-      case "LOCK":
-        return DeviceType.lock;
-    }
-  }(key);
 }
 
 extension DeviceTypeString on DeviceType {
   String get str {
     switch (this) {
       case DeviceType.lock:
-        return "DESK";
+        return "LOCK";
       case DeviceType.light:
-        return "STORAGE";
+        return "LIGHT";
     }
   }
 }
@@ -37,4 +28,13 @@ class Device {
     this.code,
     this.status
   });
+  
+  factory Device.fromJson(Map<String, dynamic> json) {
+    return Device(
+      id: json['id'] as int,
+      type: DeviceType.values.byName(Casing.camelCase(json['type'])),
+      code: json['code'],
+      status: json['status']
+    );
+  }
 }

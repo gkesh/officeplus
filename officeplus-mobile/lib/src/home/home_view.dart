@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/custom_colors.dart';
-import 'package:officeplus/src/home/home_controller.dart';
-import 'package:officeplus/src/home/home_invoice_item.dart';
-import 'package:officeplus/src/home/home_service.dart';
-import 'package:officeplus/src/models/subscription.dart';
-import 'package:officeplus/src/settings/settings_controller.dart';
-import 'package:officeplus/src/settings/settings_view.dart';
-import 'package:officeplus/src/subscriptions/subscription_scan_view.dart';
+
+import '../theme.dart';
+
+import './home_controller.dart';
+import './home_invoice_item.dart';
+import './home_service.dart';
+import './home_subscription_item.dart';
+
+import '../models/subscription.dart';
+import '../settings/settings_controller.dart';
+import '../settings/settings_view.dart';
+
+import '../subscriptions/subscription_detail_view.dart';
+import '../subscriptions/subscription_scan_view.dart';
 
 import '../models/invoice.dart';
 import '../models/user.dart';
-import '../subscriptions/subscription_detail_view.dart';
-import 'home_subscription_item.dart';
 
 class HomeCTA {
   final String text;
@@ -129,6 +133,7 @@ class _HomeState extends State<HomeView> {
                   ),
 
                   Material(
+                    borderRadius: BorderRadius.circular(24.0),
                     child: InkWell(
                         onTap: () =>
                             Navigator.push(context, MaterialPageRoute(builder: (context) => SettingsView(controller: widget.settingsController))),
@@ -168,6 +173,7 @@ class _HomeState extends State<HomeView> {
                   HomeCTA(icon: Icons.home_repair_service_outlined, text: "Storage"),
                   HomeCTA(icon: Icons.bed_rounded, text: "Room")
                 ].map<Material>((HomeCTA cta) => Material(
+                  borderRadius: BorderRadius.circular(24.0),
                   child: InkWell(
                     onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SubscriptionScanView())),
                     child: Container(

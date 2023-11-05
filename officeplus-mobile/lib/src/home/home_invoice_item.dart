@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/models/invoice.dart';
+import 'package:intl/intl.dart';
+
+import '../models/invoice.dart';
 
 class HomeInvoiceItem extends StatelessWidget {
   final Invoice invoice;
@@ -11,11 +13,44 @@ class HomeInvoiceItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Column(children: []),
-        Text("")
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              invoice.subscription!.location!.title!,
+              style: const TextStyle(
+                  fontSize: 12.0,
+                  fontWeight: FontWeight.w900
+              ),
+            ),
+
+            Text(
+              DateFormat.yMd().format(invoice.createdAt!),
+              style: const TextStyle(
+                  fontSize: 10.0,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.blueGrey
+              ),
+            ),
+          ],
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: Text(
+            'Rp. ${invoice.total!}',
+            style: TextStyle(
+                color: Colors.blueGrey.shade500,
+                fontWeight: FontWeight.w900,
+                fontSize: 12.0
+            ),
+          ),
+        )
       ],
     );
   }
