@@ -50,6 +50,6 @@ class Device extends Model
     ];
 
     public function location(): HasOne {
-        return $this->hasOne(Location::class,"id","location_id");
+        return $this->hasOne(Location::class, "id", "location_id");
     }
 }

@@ -227,19 +227,22 @@ class InvoiceController extends Controller
 
         if (!$keyword || $keyword == '') {
             array_push($messages, new Message('Keyword for search cannot be empty', MessageType::ERROR));
+            return redirect('/invoices')->with('messages', $messages);
         }
 
-        $invoices = Invoice::whereHas('user', function (Builder $query) use ( $keyword ) {
-            $query->where('name', 'like', '%' . $keyword . '%')
-                ->orWhere('phone', 'like', '%' . $keyword . '%');
+        $invoices = Invoice::whereHas('subscription', function ($query) use ($keyword) {
+            $query->whereHas('user', function ($subQuery) use ($keyword) {
+                $subQuery->where('phone', 'like', '%'.$keyword.'%')
+                    ->orWhere('name', 'like', '%'.$keyword.'%');
+            });
         })->paginate(10);
 
-        if (!$invoices) {
+        if (!$invoices || $invoices->isEmpty()) {
             array_push($messages, new Message('No search results found!', MessageType::ERROR));
             return redirect('/invoices')->with('messages', $messages);
         }
 
-        $users = User::where('type', 'MEMBER');
+        $users = User::where('type', 'MEMBER')->get();
         $locations = Location::where('active', true)->where('state', LocationState::AVAILABLE)->get();
 
         return view('pages.invoice', ['invoices'=> $invoices, 'users' => $users, 'locations' => $locations, 'messages'=> $messages]);
