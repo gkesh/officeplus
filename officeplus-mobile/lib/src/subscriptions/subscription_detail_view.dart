@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:officeplus/src/subscriptions/subscription_controller.dart';
+import 'package:officeplus/src/subscriptions/subscription_service.dart';
 
 import '../components/custom_app_bar.dart';
 import '../components/custom_circle_progress.dart';
 import '../components/custom_location_box.dart';
 import '../components/custom_device_toggle.dart';
 
+import '../models/device.dart';
 import '../theme.dart';
 
 import '../models/location.dart';
@@ -12,8 +16,9 @@ import '../models/subscription.dart';
 
 class SubscriptionDetailView extends StatefulWidget {
   final Subscription subscription;
+  final SubscriptionController controller = SubscriptionController(SubscriptionService());
 
-  const SubscriptionDetailView({
+  SubscriptionDetailView({
     super.key,
     required this.subscription
   });
@@ -178,8 +183,20 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                     child: Material(
                       borderRadius: BorderRadius.circular(24.0),
                       child: InkWell(
-                        onTap: () => {
-                          setState(() => _subscription.location!.devices![entry.key].status = !(_subscription.location!.devices![entry.key].status!))
+                        onTap: () {
+                          Device device = _subscription.location!.devices![entry.key];
+
+                          widget.controller.toggleDevice(device.id).then((value) {
+                            setState(() => _subscription.location!.devices![entry.key].status = !device.status!);
+                          }).catchError((e) {
+                            Fluttertoast.showToast(
+                                msg: "Failed to perform action",
+                                backgroundColor: CustomColors.primary,
+                                textColor: Colors.white,
+                                fontSize: 14.0,
+                                gravity: ToastGravity.TOP
+                            );
+                          });
                         },
                         child: CustomDeviceToggle(device: entry.value),
                       ),

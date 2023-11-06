@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/location.dart';
+import '../routes.dart';
 import '../theme.dart';
 
 class CustomLocationView extends StatelessWidget {
@@ -26,7 +27,7 @@ class CustomLocationView extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(12.0),
             child: Image.network(
-                location.image!,
+                '${Routes.productsApi}${location.image!}',
                 height: 80.0,
                 width: 80.0,
                 fit: BoxFit.fill
@@ -49,12 +50,25 @@ class CustomLocationView extends StatelessWidget {
                 ),
               ),
 
-              Text(
-                  location.address!,
-                  style: TextStyle(
-                      fontSize: 12.0,
-                      color: Colors.grey.shade600
+              Wrap(
+                children: [
+                  SizedBox(
+                    width: MediaQuery.sizeOf(context).width * 0.5,
+                    child: Row(
+                      children: [
+                        Expanded(
+                            child: Text(
+                                location.address!,
+                                style: TextStyle(
+                                    fontSize: 12.0,
+                                    color: Colors.grey.shade600
+                                )
+                            )
+                        )
+                      ],
+                    ),
                   )
+                ],
               ),
 
               Container(

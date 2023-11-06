@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../routes.dart';
 import '../theme.dart';
 import '../models/subscription.dart';
 
@@ -25,7 +26,7 @@ class HomeSubscriptionItem extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(12.0),
               child: Image.network(
-                subscription.location!.image!,
+                '${Routes.productsApi}${subscription.location!.image!}',
                 height: 40.0,
                 width: 40.0,
               ),

@@ -78,6 +78,25 @@ class DeviceController extends Controller
         return redirect($url)->with('messages', $messages);
     }
 
+    public function toggleState(Request $request, string $deviceId) {
+        $device = Device::find($deviceId);
+
+        if (!$device) {
+            return response()->json([
+                'message' => 'Failed to find device'
+            ], 404);
+        }
+
+        $device->status = !$device->status;
+        $device->save();
+
+        $message = $device->status? 'Device turned on': 'Device turned off';
+
+        return response()->json([
+            'message'=> $message
+        ], 200);
+    }
+
     public function toggleActivation(Request $request, string $deviceId) {
         $messages = array();
 

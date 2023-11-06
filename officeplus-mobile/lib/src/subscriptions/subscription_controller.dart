@@ -6,6 +6,5 @@ class SubscriptionController {
 
   final SubscriptionService _subscriptionService;
 
-  Future<Location> fetchLocation(id) => _subscriptionService.fetchLocation(id);
   Future<void> toggleDevice(id) => _subscriptionService.toggleDevice(id);
 }

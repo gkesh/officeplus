@@ -2,19 +2,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:officeplus/src/auth/auth_controller.dart';
 import 'package:officeplus/src/auth/auth_login_view.dart';
 import 'package:officeplus/src/models/user.dart';
 
 import 'home/home_view.dart';
 import 'settings/settings_controller.dart';
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({
     super.key,
     required this.settingsController,
+    required this.authController
   });
 
   final SettingsController settingsController;
+  final AuthController authController;
+
+  @override
+  State<MyApp> createState() => _MyState();
+}
+
+class _MyState extends State<MyApp> {
+  late User? _user;
+
+  @override
+  void initState() {
+    super.initState();
+
+    widget.authController.auth().then((value) {
+      setState(() {
+        _user = value;
+      });
+    }).catchError((e) {
+      setState(() {
+        _user = null;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +48,7 @@ class MyApp extends StatelessWidget {
     // The ListenableBuilder Widget listens to the SettingsController for changes.
     // Whenever the user updates their settings, the MaterialApp is rebuilt.
     return ListenableBuilder(
-      listenable: settingsController,
+      listenable: widget.settingsController,
       builder: (BuildContext context, Widget? child) {
         return MaterialApp(
           // Providing a restorationScopeId allows the Navigator built by the
@@ -51,18 +76,18 @@ class MyApp extends StatelessWidget {
           // The appTitle is defined in .arb files found in the localization
           // directory.
           onGenerateTitle: (BuildContext context) =>
-              AppLocalizations.of(context)!.appTitle,
+          AppLocalizations.of(context)!.appTitle,
 
           // Define a light and dark color theme. Then, read the user's
           // preferred ThemeMode (light, dark, or system default) from the
           // SettingsController to display the correct theme.
           theme: ThemeData(
-            textTheme: GoogleFonts.nunitoSansTextTheme(
-              Theme.of(context).textTheme
-            )
+              textTheme: GoogleFonts.nunitoSansTextTheme(
+                  Theme.of(context).textTheme
+              )
           ),
           darkTheme: ThemeData.dark(),
-          themeMode: settingsController.themeMode,
+          themeMode: widget.settingsController.themeMode,
 
           // Define a function to handle named routes in order to support
           // Flutter web url navigation and deep linking.
@@ -70,24 +95,15 @@ class MyApp extends StatelessWidget {
             return MaterialPageRoute<void>(
               settings: routeSettings,
               builder: (BuildContext context) {
-                switch (routeSettings.name) {
-                  case AuthLoginView.routeName:
-                    return AuthLoginView();
-                  case HomeView.routeName:
-                    return HomeView(
-                      settingsController: settingsController,
-                      user: User(
-                        id: 1,
-                        name: "John Doe",
-                        type: UserType.member,
-                        email: "johndoe@mail.com",
-                        phone: "9864284002",
-                        profile: "https://pbs.twimg.com/media/FjU2lkcWYAgNG6d.jpg"
-                      ),
-                    );
-                  default:
-                    return AuthLoginView();
-                }
+                return _user == null ?
+                  AuthLoginView(
+                    authController: widget.authController,
+                    settingsController: widget.settingsController
+                  ) :
+                  HomeView(
+                    user: _user!,
+                    settingsController: widget.settingsController
+                  );
               },
             );
           },

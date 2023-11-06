@@ -7,6 +7,7 @@ use App\Models\Badge;
 use App\Traits\Enumifier;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
 
 enum LocationType: string implements Badged {
@@ -74,4 +75,8 @@ class Location extends Model
         'type' => LocationType::class,
         'state' => LocationState::class
     ];
+
+    public function devices(): HasMany {
+        return $this->hasMany(Device::class);
+    }
 }

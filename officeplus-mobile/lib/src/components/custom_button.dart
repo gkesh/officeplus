@@ -27,6 +27,7 @@ class CustomButton extends StatelessWidget {
           ]
         ),
         child: ElevatedButton(
+          onPressed: onTap,
           style: ElevatedButton.styleFrom(
             backgroundColor: CustomColors.primary,
             foregroundColor: Colors.white,
@@ -41,8 +42,7 @@ class CustomButton extends StatelessWidget {
                 fontSize: 16.0,
                 fontWeight: FontWeight.w800
             ),
-          ),
-          onPressed: () => onTap,
+          )
         ));
   }
 }

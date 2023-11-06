@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../routes.dart';
 import '../theme.dart';
 
 import './home_controller.dart';
@@ -38,7 +39,7 @@ class HomeView extends StatefulWidget {
     required this.settingsController
   });
 
-  static const String routeName = '/';
+  static const String routeName = '/home';
 
   @override
   State<HomeView> createState() => _HomeState();
@@ -48,9 +49,41 @@ class _HomeState extends State<HomeView> {
   late List<Subscription>? _subscriptions;
   late List<Invoice>? _invoices;
 
+  bool _subscriptionsLoading = true;
+  bool _invoicesLoading = true;
+
+  String _subscriptionsText = "No active subscriptions";
+  String _invoicesText = "No pending invoices";
+
   @override
   void initState() {
     super.initState();
+
+    widget.homeController.subscriptions().then((value) {
+      setState(() {
+        _subscriptions = value;
+        _subscriptionsLoading = false;
+      });
+    }).catchError((e) {
+      setState(() {
+        _subscriptions = null;
+        _subscriptionsText = "Failed to load subscriptions";
+        _subscriptionsLoading = false;
+      });
+    });
+
+    widget.homeController.invoices().then((value) {
+      setState(() {
+        _invoices = value;
+        _invoicesLoading = false;
+      });
+    }).catchError((e) {
+      setState(() {
+        _invoices = null;
+        _invoicesText = "Failed to load invoices";
+        _invoicesLoading = false;
+      });
+    });
   }
 
   @override
@@ -60,9 +93,6 @@ class _HomeState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    _subscriptions = widget.homeController.subscriptions();
-    _invoices = widget.homeController.invoices();
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -82,7 +112,7 @@ class _HomeState extends State<HomeView> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(25.0),
                         child: Image.network(
-                          widget.user.profile!,
+                          '${Routes.avatarsApi}${widget.user.profile!}',
                           height: 75.0,
                           width: 75.0,
                         ),
@@ -285,36 +315,50 @@ class _HomeState extends State<HomeView> {
 
                     const SizedBox(height: 20.0),
 
-                    _subscriptions != null && _subscriptions!.isNotEmpty ? Column(
-                      children: [
-                        ..._subscriptions!.map<Container>((Subscription subscription) {
-                          return Container(
-                            decoration: BoxDecoration(
-                                border: Border(
-                                    top: BorderSide(
-                                        color: Colors.blueGrey.shade50
-                                    )
-                                )
-                            ),
-                            padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
-                            child: Material(
-                              color: Colors.white,
-                              child: InkWell(
-                                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionDetailView(subscription: subscription))),
-                                child: HomeSubscriptionItem(subscription: subscription),
-                              ),
-                            ),
-                          );
-                        }).toList()
-                      ],
-                    ) :
-                    Text(
-                      "No active subscriptions",
-                      style: TextStyle(
-                          fontSize: 14.0,
-                          color: Colors.blueGrey.shade500,
-                          fontWeight: FontWeight.w900
+                    _subscriptionsLoading ?
+                    Container(
+                      padding: const EdgeInsets.all(25.0),
+                      child: CircularProgressIndicator(
+                        color: CustomColors.primary,
+                        strokeWidth: 4.0
                       ),
+                    ) :
+                    (
+                      _subscriptions != null && _subscriptions!.isNotEmpty ? Column(
+                        children: [
+                          ..._subscriptions!.map<Container>((Subscription subscription) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  top: BorderSide(
+                                      color: Colors.blueGrey.shade50
+                                  )
+                                )
+                              ),
+                              padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
+                              child: Material(
+                                color: Colors.white,
+                                child: InkWell(
+                                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionDetailView(subscription: subscription))),
+                                  child: HomeSubscriptionItem(subscription: subscription),
+                                ),
+                              ),
+                            );
+                          }).toList()
+                        ],
+                      ) :
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          _subscriptionsText,
+                          style: TextStyle(
+                              fontSize: 14.0,
+                              fontStyle: FontStyle.italic,
+                              color: Colors.blueGrey.shade500,
+                              fontWeight: FontWeight.w900
+                          ),
+                        ),
+                      )
                     )
                   ],
                 ),
@@ -389,27 +433,35 @@ class _HomeState extends State<HomeView> {
 
                     const SizedBox(height: 20.0),
 
-                    _invoices != null && _invoices!.isNotEmpty ? Column(
+                    _invoicesLoading ?
+                    Container(
+                      padding: const EdgeInsets.all(25.0),
+                      child: CircularProgressIndicator(
+                          color: CustomColors.primary,
+                          strokeWidth: 4.0
+                      ),
+                    ) :
+                    (_invoices != null && _invoices!.isNotEmpty ? Column(
                       children: [
                         ..._invoices!.map<Container>((Invoice invoice) {
                           return Container(
-                            decoration: BoxDecoration(
-                                border: Border(
-                                    top: BorderSide(
-                                        color: Colors.blueGrey.shade50
-                                    )
-                                )
-                            ),
-                            padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
-                            child: HomeInvoiceItem(invoice: invoice)
+                              decoration: BoxDecoration(
+                                  border: Border(
+                                      top: BorderSide(
+                                          color: Colors.blueGrey.shade50
+                                      )
+                                  )
+                              ),
+                              padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
+                              child: HomeInvoiceItem(invoice: invoice)
                           );
                         }).toList()
                       ],
                     ) :
                     Padding(
-                        padding: const EdgeInsets.all(16.0),
+                      padding: const EdgeInsets.all(16.0),
                       child: Text(
-                        "No pending invoices",
+                        _invoicesText,
                         style: TextStyle(
                             fontSize: 14.0,
                             color: Colors.blueGrey.shade500,
@@ -417,7 +469,7 @@ class _HomeState extends State<HomeView> {
                             fontStyle: FontStyle.italic
                         ),
                       )
-                    )
+                    ))
                   ],
                 ),
               )

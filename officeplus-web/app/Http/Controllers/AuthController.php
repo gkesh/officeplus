@@ -29,7 +29,7 @@ class AuthController extends Controller
             return response()->json(['error' => 'Invalid user type, please user member account.'], 401);
         }
 
-        if (! $token = auth()->attempt($loginValidator->validated())) {
+        if (! $token = auth()->guard('api')->attempt($loginValidator->validated())) {
             return response()->json(['error' => 'Unauthorized'], 401);
         }
 
@@ -40,7 +40,7 @@ class AuthController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|between:2,100',
             'email' => 'string|email|max:100',
-            'phone' => 'required|tel|max:10',
+            'phone' => 'required|string|max:10',
             'password' => 'required|string|confirmed|min:8',
             'type' => 'required|in:MEMBER,STAFF',
         ]);
@@ -62,12 +62,12 @@ class AuthController extends Controller
     }
 
     public function logout() {
-        auth()->logout();
+        auth()->guard('api')->logout();
         return response()->json(['message' => 'User successfully signed out']);
     }
 
     public function refresh() {
-        return $this->createNewToken(auth()->refresh());
+        return $this->createNewToken(auth()->guard('api')->refresh());
     }
 
     public function userProfile() {
@@ -78,8 +78,8 @@ class AuthController extends Controller
         return response()->json([
             'access_token' => $token,
             'token_type' => 'bearer',
-            'expires_in' => auth()->factory()->getTTL() * 60,
-            'user' => auth()->user()
+            'expires_in' => auth('api')->factory()->getTTL() * 60,
+            'user' => auth('api')->user()
         ]);
     }
 }

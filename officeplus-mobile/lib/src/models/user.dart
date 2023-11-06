@@ -26,6 +26,7 @@ class User {
   String? phone;
   UserType? type;
   String? profile;
+  String? accessToken;
   bool? active;
 
   User({
@@ -35,6 +36,7 @@ class User {
     this.phone,
     this.type,
     this.profile,
+    this.accessToken,
     this.active = true
   });
 
@@ -48,12 +50,13 @@ class User {
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-      id: json['id'] as int,
-      name: json['name'],
-      email: json['email'],
-      phone: json['phone'],
-      type: UserType.values.byName(Casing.camelCase(json['type'])),
-      profile: json['profile']
+      id: json['user']['id'] as int,
+      name: json['user']['name'],
+      email: json['user']['email'],
+      phone: json['user']['phone'],
+      type: UserType.values.byName(Casing.camelCase(json['user']['type'])),
+      profile: json['user']['profile'],
+      accessToken: json['access_token']
     );
   }
 }

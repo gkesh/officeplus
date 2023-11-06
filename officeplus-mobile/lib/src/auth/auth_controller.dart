@@ -1,0 +1,14 @@
+import 'package:officeplus/src/auth/auth_service.dart';
+
+import '../models/user.dart';
+
+class AuthController {
+  AuthController(this._authService);
+
+  final AuthService _authService;
+
+  Future<User> login(String phone, String password) => _authService.login(phone, password);
+  Future<void> logout() => _authService.logout();
+  Future<User> register(User user) => _authService.register(user);
+  Future<User?> auth() => _authService.auth();
+}

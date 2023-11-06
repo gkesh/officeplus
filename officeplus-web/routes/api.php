@@ -1,6 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DeviceController;
+use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\LocationController;
+use App\Http\Controllers\SubscriptionController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,25 +19,56 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-//     return $request->user();
-// });
-
-
 Route::group([
     'middleware' => 'api',
     'prefix' => 'auth'
-], function ($router) {
-    Route::post('/login', [AuthController::class, 'login']);
-    Route::post('/register', [AuthController::class, 'register']);
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::post('/refresh', [AuthController::class, 'refresh']);
-    Route::get('/profile', [AuthController::class, 'userProfile']);
+], function () {
+    Route::controller(AuthController::class)->group(function () {
+        Route::post('/login', 'login');
+        Route::post('/register', 'register');
+        Route::post('/logout', 'logout');
+        Route::post('/refresh', 'refresh');
+        Route::get('/profile', 'userProfile');
+    });
 });
 
 Route::group([
     'middleware' => 'api',
     'prefix' => 'subscriptions'
-], function ($router) {
-    Route::post('/', []);
+], function () {
+    Route::controller(SubscriptionController::class)->group(function () {
+        Route::middleware('jwt.auth')->get('/', 'listByUser');
+    });
+});
+
+Route::group([
+    'middleware' => 'api',
+    'prefix'=> 'transactions'
+], function () {
+    Route::controller(TransactionController::class)->group(function () {});
+});
+
+Route::group([
+    'middleware' => 'api',
+    'prefix'=> 'locations'
+], function () {
+    Route::controller(LocationController::class)->group(function () {});
+});
+
+Route::group([
+    'middleware' => 'api',
+    'prefix'=> 'invoices'
+], function () {
+    Route::controller(InvoiceController::class)->group(function () {
+        Route::middleware('jwt.auth')->get('/', 'listByUser');
+    });
+});
+
+Route::group([
+    'middleware' => 'api',
+    'prefix'=> 'devices'
+], function () {
+    Route::controller(DeviceController::class)->group(function () {
+        Route::middleware('jwt.auth')->get('/{deviceId}/toggle-state', 'toggleState');
+    });
 });

@@ -11,17 +11,23 @@ use App\Models\Subscription;
 use App\Models\User;
 use App\Models\UserType;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class InvoiceController extends Controller
 {
     public function list(array $extras = []) {
         $invoices = Invoice::where('user_id', Auth::user()->id)->orderBy('created_at', 'desc')->paginate(10);
         return view('pages.invoice', array_merge(['invoices' => $invoices], $extras));
+    }
+
+    public function listByUser() {
+        $invoices = Invoice::with(['subscription' => ['location']])->whereHas('subscription', function($query) {
+            $query->where('user_id', auth('api')->user()->id);
+        })->orderBy('created_at', 'desc')->get();
+
+        return response()->json($invoices);
     }
 
     /**

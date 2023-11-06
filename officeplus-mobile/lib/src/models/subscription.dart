@@ -62,7 +62,7 @@ class Subscription {
     return Subscription(
       id: json['id'] as int,
       locationId: json['location_id'] as int,
-      location: Location.fromJson(json['location']),
+      location: json['location'] != null ? Location.fromJson(json['location']): null,
       userId: json['user_id'] as int,
       duration: json['duration'] as int,
       unit: DurationUnit.values.byName(Casing.camelCase(json['duration_unit'])),

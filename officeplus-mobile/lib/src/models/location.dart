@@ -54,7 +54,7 @@ class Location {
       longitude: json['longitude'] as double,
       latitude: json['latitude'] as double,
       type: LocationType.values.byName(Casing.camelCase(json['type'])),
-      devices: json['devices'].map((Map<String, dynamic> device) => Device.fromJson(device)),
+      devices: json['devices'] != null ? json['devices'].map<Device>((dynamic device) => Device.fromJson(device as Map<String, dynamic>)).toList(): [],
       active: json['active'],
       image: json['image']
     );

@@ -76,6 +76,6 @@ Route::prefix('transactions')->group(function () {
 
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'index')->name('login');
-    Route::get('/logout', 'logout')->name('logout');
+    Route::get('/logout', 'logout')->middleware('auth:web')->name('logout');
     Route::post('/login', 'authenticate')->name('authenticate');
 });

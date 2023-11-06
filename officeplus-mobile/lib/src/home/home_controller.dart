@@ -7,6 +7,6 @@ class HomeController {
 
   final HomeService _homeService;
 
-  List<Subscription> subscriptions() => _homeService.subscriptions();
-  List<Invoice> invoices() => _homeService.invoices();
+  Future<List<Subscription>> subscriptions() => _homeService.subscriptions();
+  Future<List<Invoice>> invoices() => _homeService.invoices();
 }
