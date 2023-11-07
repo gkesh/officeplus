@@ -35,7 +35,7 @@
     @if($current == "locations")
         <script lang="javascript">
             const generateQR = (plain) => {
-                QRCode.toDataURL(plain, { errorCorrectionLevel: 'H' }, function (err, url) {
+                QRCode.toDataURL(`OFPLOC#${plain}`, { errorCorrectionLevel: 'H' }, function (err, url) {
                     if (err) {
                         console.error(`Failed to generate QR Code: ${err}`);
                         return;

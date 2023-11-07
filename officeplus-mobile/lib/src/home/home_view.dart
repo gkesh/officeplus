@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+// import 'package:officeplus/src/components/custom_button.dart';
 
 import '../routes.dart';
 import '../theme.dart';
@@ -124,7 +125,7 @@ class _HomeState extends State<HomeView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Hi, ${widget.user.name!}',
+                            "Hi, ${widget.user.name!.split(' ').first}",
                             style: const TextStyle(
                                 fontSize: 18.0,
                                 fontWeight: FontWeight.w900
@@ -205,7 +206,7 @@ class _HomeState extends State<HomeView> {
                 ].map<Material>((HomeCTA cta) => Material(
                   borderRadius: BorderRadius.circular(24.0),
                   child: InkWell(
-                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SubscriptionScanView())),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionScanView(settingsController: widget.settingsController))),
                     child: Container(
                       width: 100.0,
                       height: 100.0,
@@ -318,10 +319,18 @@ class _HomeState extends State<HomeView> {
                     _subscriptionsLoading ?
                     Container(
                       padding: const EdgeInsets.all(25.0),
-                      child: CircularProgressIndicator(
-                        color: CustomColors.primary,
-                        strokeWidth: 4.0
-                      ),
+                      child: Center(
+                        child: SizedBox(
+                          height: 30.0,
+                          width: 30.0,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                                color: CustomColors.primary,
+                                strokeWidth: 4.0
+                            ),
+                          ),
+                        ),
+                      )
                     ) :
                     (
                       _subscriptions != null && _subscriptions!.isNotEmpty ? Column(
@@ -436,10 +445,18 @@ class _HomeState extends State<HomeView> {
                     _invoicesLoading ?
                     Container(
                       padding: const EdgeInsets.all(25.0),
-                      child: CircularProgressIndicator(
-                          color: CustomColors.primary,
-                          strokeWidth: 4.0
-                      ),
+                      child: Center(
+                        child: SizedBox(
+                          height: 30.0,
+                          width: 30.0,
+                          child: Center(
+                            child: CircularProgressIndicator(
+                                color: CustomColors.primary,
+                                strokeWidth: 4.0
+                            ),
+                          ),
+                        ),
+                      )
                     ) :
                     (_invoices != null && _invoices!.isNotEmpty ? Column(
                       children: [
@@ -472,7 +489,15 @@ class _HomeState extends State<HomeView> {
                     ))
                   ],
                 ),
-              )
+              ),
+
+              // Refresh Button
+              // CustomButton(
+              //   onTap: () {
+              //     setState(() {});
+              //   },
+              //   text: "Refresh"
+              // )
             ],
           ),
         ),

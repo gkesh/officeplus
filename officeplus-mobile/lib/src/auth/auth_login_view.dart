@@ -162,7 +162,7 @@ class AuthLoginView extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14.0
                               ),
-                              recognizer: TapGestureRecognizer()..onTap = () => Navigator.push(context, MaterialPageRoute(builder: (context) => AuthRegisterView()))
+                              recognizer: TapGestureRecognizer()..onTap = () => Navigator.push(context, MaterialPageRoute(builder: (context) => AuthRegisterView(authController: authController, settingsController: settingsController,)))
                           ))
                         ],
                       )

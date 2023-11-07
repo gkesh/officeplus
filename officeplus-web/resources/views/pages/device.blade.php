@@ -66,7 +66,7 @@
                                             @endphp
                                             <p class="text-gray-900 whitespace-no-wrap">
                                                 <span class="text-[0.8em] font-semibold px-3 py-[6px] rounded-full bg-{{ $stateColor }}-200 text-{{ $stateColor }}-600 capitalize">
-                                                    {{ $device->state ? 'Turned On': 'Turned Off' }}
+                                                    {{ $device->status ? 'Turned On': 'Turned Off' }}
                                                 </span>
                                             </p>
                                         </td>

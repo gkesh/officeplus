@@ -17,6 +17,16 @@ class LocationController extends Controller
         return view('pages.location', array_merge(['locations' => $locations], $extras));
     }
 
+    public function findById($id) {
+        $location = Location::find($id);
+
+        if (!$location) {
+            return response()->json(['message'=> 'Location not found'], 404);
+        }
+
+        return response()->json($location);
+    }
+
     // Show locations
     public function index() {
         return $this->list();

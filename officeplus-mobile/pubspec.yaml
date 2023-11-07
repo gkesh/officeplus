@@ -13,6 +13,7 @@ dependencies:
   dart_casing: ^3.0.1
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^16.1.0
   flutter_localizations:
     sdk: flutter
   flutter_secure_storage: ^9.0.0

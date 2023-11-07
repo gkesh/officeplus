@@ -8,7 +8,9 @@ class AuthController {
   final AuthService _authService;
 
   Future<User> login(String phone, String password) => _authService.login(phone, password);
+  Future<User> refresh() => _authService.refresh();
   Future<void> logout() => _authService.logout();
   Future<User> register(User user) => _authService.register(user);
   Future<User?> auth() => _authService.auth();
+  Future<Duration?> tokenExpiryDuration() => _authService.tokenExpiryDuration();
 }

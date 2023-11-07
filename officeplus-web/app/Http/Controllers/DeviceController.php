@@ -16,6 +16,16 @@ class DeviceController extends Controller
         return view('pages.device', array_merge(['devices' => $devices], $extras));
     }
 
+    public function findByCode(Request $request, String $code) {
+        $device = Device::where('code', $code)->first();
+
+        if (!$device) {
+            return response()->json(['message'=> 'Could not find device with code '. $code ],404);
+        }
+
+        return response()->json($device);
+    }
+
     public function index() {
         $locations = Location::where('active', true)->get();
         return $this->list(['locations' => $locations]);

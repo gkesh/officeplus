@@ -26,6 +26,7 @@ class User {
   String? phone;
   UserType? type;
   String? profile;
+  String? password;
   String? accessToken;
   bool? active;
 
@@ -37,6 +38,7 @@ class User {
     this.type,
     this.profile,
     this.accessToken,
+    this.password,
     this.active = true
   });
 
@@ -44,8 +46,9 @@ class User {
     'name': name,
     'email': email,
     'phone': phone,
-    'type': type?.index,
-    'profile': profile
+    'type': type!.str,
+    'profile': profile,
+    'password': password
   };
 
   factory User.fromJson(Map<String, dynamic> json) {

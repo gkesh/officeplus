@@ -26,8 +26,8 @@ Route::group([
     Route::controller(AuthController::class)->group(function () {
         Route::post('/login', 'login');
         Route::post('/register', 'register');
-        Route::post('/logout', 'logout');
-        Route::post('/refresh', 'refresh');
+        Route::middleware('jwt.auth')->post('/logout', 'logout');
+        Route::middleware('jwt.auth')->post('/refresh', 'refresh');
         Route::get('/profile', 'userProfile');
     });
 });
@@ -52,7 +52,9 @@ Route::group([
     'middleware' => 'api',
     'prefix'=> 'locations'
 ], function () {
-    Route::controller(LocationController::class)->group(function () {});
+    Route::controller(LocationController::class)->group(function () {
+        Route::middleware('jwt.auth')->get('/{id}', 'findById');
+    });
 });
 
 Route::group([
@@ -69,6 +71,7 @@ Route::group([
     'prefix'=> 'devices'
 ], function () {
     Route::controller(DeviceController::class)->group(function () {
+        Route::get('/{code}', 'findByCode');
         Route::middleware('jwt.auth')->get('/{deviceId}/toggle-state', 'toggleState');
     });
 });

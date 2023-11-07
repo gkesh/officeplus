@@ -7,6 +7,24 @@ import '../models/user.dart';
 import '../routes.dart';
 
 class AuthService {
+  final FlutterSecureStorage storage;
+
+  AuthService({
+    this.storage = const FlutterSecureStorage()
+  });
+
+  Future<User> initialize(http.Response response) async {
+    await storage.write(key: "user", value: response.body);
+
+    Map<String, dynamic> decodedUser = jsonDecode(response.body) as Map<String, dynamic>;
+    final tokenExpiryDate = DateTime.now().add(Duration(seconds: decodedUser['expires_in'] as int));
+
+    await storage.write(key: "token", value: decodedUser['access_token']);
+    await storage.write(key: "token_expiry_date", value: tokenExpiryDate.toIso8601String());
+
+    return User.fromJson(decodedUser);
+  }
+
   Future<User> login(String phone, String password) async {
     final response = await http.post(
       Uri.parse("${Routes.authApi}/login"),
@@ -17,19 +35,29 @@ class AuthService {
     );
 
     if (response.statusCode == 200) {
-      const FlutterSecureStorage storage = FlutterSecureStorage();
-      await storage.write(key: "user", value: response.body);
-
-      Map<String, dynamic> decodedUser = jsonDecode(response.body) as Map<String, dynamic>;
-      await storage.write(key: "token", value: decodedUser['access_token']);
-      return User.fromJson(decodedUser);
+      return initialize(response);
     } else {
       throw Exception('Failed to login user');
     }
   }
 
+  Future<User> refresh() async {
+    final String token = (await storage.read(key: "token"))!;
+    final response = await http.post(
+      Uri.parse("${Routes.authApi}/refresh"),
+      headers:{
+        'Authorization': 'Bearer $token'
+      }
+    );
+
+    if (response.statusCode == 200) {
+      return initialize(response);
+    } else {
+      throw Exception("Failed to refresh token");
+    }
+  }
+
   Future<void> logout() async {
-    const FlutterSecureStorage storage = FlutterSecureStorage();
     final String token = (await storage.read(key: "token"))!;
 
     final response = await http.post(
@@ -62,7 +90,6 @@ class AuthService {
   }
 
   Future<User?> auth() async {
-    const FlutterSecureStorage storage = FlutterSecureStorage();
     String? encodedUser = await storage.read(key: "user");
 
     if (encodedUser != null) {
@@ -70,5 +97,16 @@ class AuthService {
     } else {
       return null;
     }
+  }
+
+  Future<Duration?> tokenExpiryDuration() async {
+    String? tokenExpiryDateStr = (await storage.read(key: "token_expiry_date"));
+
+    if (tokenExpiryDateStr == null) {
+      return null;
+    }
+
+    DateTime tokenExpiryDate = DateTime.parse(tokenExpiryDateStr);
+    return DateTime.now().difference(tokenExpiryDate);
   }
 }

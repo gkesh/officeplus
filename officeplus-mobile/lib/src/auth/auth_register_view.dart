@@ -1,21 +1,29 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:officeplus/src/auth/auth_controller.dart';
 import 'package:officeplus/src/components/custom_button.dart';
 import 'package:officeplus/src/components/custom_text_field.dart';
+import 'package:officeplus/src/settings/settings_controller.dart';
 import 'package:officeplus/src/theme.dart';
+
+import '../home/home_view.dart';
+import '../models/user.dart';
 
 class AuthRegisterView extends StatelessWidget {
   AuthRegisterView({
-    super.key
+    super.key,
+    required this.authController,
+    required this.settingsController
   });
 
   // Controllers
+  final AuthController authController;
+  final SettingsController settingsController;
   final phoneNumberController = TextEditingController();
   final passwordController = TextEditingController();
   final fullNameController = TextEditingController();
   final emailController = TextEditingController();
-
-  void signUp() {}
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +118,58 @@ class AuthRegisterView extends StatelessWidget {
                     // Login Button
                     CustomButton(
                       text: 'Sign Un',
-                      onTap: signUp,
+                      onTap: () {
+                        Fluttertoast.showToast(
+                            msg: "Create account, please wait..",
+                            backgroundColor: Colors.black54,
+                            textColor: Colors.white,
+                            fontSize: 14.0,
+                            gravity: ToastGravity.TOP
+                        );
+
+                        String name = fullNameController.text;
+                        String email = emailController.text;
+                        String phone = phoneNumberController.text;
+                        String password = passwordController.text;
+
+                        User user = User(
+                          name: name,
+                          email: email,
+                          phone: phone,
+                          password: password,
+                          type: UserType.member
+                        );
+
+                        authController.register(user).then((account) {
+                          authController.login(account.phone!, user.password!).then((auth) {
+                            Fluttertoast.showToast(
+                                msg: "Registered successfully, Logging in!",
+                                backgroundColor: Colors.black54,
+                                textColor: Colors.white,
+                                fontSize: 14.0,
+                                gravity: ToastGravity.TOP
+                            );
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => HomeView(user: auth, settingsController: settingsController)));
+                          }).catchError((e) {
+                            Fluttertoast.showToast(
+                                msg: "Failed automatic login, please try again!",
+                                backgroundColor: CustomColors.primary,
+                                textColor: Colors.white,
+                                fontSize: 14.0,
+                                gravity: ToastGravity.TOP
+                            );
+                            Navigator.pop(context);
+                          });
+                        }).catchError((e) {
+                          Fluttertoast.showToast(
+                              msg: "Failed to create account!",
+                              backgroundColor: CustomColors.primary,
+                              textColor: Colors.white,
+                              fontSize: 14.0,
+                              gravity: ToastGravity.TOP
+                          );
+                        });
+                      },
                     ),
 
                     // Spacing

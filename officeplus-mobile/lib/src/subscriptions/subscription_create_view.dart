@@ -1,4 +1,11 @@
+import 'package:dart_casing/dart_casing.dart';
 import 'package:flutter/material.dart';
+import 'package:officeplus/src/models/subscription.dart';
+import 'package:officeplus/src/models/transaction.dart';
+import 'package:officeplus/src/settings/settings_controller.dart';
+
+import '../payments/payment_create_view.dart';
+import './subscription_scan_view.dart';
 
 import '../components/custom_button.dart';
 import '../components/custom_dropdown_button.dart';
@@ -13,21 +20,31 @@ class SubscriptionCreateView extends StatelessWidget {
 
   SubscriptionCreateView({
     super.key,
-    required this.location
+    required this.location,
+    required this.settingsController
   });
 
+  final SettingsController settingsController;
   final paymentTypeController = TextEditingController();
   final durationController = TextEditingController();
   final durationUnitController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    final List<String> durationUnits = location.type == LocationType.desk ? ['Hour', 'Day']: ['Day'];
+    final List<String> paymentMethods = [
+      "iPaymu",
+      "Credit Card",
+      "Debit Card",
+      "Employee Credit"
+    ];
+
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         title: 'New Subscription',
         elevation: 0,
-        onBack: () => {},
+        onBack: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionScanView(settingsController: settingsController,))),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -78,11 +95,8 @@ class SubscriptionCreateView extends StatelessWidget {
 
                     CustomDropdownButton(
                         label: "Unit of Time",
-                        selection: "HOUR",
-                        items: const [
-                          "Hour",
-                          "Day"
-                        ],
+                        selection: "DAY",
+                        items: durationUnits,
                         controller: durationUnitController
                     ),
 
@@ -93,17 +107,25 @@ class SubscriptionCreateView extends StatelessWidget {
                     CustomDropdownButton(
                         label: "Payment Method",
                         selection: "IPAYMU",
-                        items: const [
-                          "iPaymu",
-                          "Credit Card",
-                          "Debit Card",
-                          "Employee Credit"
-                        ],
+                        items: paymentMethods,
                         controller: paymentTypeController
                     ),
                   ],
                 ),
-                CustomButton(onTap: () => {}, text: "Proceed to Payment")
+                CustomButton(onTap: () {
+                  int? duration = int.tryParse(durationController.text);
+                  DurationUnit durationUnit = DurationUnit.values.byName(Casing.camelCase(durationUnitController.text));
+                  TransactionMode mode = TransactionMode.values.byName(Casing.camelCase(paymentTypeController.text));
+
+                  Subscription subscription = Subscription(
+                    duration: duration,
+                    unit: durationUnit,
+                    location: location,
+                    locationId: location.id
+                  );
+
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentCreateView(subscription: subscription, transactionMode: mode, settingsController: settingsController)));
+                }, text: "Proceed to Payment")
               ],
             ),
           ),

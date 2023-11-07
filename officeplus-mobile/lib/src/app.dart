@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:officeplus/src/auth/auth_controller.dart';
 import 'package:officeplus/src/auth/auth_login_view.dart';
+import 'package:officeplus/src/components/custom_landing.dart';
 import 'package:officeplus/src/models/user.dart';
 
 import 'home/home_view.dart';
@@ -25,19 +26,46 @@ class MyApp extends StatefulWidget {
 
 class _MyState extends State<MyApp> {
   late User? _user;
+  late bool initComplete = false;
+
+  void nullifyUser() {
+    setState(() {
+      _user = null;
+      initComplete = true;
+    });
+  }
+
+  void initUser(User? user) {
+    setState(() {
+      _user = user;
+      initComplete = true;
+    });
+  }
 
   @override
   void initState() {
     super.initState();
 
-    widget.authController.auth().then((value) {
-      setState(() {
-        _user = value;
+    widget.authController.auth().then((user) {
+      widget.authController.tokenExpiryDuration().then((duration) {
+        if (duration == null) {
+          nullifyUser();
+        } else {
+          if (duration.inHours > 1) {
+            initUser(user);
+          } else {
+            widget.authController.refresh().then((user) {
+              initUser(user);
+            }).catchError((e) {
+              nullifyUser();
+            });
+          }
+        }
+      }).catchError((e) {
+        nullifyUser();
       });
     }).catchError((e) {
-      setState(() {
-        _user = null;
-      });
+      nullifyUser();
     });
   }
 
@@ -95,15 +123,19 @@ class _MyState extends State<MyApp> {
             return MaterialPageRoute<void>(
               settings: routeSettings,
               builder: (BuildContext context) {
-                return _user == null ?
+                if (initComplete) {
+                  return _user == null ?
                   AuthLoginView(
-                    authController: widget.authController,
-                    settingsController: widget.settingsController
+                      authController: widget.authController,
+                      settingsController: widget.settingsController
                   ) :
                   HomeView(
-                    user: _user!,
-                    settingsController: widget.settingsController
+                      user: _user!,
+                      settingsController: widget.settingsController
                   );
+                } else {
+                  return const CustomLanding();
+                }
               },
             );
           },

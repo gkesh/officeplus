@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:officeplus/src/settings/settings_controller.dart';
+import 'package:officeplus/src/subscriptions/subscription_controller.dart';
+import 'package:officeplus/src/subscriptions/subscription_create_view.dart';
+import 'package:officeplus/src/subscriptions/subscription_service.dart';
 
 import '../components/custom_app_bar.dart';
 import '../components/custom_qr_overlay.dart';
+import '../theme.dart';
 
 class SubscriptionScanView extends StatefulWidget {
-  const SubscriptionScanView({ super.key });
+  SubscriptionScanView({
+    super.key,
+    required this.settingsController
+  });
+
+  final SettingsController settingsController;
+  final SubscriptionController controller = SubscriptionController(SubscriptionService());
 
   @override
   State<SubscriptionScanView> createState() => _SubscriptionScanState();
@@ -13,6 +25,8 @@ class SubscriptionScanView extends StatefulWidget {
 
 class _SubscriptionScanState extends State<SubscriptionScanView> {
   bool scanComplete = false;
+  bool torchEnabled = false;
+  String officePlusQrPrefix = "OFPLOC#";
 
   void resetScan () {
     scanComplete = false;
@@ -67,10 +81,49 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
                   child: Stack(
                     children: [
                       MobileScanner(
-                        onDetect: (BarcodeCapture barcodes) {
+                        controller: MobileScannerController(
+                          detectionSpeed: DetectionSpeed.normal,
+                          torchEnabled: torchEnabled
+                        ),
+                        onDetect: (BarcodeCapture capture) {
                           if (!scanComplete) {
-                            // String code = barcodes.raw ?? '';
-                            scanComplete = true;
+                            List<Barcode> codes = capture.barcodes;
+                            String? code = codes.first.rawValue;
+
+                            if (code == null || !code.startsWith(officePlusQrPrefix)) {
+                              Fluttertoast.showToast(
+                                  msg: "Invalid QR, please check!",
+                                  backgroundColor: CustomColors.primary,
+                                  textColor: Colors.white,
+                                  fontSize: 14.0,
+                                  gravity: ToastGravity.TOP
+                              );
+                            } else {
+                              int id = int.tryParse(code.replaceAll(officePlusQrPrefix, '')) ?? -1;
+
+                              if (id > 0) {
+                                scanComplete = true;
+                                widget.controller.fetchLocation(id).then((location) {
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionCreateView(location: location, settingsController: widget.settingsController,)));
+                                }).catchError((e) {
+                                  Fluttertoast.showToast(
+                                      msg: "Failed to fetch location!",
+                                      backgroundColor: CustomColors.primary,
+                                      textColor: Colors.white,
+                                      fontSize: 14.0,
+                                      gravity: ToastGravity.TOP
+                                  );
+                                });
+                              } else {
+                                Fluttertoast.showToast(
+                                    msg: "Invalid location Id, please check!",
+                                    backgroundColor: CustomColors.primary,
+                                    textColor: Colors.white,
+                                    fontSize: 14.0,
+                                    gravity: ToastGravity.TOP
+                                );
+                              }
+                            }
                           }
                         },
                       ),
