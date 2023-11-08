@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:officeplus/src/models/location.dart';
 import 'package:officeplus/src/settings/settings_controller.dart';
 import 'package:officeplus/src/subscriptions/subscription_controller.dart';
 import 'package:officeplus/src/subscriptions/subscription_create_view.dart';
@@ -104,7 +105,22 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
                               if (id > 0) {
                                 scanComplete = true;
                                 widget.controller.fetchLocation(id).then((location) {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionCreateView(location: location, settingsController: widget.settingsController,)));
+                                  if (location.state == LocationState.available) {
+                                    Navigator.push(context, MaterialPageRoute(
+                                        builder: (context) =>
+                                            SubscriptionCreateView(
+                                              location: location,
+                                              settingsController: widget
+                                                  .settingsController,)));
+                                  } else {
+                                    Fluttertoast.showToast(
+                                        msg: "Location is not available",
+                                        backgroundColor: CustomColors.primary,
+                                        textColor: Colors.white,
+                                        fontSize: 14.0,
+                                        gravity: ToastGravity.TOP
+                                    );
+                                  }
                                 }).catchError((e) {
                                   Fluttertoast.showToast(
                                       msg: "Failed to fetch location!",

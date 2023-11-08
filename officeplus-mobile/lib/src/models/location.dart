@@ -7,6 +7,12 @@ enum LocationType {
   storage
 }
 
+enum LocationState {
+  occupied,
+  maintenance,
+  available
+}
+
 extension LocationTypeString on LocationType {
   String get str {
     switch (this) {
@@ -28,8 +34,11 @@ class Location {
   double? longitude;
   double? latitude;
   LocationType? type;
+  LocationState? state;
   bool? active;
   String? image;
+  double? rateHourly;
+  double? rateDaily;
   List<Device>? devices;
 
   Location({
@@ -40,7 +49,10 @@ class Location {
     this.longitude,
     this.latitude,
     this.type,
+    this.state,
     this.devices,
+    this.rateHourly,
+    this.rateDaily,
     this.active = true,
     this.image = ''
   });
@@ -54,7 +66,10 @@ class Location {
       longitude: json['longitude'] as double,
       latitude: json['latitude'] as double,
       type: LocationType.values.byName(Casing.camelCase(json['type'])),
+      state: LocationState.values.byName(Casing.camelCase(json['state'])),
       devices: json['devices'] != null ? json['devices'].map<Device>((dynamic device) => Device.fromJson(device as Map<String, dynamic>)).toList(): [],
+      rateHourly: double.tryParse(json['rate_hourly']),
+      rateDaily: double.tryParse(json['rate_daily']),
       active: json['active'],
       image: json['image']
     );

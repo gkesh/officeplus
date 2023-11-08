@@ -49,11 +49,14 @@ class AuthController extends Controller
             return response()->json($validator->errors()->toJson(), 400);
         }
 
-        $user = User::create(array_merge(
-            $validator->validated(),
-            ['password' => bcrypt($request->password)],
-            ['active' => false],
-        ));
+        $user = User::create([
+            'name' => $request->name,
+            'type' => $request->type,
+            'email'=> $request->email,
+            'phone' => $request->phone,
+            'password' => bcrypt($request->password),
+            'active' => true
+        ]);
 
         return response()->json([
             'message' => 'User successfully registered',

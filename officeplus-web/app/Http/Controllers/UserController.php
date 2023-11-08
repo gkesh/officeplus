@@ -55,6 +55,7 @@ class UserController extends Controller
                     'name' => $request->name,
                     'type' => $request->type,
                     'phone' => $request->phone,
+                    'email'=> $request->email,
                     'password' => bcrypt($request->password),
                     'active' => true,
                     'profile' => $profile

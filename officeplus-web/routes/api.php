@@ -38,6 +38,7 @@ Route::group([
 ], function () {
     Route::controller(SubscriptionController::class)->group(function () {
         Route::middleware('jwt.auth')->get('/', 'listByUser');
+        Route::middleware('jwt.auth')->post('/','store');
     });
 });
 
@@ -45,7 +46,9 @@ Route::group([
     'middleware' => 'api',
     'prefix'=> 'transactions'
 ], function () {
-    Route::controller(TransactionController::class)->group(function () {});
+    Route::controller(TransactionController::class)->group(function () {
+        Route::middleware('jwt.auth')->post('/','store');
+    });
 });
 
 Route::group([

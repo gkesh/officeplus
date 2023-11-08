@@ -59,12 +59,11 @@ class Transaction extends Model
     ];
 
     protected $casts = [
-        'complete' => 'boolean',
         'mode' => Mode::class,
         'state' => TransactionState::class
     ];
 
     public function subscription (): HasOne {
-        return $this->hasOne(Subscription::class, 'subscription_id', 'id');
+        return $this->hasOne(Subscription::class, 'id', 'subscription_id');
     }
 }

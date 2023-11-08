@@ -4,6 +4,7 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Facades\DB;
 
 class Kernel extends ConsoleKernel
 {
@@ -12,7 +13,15 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->call(function () {
+            $oneHourAgo = now()->subHour();
+
+            DB::table('locations')
+                ->join('subscriptions', 'locations.id', '=', 'subscriptions.location_id')
+                ->where('location.state','<>', 'AVAILABLE')
+                ->where('subscriptions.expiry_date', '<', $oneHourAgo)
+                ->update(['location.state' => 'AVAILABLE']);
+        })->everyMinute();
     }
 
     /**

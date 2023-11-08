@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:officeplus/src/subscriptions/subscription_controller.dart';
@@ -29,16 +31,40 @@ class SubscriptionDetailView extends StatefulWidget {
 
 class _SubscriptionDetailState extends State<SubscriptionDetailView> {
   late Subscription _subscription;
-  
+  late Timer _timer;
+
+  bool _isToggling = false;
+
+  // Countdowns
+  late int _countdownDays;
+  late int _countdownHours;
+  late int _countdownMinutes;
+  late int _countdownSeconds;
+  late int _totalDays;
+
   @override
   void initState() {
+    _subscription = widget.subscription;
+    _totalDays = _subscription.expiryDate!.difference(_subscription.createdAt!).inDays;
+
+    tick();
+
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => tick()
+    );
+
     super.initState();
   }
 
   @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    _subscription = widget.subscription;
-    
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
@@ -64,14 +90,15 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    // Days
                     Expanded(
                         flex: 1,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomCircleProgress(
-                                percent: 0.8,
-                                text: "2",
+                                percent: _countdownDays / _totalDays,
+                                text: _countdownDays.toString(),
                                 progressColor: CustomColors.primary
                             ),
                             const SizedBox(height: 5.0),
@@ -85,14 +112,16 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                           ],
                         )
                     ),
+
+                    // Hours
                     Expanded(
                         flex: 1,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomCircleProgress(
-                                percent: 0.2,
-                                text: "1",
+                                percent: _countdownHours / 24,
+                                text: _countdownHours.toString(),
                                 progressColor: CustomColors.primary
                             ),
                             const SizedBox(height: 5.0),
@@ -106,14 +135,17 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                           ],
                         )
                     ),
+
+
+                    // Minutes
                     Expanded(
                         flex: 1,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomCircleProgress(
-                                percent: 0.9,
-                                text: "58",
+                                percent: _countdownMinutes / 60,
+                                text: _countdownMinutes.toString(),
                                 progressColor: CustomColors.primary
                             ),
                             const SizedBox(height: 5.0),
@@ -127,14 +159,16 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                           ],
                         )
                     ),
+
+                    // Seconds
                     Expanded(
                         flex: 1,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomCircleProgress(
-                                percent: 0.7,
-                                text: "49",
+                                percent: _countdownSeconds / 60,
+                                text: _countdownSeconds.toString(),
                                 progressColor: CustomColors.primary
                             ),
                             const SizedBox(height: 5.0),
@@ -184,19 +218,32 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                       borderRadius: BorderRadius.circular(24.0),
                       child: InkWell(
                         onTap: () {
-                          Device device = _subscription.location!.devices![entry.key];
+                          if (!_isToggling) {
+                            setState(() {
+                              _isToggling = true;
+                            });
 
-                          widget.controller.toggleDevice(device.id).then((value) {
-                            setState(() => _subscription.location!.devices![entry.key].status = !device.status!);
-                          }).catchError((e) {
-                            Fluttertoast.showToast(
-                                msg: "Failed to perform action",
-                                backgroundColor: CustomColors.primary,
-                                textColor: Colors.white,
-                                fontSize: 14.0,
-                                gravity: ToastGravity.TOP
-                            );
-                          });
+                            Device device = _subscription.location!.devices![entry.key];
+
+                            widget.controller.toggleDevice(device.id).then((value) {
+                              setState(() {
+                                _subscription.location!.devices![entry.key].status = !device.status!;
+                                _isToggling = false;
+                              });
+                            }).catchError((e) {
+                              Fluttertoast.showToast(
+                                  msg: "Failed to perform action",
+                                  backgroundColor: CustomColors.primary,
+                                  textColor: Colors.white,
+                                  fontSize: 14.0,
+                                  gravity: ToastGravity.TOP
+                              );
+
+                              setState(() {
+                                _isToggling = false;
+                              });
+                            });
+                          }
                         },
                         child: CustomDeviceToggle(device: entry.value),
                       ),
@@ -245,5 +292,24 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
         ),
       )
     );
+  }
+
+  void tick() {
+    int seconds = _subscription.expiryDate!.difference(DateTime.now()).inSeconds;
+
+    setState(() {
+      Duration duration = Duration(seconds: seconds);
+      _countdownDays = duration.inDays;
+
+      seconds = seconds - (_countdownDays * 24 * 60 * 60);
+      duration = Duration(seconds: seconds);
+      _countdownHours = duration.inHours;
+
+      seconds = seconds - (_countdownHours * 60 * 60);
+      duration = Duration(seconds: seconds);
+      _countdownMinutes = duration.inMinutes;
+
+      _countdownSeconds = seconds - (_countdownMinutes * 60);
+    });
   }
 }
