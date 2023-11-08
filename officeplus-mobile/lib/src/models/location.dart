@@ -1,5 +1,6 @@
 import 'package:dart_casing/dart_casing.dart';
 import 'package:officeplus/src/models/device.dart';
+import 'package:officeplus/src/utilities.dart';
 
 enum LocationType {
   desk,
@@ -63,13 +64,13 @@ class Location {
       title: json['title'],
       address: json['address'],
       description: json['description'],
-      longitude: json['longitude'] as double,
-      latitude: json['latitude'] as double,
+      longitude: Utilities.parseDouble(json['longitude']),
+      latitude: Utilities.parseDouble(json['latitude']),
       type: LocationType.values.byName(Casing.camelCase(json['type'])),
       state: LocationState.values.byName(Casing.camelCase(json['state'])),
       devices: json['devices'] != null ? json['devices'].map<Device>((dynamic device) => Device.fromJson(device as Map<String, dynamic>)).toList(): [],
-      rateHourly: double.tryParse(json['rate_hourly']),
-      rateDaily: double.tryParse(json['rate_daily']),
+      rateHourly: Utilities.parseDouble(json['rate_hourly']),
+      rateDaily: Utilities.parseDouble(json['rate_daily']),
       active: json['active'],
       image: json['image']
     );

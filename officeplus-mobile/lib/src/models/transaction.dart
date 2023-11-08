@@ -1,4 +1,5 @@
 import 'package:dart_casing/dart_casing.dart';
+import 'package:officeplus/src/models/subscription.dart';
 
 enum TransactionState {
   paid,
@@ -46,7 +47,7 @@ extension TransactionModeString on TransactionMode {
 
 class Transaction {
   int? id;
-  int? subscriptionId;
+  Subscription? subscription;
   TransactionState? state;
   String? code;
   TransactionMode? mode;
@@ -54,7 +55,7 @@ class Transaction {
 
   Transaction({
     this.id,
-    this.subscriptionId,
+    this.subscription,
     this.state,
     this.code,
     this.mode,
@@ -62,7 +63,7 @@ class Transaction {
   });
 
   Map<String, dynamic> json() => {
-    'subscription_id': subscriptionId,
+    'subscription': subscription!.json(),
     'state': state!.str,
     'transaction_code': code,
     'mode': mode!.str,
@@ -72,7 +73,7 @@ class Transaction {
   factory Transaction.fromJson(Map<String, dynamic> json) {
     return Transaction(
       id: json['id'] as int,
-      subscriptionId: json['subscription_id'] as int,
+      subscription: json['subscription'] != null ? Subscription.fromJson(json['subscription']): null,
       state: TransactionState.values.byName(Casing.camelCase(json['state'])),
       code: json['code'],
       mode: TransactionMode.values.byName(Casing.camelCase(json['mode'])),

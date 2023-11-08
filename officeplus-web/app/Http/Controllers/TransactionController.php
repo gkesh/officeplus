@@ -19,6 +19,13 @@ class TransactionController extends Controller
         return $this->list();
     }
 
+    public function ipaymuConfig() {
+        return response()->json([
+            'ipaymu_va' => env('IPAYMU_VA', null),
+            'ipaymu_api_key' => env('IPAYMU_API_KEY', null)
+        ]);
+    }
+
     public function store(Request $request) {
         $message = '';
 

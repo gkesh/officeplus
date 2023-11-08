@@ -66,6 +66,7 @@ class _HomeState extends State<HomeView> {
         _subscriptionsLoading = false;
       });
     }).catchError((e) {
+      print(e);
       setState(() {
         _subscriptions = null;
         _subscriptionsText = "Failed to load subscriptions";

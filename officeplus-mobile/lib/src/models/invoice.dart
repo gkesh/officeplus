@@ -1,4 +1,5 @@
-import 'package:officeplus/src/models/subscription.dart';
+import '../models/subscription.dart';
+import '../utilities.dart';
 
 class Invoice {
   int? id;
@@ -19,7 +20,7 @@ class Invoice {
     return Invoice(
       id: json['id'] as int,
       subscription: json['subscription'] != null ? Subscription.fromJson(json['subscription']): null,
-      total: json['total'] is int ? (json['total'] as int).toDouble() : json['total'] as double,
+      total: Utilities.parseDouble(json['total']),
       createdAt: DateTime.parse(json['created_at'])
     );
   }

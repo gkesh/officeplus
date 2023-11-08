@@ -4,6 +4,7 @@ class Routes {
   static const _apiUri = "$_serverUri/api";
   static const locationApi = "$_apiUri/locations";
   static const subscriptionApi = "$_apiUri/subscriptions";
+  static const transactionApi = "$_apiUri/transactions";
   static const devicesApi = "$_apiUri/devices";
   static const invoicesApi = "$_apiUri/invoices";
   static const authApi = "$_apiUri/auth";

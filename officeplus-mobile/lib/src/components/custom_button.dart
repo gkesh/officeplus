@@ -21,7 +21,7 @@ class CustomButton extends StatelessWidget {
           boxShadow: [
             BoxShadow(
                 color: CustomColors.primary,
-                blurRadius: 10.0,
+                blurRadius: 24.0,
                 spreadRadius: 0.0005,
             )
           ]
@@ -32,9 +32,9 @@ class CustomButton extends StatelessWidget {
             backgroundColor: CustomColors.primary,
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8.0)),
+                borderRadius: BorderRadius.circular(24.0)),
             padding: const EdgeInsets.only(
-                top: 15.0, bottom: 15.0, right: 20.0, left: 20.0),
+                top: 18.0, bottom: 18.0, right: 20.0, left: 20.0),
           ),
           child: Text(
             text,
