@@ -6,7 +6,7 @@ import 'package:officeplus/src/auth/auth_service.dart';
 import 'package:officeplus/src/components/custom_button.dart';
 
 import '../components/custom_app_bar.dart';
-import '../components/custom_maintenance.dart';
+import '../components/custom_notice.dart';
 
 import '../theme.dart';
 import './settings_controller.dart';
@@ -40,8 +40,10 @@ class SettingsView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const CustomMaintenance(
+            const CustomNotice(
+              icon: Icons.handyman_outlined,
               name: "Settings Page",
+              message: "This page is currently under development, check back in at a later update. We apologize for the inconvenience!",
             ),
             CustomButton(
               text: "Sign Out",

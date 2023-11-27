@@ -1,5 +1,8 @@
 import 'package:dart_casing/dart_casing.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:officeplus/src/payments/payment_controller.dart';
+import 'package:officeplus/src/payments/payment_service.dart';
 
 import '../theme.dart';
 import '../settings/settings_controller.dart';
@@ -29,6 +32,8 @@ class PaymentCreateView extends StatefulWidget {
 }
 
 class _PaymentCreateState extends State<PaymentCreateView> {
+  final PaymentController paymentController = PaymentController(PaymentService());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -197,7 +202,7 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                               child: Padding(
                                 padding: const EdgeInsets.all(18.0),
                                 child: Text(
-                                  widget.subscription.calculateTotal().toString(),
+                                  widget.subscription.total.toString(),
                                   style: const TextStyle(
                                       fontSize: 14.0,
                                       fontWeight: FontWeight.w900
@@ -212,6 +217,23 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                 ),
 
                 CustomButton(onTap: () {
+                  paymentController.executeIPaymuPayment(widget.subscription).then((transaction) {
+                    Fluttertoast.showToast(
+                        msg: "Transaction completed successfully: ${transaction!.code}",
+                        backgroundColor: CustomColors.primary,
+                        textColor: Colors.white,
+                        fontSize: 14.0,
+                        gravity: ToastGravity.TOP
+                    );
+                  }).catchError((error) {
+                    Fluttertoast.showToast(
+                        msg: error.toString(),
+                        backgroundColor: CustomColors.primary,
+                        textColor: Colors.white,
+                        fontSize: 14.0,
+                        gravity: ToastGravity.TOP
+                    );
+                  });
                 }, text: "Confirm Payment")
               ],
             ),

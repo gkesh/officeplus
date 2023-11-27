@@ -19,23 +19,23 @@ class IPaymu {
     );
   }
 
-  String generateSignature(String requestBody) {
+  String _generateSignature(String requestBody) {
     String hashedRequestBody = (
         crypto.sha256.convert(
             utf8.encode(requestBody)
-        ) as String
+        ).toString()
     ).toLowerCase();
 
     String stringToSign = 'POST:$ipaymuVA:$hashedRequestBody:$ipaymuApiKey';
     final hmacSha256 = crypto.Hmac(crypto.sha256, utf8.encode(ipaymuApiKey));
-    return hmacSha256.convert(utf8.encode(stringToSign)) as String;
+    return hmacSha256.convert(utf8.encode(stringToSign)).toString();
   }
 
-  Object generateHeader(String signature) {
+  Map<String, String> generateHeader(String requestBody) {
     return {
       'Content-Type': 'application/json',
       'va': ipaymuVA,
-      'signature': signature,
+      'signature': _generateSignature(requestBody),
       'timestamp': DateFormat('yyyyMMddHHmmss').format(DateTime.now())
     };
   }

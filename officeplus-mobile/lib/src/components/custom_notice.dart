@@ -2,12 +2,18 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
-class CustomMaintenance extends StatelessWidget {
+class CustomNotice extends StatelessWidget {
   final String name;
+  final IconData icon;
+  final String message;
+  final Color? color;
 
-  const CustomMaintenance({
+  const CustomNotice({
     super.key,
-    required this.name
+    required this.name,
+    required this.icon,
+    required this.message,
+    this.color
   });
 
   @override
@@ -20,8 +26,8 @@ class CustomMaintenance extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              Icons.handyman_outlined,
-              color: CustomColors.primary.withOpacity(0.2),
+              icon,
+              color: (color ?? CustomColors.primary).withOpacity(0.2),
               size: 72.0,
             ),
 
@@ -38,7 +44,7 @@ class CustomMaintenance extends StatelessWidget {
             const SizedBox(height: 10.0),
 
             Text(
-              'This page is currently under development, check back in at a later update. We apologize for the inconvenience!',
+              message,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14.0,

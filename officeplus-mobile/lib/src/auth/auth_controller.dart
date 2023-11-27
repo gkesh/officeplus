@@ -7,6 +7,7 @@ class AuthController {
 
   final AuthService _authService;
 
+  Future<bool> testConnection() => _authService.testConnection();
   Future<User> login(String phone, String password) => _authService.login(phone, password);
   Future<User> refresh() => _authService.refresh();
   Future<void> logout() => _authService.logout();

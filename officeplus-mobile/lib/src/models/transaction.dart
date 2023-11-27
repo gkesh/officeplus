@@ -63,7 +63,7 @@ class Transaction {
   });
 
   Map<String, dynamic> json() => {
-    'subscription': subscription!.json(),
+    'subscription_id': subscription!.id,
     'state': state!.str,
     'transaction_code': code,
     'mode': mode!.str,

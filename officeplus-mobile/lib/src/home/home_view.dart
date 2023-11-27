@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-// import 'package:officeplus/src/components/custom_button.dart';
 
 import '../routes.dart';
 import '../theme.dart';
@@ -66,7 +65,6 @@ class _HomeState extends State<HomeView> {
         _subscriptionsLoading = false;
       });
     }).catchError((e) {
-      print(e);
       setState(() {
         _subscriptions = null;
         _subscriptionsText = "Failed to load subscriptions";

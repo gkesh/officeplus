@@ -13,6 +13,19 @@ class AuthService {
     this.storage = const FlutterSecureStorage()
   });
 
+  Future<bool> testConnection() async {
+    final String token = (await storage.read(key: "token"))!;
+
+    final response = await http.get(
+        Uri.parse("${Routes.authApi}/profile"),
+        headers: {
+          'Authorization': 'Bearer $token'
+        }
+    );
+
+    return response.statusCode == 200;
+  }
+
   Future<User> initialize(http.Response response) async {
     await storage.write(key: "user", value: response.body);
 
@@ -68,6 +81,9 @@ class AuthService {
     );
 
     if (response.statusCode == 200) {
+      await storage.delete(key: "user");
+      await storage.delete(key: "token");
+    } else if (response.statusCode == 401) {
       await storage.delete(key: "user");
       await storage.delete(key: "token");
     } else {

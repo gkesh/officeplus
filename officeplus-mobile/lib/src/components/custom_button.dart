@@ -5,11 +5,13 @@ import '../theme.dart';
 class CustomButton extends StatelessWidget {
   final Function()? onTap;
   final String text;
+  final Color? color;
 
   const CustomButton({
     super.key,
     required this.onTap,
-    required this.text
+    required this.text,
+    this.color
   });
 
   @override
@@ -20,7 +22,7 @@ class CustomButton extends StatelessWidget {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-                color: CustomColors.primary,
+                color: color ?? CustomColors.primary,
                 blurRadius: 24.0,
                 spreadRadius: 0.0005,
             )
@@ -29,7 +31,7 @@ class CustomButton extends StatelessWidget {
         child: ElevatedButton(
           onPressed: onTap,
           style: ElevatedButton.styleFrom(
-            backgroundColor: CustomColors.primary,
+            backgroundColor: color ?? CustomColors.primary,
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24.0)),

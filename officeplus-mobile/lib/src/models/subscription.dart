@@ -1,4 +1,5 @@
 import 'package:dart_casing/dart_casing.dart';
+import 'package:officeplus/src/models/user.dart';
 
 import '../models/location.dart';
 
@@ -31,6 +32,7 @@ class Subscription {
   int? locationId;
   Location? location;
   int? userId;
+  User? user;
   int? duration;
   DurationUnit? unit;
   bool? active;
@@ -46,6 +48,7 @@ class Subscription {
     this.unit,
     this.expiryDate,
     this.createdAt,
+    this.user,
     this.active = true
   });
 
@@ -72,7 +75,7 @@ class Subscription {
     );
   }
 
-  double calculateTotal() {
+  double get total {
     double rate = (unit == DurationUnit.hour ? location!.rateHourly: location!.rateDaily)!;
     return rate * duration!;
   }

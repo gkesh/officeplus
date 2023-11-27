@@ -51,15 +51,21 @@ class _MyState extends State<MyApp> {
         if (duration == null) {
           nullifyUser();
         } else {
-          if (duration.inHours > 1) {
-            initUser(user);
-          } else {
-            widget.authController.refresh().then((user) {
-              initUser(user);
-            }).catchError((e) {
+          widget.authController.testConnection().then((connection) {
+            if (connection) {
+              if (duration.inHours > 1) {
+                initUser(user);
+              } else {
+                widget.authController.refresh().then((user) {
+                  initUser(user);
+                }).catchError((e) {
+                  nullifyUser();
+                });
+              }
+            } else {
               nullifyUser();
-            });
-          }
+            }
+          });
         }
       }).catchError((e) {
         nullifyUser();
