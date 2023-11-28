@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:officeplus/src/notifications.dart';
 
 import '../routes.dart';
 import '../theme.dart';
@@ -48,6 +51,7 @@ class HomeView extends StatefulWidget {
 class _HomeState extends State<HomeView> {
   late List<Subscription>? _subscriptions;
   late List<Invoice>? _invoices;
+  late Timer _timer;
 
   bool _subscriptionsLoading = true;
   bool _invoicesLoading = true;
@@ -55,10 +59,7 @@ class _HomeState extends State<HomeView> {
   String _subscriptionsText = "No active subscriptions";
   String _invoicesText = "No pending invoices";
 
-  @override
-  void initState() {
-    super.initState();
-
+  void _initData() {
     widget.homeController.subscriptions().then((value) {
       setState(() {
         _subscriptions = value;
@@ -84,10 +85,28 @@ class _HomeState extends State<HomeView> {
         _invoicesLoading = false;
       });
     });
+
+    Notifications().showNotification(
+        id: 1,
+        title: 'Welcome back, ${widget.user.name!.split(' ')[0]}',
+        body: 'Make sure to check your subscriptions and invoices to stay up to date!'
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _initData();
+
+    _timer = Timer.periodic(
+      const Duration(minutes: 1),
+      (_) => _initData(),
+    );
   }
 
   @override
   void dispose() {
+    _timer.cancel();
     super.dispose();
   }
 
@@ -489,14 +508,6 @@ class _HomeState extends State<HomeView> {
                   ],
                 ),
               ),
-
-              // Refresh Button
-              // CustomButton(
-              //   onTap: () {
-              //     setState(() {});
-              //   },
-              //   text: "Refresh"
-              // )
             ],
           ),
         ),

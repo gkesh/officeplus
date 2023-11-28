@@ -6,6 +6,7 @@ import 'package:officeplus/src/auth/auth_controller.dart';
 import 'package:officeplus/src/auth/auth_login_view.dart';
 import 'package:officeplus/src/components/custom_landing.dart';
 import 'package:officeplus/src/models/user.dart';
+import 'package:officeplus/src/notifications.dart';
 
 import 'home/home_view.dart';
 import 'settings/settings_controller.dart';
@@ -46,32 +47,34 @@ class _MyState extends State<MyApp> {
   void initState() {
     super.initState();
 
-    widget.authController.auth().then((user) {
-      widget.authController.tokenExpiryDuration().then((duration) {
-        if (duration == null) {
-          nullifyUser();
-        } else {
-          widget.authController.testConnection().then((connection) {
-            if (connection) {
-              if (duration.inHours > 1) {
-                initUser(user);
-              } else {
-                widget.authController.refresh().then((user) {
+    Notifications().initNotification().then((value) {
+      widget.authController.auth().then((user) {
+        widget.authController.tokenExpiryDuration().then((duration) {
+          if (duration == null) {
+            nullifyUser();
+          } else {
+            widget.authController.testConnection().then((connection) {
+              if (connection) {
+                if (duration.inHours > 1) {
                   initUser(user);
-                }).catchError((e) {
-                  nullifyUser();
-                });
+                } else {
+                  widget.authController.refresh().then((user) {
+                    initUser(user);
+                  }).catchError((e) {
+                    nullifyUser();
+                  });
+                }
+              } else {
+                nullifyUser();
               }
-            } else {
-              nullifyUser();
-            }
-          });
-        }
+            });
+          }
+        }).catchError((e) {
+          nullifyUser();
+        });
       }).catchError((e) {
         nullifyUser();
       });
-    }).catchError((e) {
-      nullifyUser();
     });
   }
 
