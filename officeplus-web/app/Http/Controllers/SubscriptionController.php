@@ -12,7 +12,7 @@ class SubscriptionController extends Controller
     public function listByUser() {
         $subscriptions = Subscription::with(['location' => ['devices']])
                             ->where('user_id', auth('api')->user()->id)
-                            ->andWhere('active', true)
+                            ->where('active', true)
                             ->get();
         return response()->json($subscriptions);
     }
