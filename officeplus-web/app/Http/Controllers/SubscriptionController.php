@@ -10,7 +10,10 @@ use Illuminate\Support\Facades\Validator;
 class SubscriptionController extends Controller
 {
     public function listByUser() {
-        $subscriptions = Subscription::with(['location' => ['devices']])->where("user_id", auth('api')->user()->id)->get();
+        $subscriptions = Subscription::with(['location' => ['devices']])
+                            ->where('user_id', auth('api')->user()->id)
+                            ->andWhere('active', true)
+                            ->get();
         return response()->json($subscriptions);
     }
 

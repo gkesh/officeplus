@@ -34,6 +34,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
   late Timer _timer;
 
   bool _isToggling = false;
+  bool _isExpired = false;
 
   // Countdowns
   late int _countdownDays;
@@ -79,62 +80,81 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomLocationView(location: _subscription.location!),
-              const SizedBox(height: 30.0),
+
+              _isExpired ?
+                  Padding(
+                      padding: const EdgeInsets.only(bottom: 30.0, top: 30.0),
+                      child: Text(
+                        'Please note that your subscription has expired and the timer below shows how much time has passed since expiry. Once the timer hits 1hr, your access will be revoked!',
+                        style: TextStyle(
+                          color: CustomColors.primary,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14.0
+                        ),
+                      ),
+                  ) :
+                  const SizedBox(height: 30.0),
+
               Container(
                 padding: const EdgeInsets.all(18.0),
                 decoration: BoxDecoration(
                   color: Colors.blueGrey.shade50,
                   borderRadius: BorderRadius.circular(25.0),
                 ),
+
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Days
-                    Expanded(
-                        flex: 1,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            CustomCircleProgress(
-                                percent: _countdownDays / _totalDays,
-                                text: _countdownDays.toString(),
-                                progressColor: CustomColors.primary
-                            ),
-                            const SizedBox(height: 5.0),
-                            const Text(
-                              "Days",
-                              style: TextStyle(
-                                  fontSize: 12.0,
-                                  fontWeight: FontWeight.w900
+                    _isExpired ?
+                      const SizedBox(width: 0,):
+                      Expanded(
+                          flex: 1,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              CustomCircleProgress(
+                                  percent: _countdownDays / _totalDays,
+                                  text: _countdownDays.toString(),
+                                  progressColor: CustomColors.success
                               ),
-                            )
-                          ],
-                        )
-                    ),
+                              const SizedBox(height: 5.0),
+                              const Text(
+                                "Days",
+                                style: TextStyle(
+                                    fontSize: 12.0,
+                                    fontWeight: FontWeight.w900
+                                ),
+                              )
+                            ],
+                          )
+                      ),
 
                     // Hours
-                    Expanded(
-                        flex: 1,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            CustomCircleProgress(
-                                percent: _countdownHours / 24,
-                                text: _countdownHours.toString(),
-                                progressColor: CustomColors.primary
-                            ),
-                            const SizedBox(height: 5.0),
-                            const Text(
-                              "Hours",
-                              style: TextStyle(
-                                  fontSize: 12.0,
-                                  fontWeight: FontWeight.w900
+                    _isExpired ?
+                      const SizedBox(width: 0,):
+                      Expanded(
+                          flex: 1,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              CustomCircleProgress(
+                                  percent: _countdownHours / 24,
+                                  text: _countdownHours.toString(),
+                                  progressColor: CustomColors.success
                               ),
-                            )
-                          ],
-                        )
-                    ),
+                              const SizedBox(height: 5.0),
+                              const Text(
+                                "Hours",
+                                style: TextStyle(
+                                    fontSize: 12.0,
+                                    fontWeight: FontWeight.w900
+                                ),
+                              )
+                            ],
+                          )
+                      ),
 
 
                     // Minutes
@@ -146,7 +166,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                             CustomCircleProgress(
                                 percent: _countdownMinutes / 60,
                                 text: _countdownMinutes.toString(),
-                                progressColor: CustomColors.primary
+                                progressColor: _isExpired ? CustomColors.primary : CustomColors.success
                             ),
                             const SizedBox(height: 5.0),
                             const Text(
@@ -169,7 +189,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
                             CustomCircleProgress(
                                 percent: _countdownSeconds / 60,
                                 text: _countdownSeconds.toString(),
-                                progressColor: CustomColors.primary
+                                progressColor: _isExpired ? CustomColors.primary : CustomColors.success
                             ),
                             const SizedBox(height: 5.0),
                             const Text(
@@ -296,6 +316,24 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
 
   void tick() {
     int seconds = _subscription.expiryDate!.difference(DateTime.now()).inSeconds;
+
+    if (seconds.isNegative) {
+      setState(() {
+        _isExpired = true;
+      });
+      seconds = seconds.abs();
+
+      if (seconds > 3600) {
+        Fluttertoast.showToast(
+            msg: "Sorry but the subscription has already expired!",
+            backgroundColor: CustomColors.primary,
+            textColor: Colors.white,
+            fontSize: 14.0,
+            gravity: ToastGravity.TOP
+        );
+        Navigator.pop(context);
+      }
+    }
 
     setState(() {
       Duration duration = Duration(seconds: seconds);

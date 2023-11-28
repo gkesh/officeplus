@@ -104,14 +104,6 @@ class AuthLoginView extends StatelessWidget {
                       CustomButton(
                         text: 'Sign In',
                         onTap: () {
-                          Fluttertoast.showToast(
-                              msg: "Attempting login, please wait..",
-                              backgroundColor: Colors.black54,
-                              textColor: Colors.white,
-                              fontSize: 14.0,
-                              gravity: ToastGravity.TOP
-                          );
-
                           String phone = phoneNumberController.text;
                           String password = passwordController.text;
 
@@ -120,7 +112,7 @@ class AuthLoginView extends StatelessWidget {
                               Navigator.push(context, MaterialPageRoute(builder: (context) => HomeView(user: user, settingsController: settingsController)));
                             }).catchError((e) {
                               Fluttertoast.showToast(
-                                  msg: "Failed to login user!",
+                                  msg: "Incorrect credentials or no internet connection!",
                                   backgroundColor: CustomColors.primary,
                                   textColor: Colors.white,
                                   fontSize: 14.0,

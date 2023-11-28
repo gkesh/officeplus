@@ -14,7 +14,11 @@ class AuthService {
   });
 
   Future<bool> testConnection() async {
-    final String token = (await storage.read(key: "token"))!;
+    final String? token = await storage.read(key: "token");
+
+    if (token == null) {
+      return false;
+    }
 
     final response = await http.get(
         Uri.parse("${Routes.authApi}/profile"),

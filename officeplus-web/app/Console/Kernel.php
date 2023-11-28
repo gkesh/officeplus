@@ -16,11 +16,19 @@ class Kernel extends ConsoleKernel
         $schedule->call(function () {
             $oneHourAgo = now()->subHour();
 
+            DB::table('subscriptions')
+                ->where('expiry_date', '<', $oneHourAgo)
+                ->update(['active' => 0]);
+        })->everyMinute();
+
+        $schedule->call(function () {
             DB::table('locations')
                 ->join('subscriptions', 'locations.id', '=', 'subscriptions.location_id')
-                ->where('location.state','<>', 'AVAILABLE')
-                ->where('subscriptions.expiry_date', '<', $oneHourAgo)
-                ->update(['location.state' => 'AVAILABLE']);
+                ->where([
+                    ['locations.state','<>', 'AVAILABLE'],
+                    ['subscriptions.active', '=', 0]
+                ])
+                ->update(['locations.state' => 'AVAILABLE']);
         })->everyMinute();
     }
 
