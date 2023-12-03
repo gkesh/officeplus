@@ -27,6 +27,19 @@ extension LocationTypeString on LocationType {
   }
 }
 
+extension LocationStateString on LocationState {
+  String get str {
+    switch (this) {
+      case LocationState.maintenance:
+        return "MAINTENANCE";
+      case LocationState.available:
+        return "AVAILABLE";
+      case LocationState.occupied:
+        return "OCCUPIED";
+    }
+  }
+}
+
 class Location {
   int? id;
   String? title;

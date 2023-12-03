@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use App\Models\UserType;
 use Validator;
@@ -58,10 +59,50 @@ class AuthController extends Controller
             'active' => true
         ]);
 
+        // $otp = strval(mt_rand(10000000, 99999999));
+
+        // Create OTP for verification
+        // DB::table('registration_otp')->insert([
+        //     'user_id' => $user->id,
+        //     'code' => $otp
+        // ]);
+
+        // Call mobile API to send OTP here
+
         return response()->json([
             'message' => 'User successfully registered',
             'user' => $user
         ], 201);
+    }
+
+    public function verify(Request $request, String $userId) {
+        // Verify Registration OTP
+        $user = User::find($userId);
+
+        if (!$user) {
+            return response()->json(['error' => 'User not found'], 404);
+        }
+
+        $validator = Validator::make($request->all(), [
+            'otp' => 'required|string|min:6',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json($validator->errors()->toJson(), 400);
+        }
+
+        if (DB::table('registration_otp')->where([
+            ['user_id', '=', $userId],
+            ['code', '=', $request->otp]
+        ])->exists()) {
+            // Activating user
+            $user->active = true;
+            $user->save();
+
+            return response()->json(['verified' => true], 200);
+        }
+
+        return response()->json(['verified' => false], 200);
     }
 
     public function logout() {

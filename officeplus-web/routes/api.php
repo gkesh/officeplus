@@ -26,6 +26,7 @@ Route::group([
     Route::controller(AuthController::class)->group(function () {
         Route::post('/login', 'login');
         Route::post('/register', 'register');
+        Route::post('/verify/{id}', 'verify');
         Route::middleware('jwt.auth')->get('/profile', 'userProfile');
         Route::middleware('jwt.auth')->post('/logout', 'logout');
         Route::middleware('jwt.auth')->post('/refresh', 'refresh');
@@ -58,6 +59,7 @@ Route::group([
 ], function () {
     Route::controller(LocationController::class)->group(function () {
         Route::middleware('jwt.auth')->get('/{id}', 'findById');
+        Route::middleware('jwt.auth')->patch('/{id}/maintenance', 'updateMaintenance');
     });
 });
 

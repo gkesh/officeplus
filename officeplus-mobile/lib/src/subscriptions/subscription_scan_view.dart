@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:officeplus/src/models/location.dart';
+import 'package:officeplus/src/models/user.dart';
 import 'package:officeplus/src/settings/settings_controller.dart';
 import 'package:officeplus/src/subscriptions/subscription_controller.dart';
 import 'package:officeplus/src/subscriptions/subscription_create_view.dart';
+import 'package:officeplus/src/subscriptions/subscription_maintenance_view.dart';
 import 'package:officeplus/src/subscriptions/subscription_service.dart';
 
 import '../components/custom_app_bar.dart';
@@ -14,11 +16,13 @@ import '../theme.dart';
 class SubscriptionScanView extends StatefulWidget {
   SubscriptionScanView({
     super.key,
-    required this.settingsController
+    required this.settingsController,
+    required this.user,
   });
 
   final SettingsController settingsController;
   final SubscriptionController controller = SubscriptionController(SubscriptionService());
+  final User user;
 
   @override
   State<SubscriptionScanView> createState() => _SubscriptionScanState();
@@ -30,7 +34,36 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
   String officePlusQrPrefix = "OFPLOC#";
 
   void resetScan () {
-    scanComplete = false;
+    setState(() {
+      scanComplete = false;
+    });
+  }
+
+  void saveAndNavigate(BuildContext context, Location location) {
+    widget.controller.saveMaintenanceLocation(location).then((value) {
+      Navigator.push(context,
+          MaterialPageRoute(
+              builder: (context) =>
+                  SubscriptionMaintenanceView(
+                    user: widget.user,
+                    location: location,
+                    settingsController: widget.settingsController,
+                  )
+          )
+      );
+    }).catchError((error) {
+      widget.controller.updateMaintenance(location.id, false).then((success) {
+        if (success) {
+          Fluttertoast.showToast(
+              msg: "Failed to save maintenance state, reset location state. Please retry!",
+              backgroundColor: CustomColors.primary,
+              textColor: Colors.white,
+              fontSize: 14.0,
+              gravity: ToastGravity.TOP
+          );
+        }
+      });
+    });
   }
 
   @override
@@ -105,13 +138,43 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
                               if (id > 0) {
                                 scanComplete = true;
                                 widget.controller.fetchLocation(id).then((location) {
-                                  if (location.state == LocationState.available) {
-                                    Navigator.push(context, MaterialPageRoute(
-                                        builder: (context) =>
-                                            SubscriptionCreateView(
-                                              location: location,
-                                              settingsController: widget
-                                                  .settingsController,)));
+                                  if (
+                                    (widget.user.type == UserType.member && location.state == LocationState.available) ||
+                                    (widget.user.type == UserType.staff && ( location.state == LocationState.maintenance || location.state == LocationState.available ))
+                                  ) {
+                                    if (widget.user.type == UserType.member) {
+                                      Navigator.push(context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  SubscriptionCreateView(
+                                                    location: location,
+                                                    user: widget.user,
+                                                    settingsController: widget.settingsController,
+                                                  )
+                                          )
+                                      );
+                                    }
+
+                                    if (location.state == LocationState.available) {
+                                      widget.controller.updateMaintenance(location.id, true).then((success) {
+                                        if (success) {
+                                          saveAndNavigate(context, location);
+                                        } else {
+                                          resetScan();
+                                        }
+                                      }).catchError((error) {
+                                        resetScan();
+                                        Fluttertoast.showToast(
+                                            msg: "Failed to update location state. Please retry!",
+                                            backgroundColor: CustomColors.primary,
+                                            textColor: Colors.white,
+                                            fontSize: 14.0,
+                                            gravity: ToastGravity.TOP
+                                        );
+                                      });
+                                    } else {
+                                      saveAndNavigate(context, location);
+                                    }
                                   } else {
                                     Fluttertoast.showToast(
                                         msg: "Location is not available",
@@ -122,6 +185,7 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
                                     );
                                   }
                                 }).catchError((e) {
+                                  resetScan();
                                   Fluttertoast.showToast(
                                       msg: "Failed to fetch location!",
                                       backgroundColor: CustomColors.primary,

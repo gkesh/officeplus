@@ -18,7 +18,7 @@ class LocationController extends Controller
     }
 
     public function findById($id) {
-        $location = Location::find($id);
+        $location = Location::with(['devices'])->where('id', $id)->first();
 
         if (!$location) {
             return response()->json(['message'=> 'Location not found'], 404);
@@ -144,6 +144,31 @@ class LocationController extends Controller
         }
 
         return redirect('/locations')->with('messages', $messages);
+    }
+
+    public function updateMaintenance(Request $request, string $locationId) {
+        try {
+            $location = Location::find($locationId);
+
+            if (!$location) {
+                return response()->json(['message' => 'Invalid location id: '.$locationId], 500);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'state' => ['required', 'in:AVAILABLE,MAINTENANCE'],
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['message' => 'Invalid location state submitted'], 500);
+            }
+
+            $location->state = $request->state;
+            $location->save();
+
+            return response()->json(['message' => 'Location state updated!'], 200);
+        } catch (\Error $error) {
+            return response()->json(['message' => 'Failed with error: '.$error->getMessage()], 500);
+        }
     }
 
     public function toggleActivation(Request $request, string $locationId) {

@@ -30,6 +30,14 @@ class Kernel extends ConsoleKernel
                 ])
                 ->update(['locations.state' => 'AVAILABLE']);
         })->everyMinute();
+
+        // $schedule->call(function () {
+        //     $fiftenMinutesAgo = now()->subMinutes(15);
+
+        //     DB::table('registration_otp')
+        //         ->where('created_at', '<', $fiftenMinutesAgo)
+        //         ->delete();
+        // })->everyMinute();
     }
 
     /**

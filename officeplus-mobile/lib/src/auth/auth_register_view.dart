@@ -117,7 +117,7 @@ class AuthRegisterView extends StatelessWidget {
 
                     // Login Button
                     CustomButton(
-                      text: 'Sign Un',
+                      text: 'Sign Up',
                       onTap: () {
                         Fluttertoast.showToast(
                             msg: "Create account, please wait..",
@@ -198,7 +198,9 @@ class AuthRegisterView extends StatelessWidget {
                           recognizer: TapGestureRecognizer()..onTap = () => Navigator.pop(context)
                         ))
                       ],
-                    )
+                    ),
+
+                    const SizedBox(height: 40.0),
                   ],
                 )
             ),

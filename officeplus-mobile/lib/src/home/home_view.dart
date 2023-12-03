@@ -1,7 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:officeplus/src/notifications.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:officeplus/src/models/location.dart';
+import 'package:officeplus/src/subscriptions/subscription_controller.dart';
+import 'package:officeplus/src/subscriptions/subscription_maintenance_view.dart';
+import 'package:officeplus/src/subscriptions/subscription_service.dart';
 
 import '../routes.dart';
 import '../theme.dart';
@@ -35,6 +39,7 @@ class HomeView extends StatefulWidget {
   final User user;
   final SettingsController settingsController;
   final HomeController homeController = HomeController(HomeService());
+  final SubscriptionController subscriptionController = SubscriptionController(SubscriptionService());
 
   HomeView({
     super.key,
@@ -60,37 +65,113 @@ class _HomeState extends State<HomeView> {
   String _invoicesText = "No pending invoices";
 
   void _initData() {
-    widget.homeController.subscriptions().then((value) {
-      setState(() {
-        _subscriptions = value;
-        _subscriptionsLoading = false;
-      });
-    }).catchError((e) {
-      setState(() {
-        _subscriptions = null;
-        _subscriptionsText = "Failed to load subscriptions";
-        _subscriptionsLoading = false;
-      });
-    });
+    switch (widget.user.type) {
+      case UserType.member:
+        widget.homeController.subscriptions().then((value) {
+          setState(() {
+            _subscriptions = value;
+            _subscriptionsLoading = false;
+          });
+        }).catchError((e) {
+          setState(() {
+            _subscriptions = null;
+            _subscriptionsText = "Failed to load subscriptions";
+            _subscriptionsLoading = false;
+          });
+        });
 
-    widget.homeController.invoices().then((value) {
-      setState(() {
-        _invoices = value;
-        _invoicesLoading = false;
-      });
-    }).catchError((e) {
-      setState(() {
-        _invoices = null;
-        _invoicesText = "Failed to load invoices";
-        _invoicesLoading = false;
-      });
-    });
+        widget.homeController.invoices().then((value) {
+          setState(() {
+            _invoices = value;
+            _invoicesLoading = false;
+          });
+        }).catchError((e) {
+          setState(() {
+            _invoices = null;
+            _invoicesText = "Failed to load invoices";
+            _invoicesLoading = false;
+          });
+        });
+      case UserType.staff:
+        widget.subscriptionController.fetchMaintenanceLocation().then((id) {
+          if (id != null) {
+            widget.subscriptionController.fetchLocation(id).then((location) {
+              if (location.state == LocationState.maintenance) {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) =>
+                        SubscriptionMaintenanceView(
+                          user: widget.user,
+                          location: location,
+                          settingsController: widget.settingsController,
+                        )
+                    )
+                );
+              } else {
+                widget.subscriptionController.clearMaintenanceLocation().then((value) {
+                  Fluttertoast.showToast(
+                      msg: "Reset maintenance location, please scan to proceed",
+                      backgroundColor: CustomColors.primary,
+                      textColor: Colors.white,
+                      fontSize: 14.0,
+                      gravity: ToastGravity.TOP
+                  );
+                }).catchError((error) {
+                  Fluttertoast.showToast(
+                      msg: error.toString(),
+                      backgroundColor: CustomColors.primary,
+                      textColor: Colors.white,
+                      fontSize: 14.0,
+                      gravity: ToastGravity.TOP
+                  );
+                });
+              }
+            }).catchError((error) {
+              widget.subscriptionController.clearMaintenanceLocation().then((value) {
+                Fluttertoast.showToast(
+                    msg: "Reset maintenance location, please scan to proceed",
+                    backgroundColor: CustomColors.primary,
+                    textColor: Colors.white,
+                    fontSize: 14.0,
+                    gravity: ToastGravity.TOP
+                );
+              }).catchError((error) {
+                Fluttertoast.showToast(
+                    msg: error.toString(),
+                    backgroundColor: CustomColors.primary,
+                    textColor: Colors.white,
+                    fontSize: 14.0,
+                    gravity: ToastGravity.TOP
+                );
+              });
 
-    Notifications().showNotification(
-        id: 1,
-        title: 'Welcome back, ${widget.user.name!.split(' ')[0]}',
-        body: 'Make sure to check your subscriptions and invoices to stay up to date!'
-    );
+              Fluttertoast.showToast(
+                  msg: error.toString(),
+                  backgroundColor: CustomColors.primary,
+                  textColor: Colors.white,
+                  fontSize: 14.0,
+                  gravity: ToastGravity.TOP
+              );
+            });
+          }
+        }).catchError((error) {
+          Fluttertoast.showToast(
+              msg: error.toString(),
+              backgroundColor: CustomColors.primary,
+              textColor: Colors.white,
+              fontSize: 14.0,
+              gravity: ToastGravity.TOP
+          );
+        });
+      default:
+        return;
+    }
+
+    // Notifications().showNotification(
+    //     id: 1,
+    //     title: 'Welcome back, ${widget.user.name!.split(' ')[0]}',
+    //     body: 'Make sure to check your subscriptions and invoices to stay up to date!'
+    // );
   }
 
   @override
@@ -112,6 +193,9 @@ class _HomeState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
+    List<String> name = widget.user.name!.split(' ');
+    name.removeLast();
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -143,7 +227,7 @@ class _HomeState extends State<HomeView> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Hi, ${widget.user.name!.split(' ').first}",
+                            "Hi, ${name.join(' ')}",
                             style: const TextStyle(
                                 fontSize: 18.0,
                                 fontWeight: FontWeight.w900
@@ -224,7 +308,7 @@ class _HomeState extends State<HomeView> {
                 ].map<Material>((HomeCTA cta) => Material(
                   borderRadius: BorderRadius.circular(24.0),
                   child: InkWell(
-                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionScanView(settingsController: widget.settingsController))),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionScanView(settingsController: widget.settingsController, user: widget.user,))),
                     child: Container(
                       width: 100.0,
                       height: 100.0,
@@ -267,247 +351,253 @@ class _HomeState extends State<HomeView> {
 
               const SizedBox(height: 30.0),
 
-              // Subscriptions Box
-              Container(
-                padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(25.0),
-                    boxShadow: [
-                      BoxShadow(
-                        offset: const Offset(16, 16),
-                        blurRadius: 26,
-                        color: Colors.blueGrey.shade900.withOpacity(0.1),
-                      )
-                    ]
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          height: 50.0,
-                          width: 50.0,
-                          decoration: BoxDecoration(
-                              color: Colors.green.shade50,
-                              borderRadius: BorderRadius.circular(12.0),
-                              boxShadow: [
-                                BoxShadow(
-                                  offset: const Offset(12, 11),
-                                  blurRadius: 26,
-                                  color: Colors.green.shade500.withOpacity(0.1),
-                                )
-                              ]
-                          ),
-                          child: Icon(
-                              Icons.local_mall_outlined,
-                              size: 24.0,
-                              color: Colors.green.shade800
-                          ),
+              widget.user.type == UserType.member ?
+                  Column(
+                    children: [
+                      // Subscriptions Box
+                      Container(
+                        padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
+                        decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(25.0),
+                            boxShadow: [
+                              BoxShadow(
+                                offset: const Offset(16, 16),
+                                blurRadius: 26,
+                                color: Colors.blueGrey.shade900.withOpacity(0.1),
+                              )
+                            ]
                         ),
-
-                        const SizedBox(width: 12.0),
-
-                        Column(
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              "Subscriptions",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 20.0
-                              ),
-                            ),
-
-                            Text(
-                              "Tap to view more details and controls",
-                              style: TextStyle(
-                                  color: Colors.grey.shade500,
-                                  fontSize: 14.0
-                              ),
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-
-                    const SizedBox(height: 20.0),
-
-                    _subscriptionsLoading ?
-                    Container(
-                      padding: const EdgeInsets.all(25.0),
-                      child: Center(
-                        child: SizedBox(
-                          height: 30.0,
-                          width: 30.0,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                                color: CustomColors.primary,
-                                strokeWidth: 4.0
-                            ),
-                          ),
-                        ),
-                      )
-                    ) :
-                    (
-                      _subscriptions != null && _subscriptions!.isNotEmpty ? Column(
-                        children: [
-                          ..._subscriptions!.map<Container>((Subscription subscription) {
-                            return Container(
-                              decoration: BoxDecoration(
-                                border: Border(
-                                  top: BorderSide(
-                                      color: Colors.blueGrey.shade50
-                                  )
-                                )
-                              ),
-                              padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
-                              child: Material(
-                                color: Colors.white,
-                                child: InkWell(
-                                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionDetailView(subscription: subscription))),
-                                  child: HomeSubscriptionItem(subscription: subscription),
+                            Row(
+                              children: [
+                                Container(
+                                  height: 50.0,
+                                  width: 50.0,
+                                  decoration: BoxDecoration(
+                                      color: Colors.green.shade50,
+                                      borderRadius: BorderRadius.circular(12.0),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          offset: const Offset(12, 11),
+                                          blurRadius: 26,
+                                          color: Colors.green.shade500.withOpacity(0.1),
+                                        )
+                                      ]
+                                  ),
+                                  child: Icon(
+                                      Icons.local_mall_outlined,
+                                      size: 24.0,
+                                      color: Colors.green.shade800
+                                  ),
                                 ),
-                              ),
-                            );
-                          }).toList()
-                        ],
-                      ) :
-                      Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Text(
-                          _subscriptionsText,
-                          style: TextStyle(
-                              fontSize: 14.0,
-                              fontStyle: FontStyle.italic,
-                              color: Colors.blueGrey.shade500,
-                              fontWeight: FontWeight.w900
-                          ),
-                        ),
-                      )
-                    )
-                  ],
-                ),
-              ),
 
-              const SizedBox(height: 30.0),
+                                const SizedBox(width: 12.0),
 
-              // Invoice Box
-              Container(
-                padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(25.0),
-                    boxShadow: [
-                      BoxShadow(
-                        offset: const Offset(16, 16),
-                        blurRadius: 26,
-                        color: Colors.blueGrey.shade900.withOpacity(0.1),
-                      )
-                    ]
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          height: 50.0,
-                          width: 50.0,
-                          decoration: BoxDecoration(
-                              color: Colors.amber.shade50,
-                              borderRadius: BorderRadius.circular(12.0),
-                              boxShadow: [
-                                BoxShadow(
-                                  offset: const Offset(12, 11),
-                                  blurRadius: 26,
-                                  color: Colors.amber.shade500.withOpacity(0.1),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Text(
+                                      "Subscriptions",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 20.0
+                                      ),
+                                    ),
+
+                                    Text(
+                                      "Tap to view more details and controls",
+                                      style: TextStyle(
+                                          color: Colors.grey.shade500,
+                                          fontSize: 14.0
+                                      ),
+                                    ),
+                                  ],
                                 )
-                              ]
-                          ),
-                          child: Icon(
-                              Icons.receipt_long_rounded,
-                              size: 24.0,
-                              color: Colors.amber.shade800
-                          ),
+                              ],
+                            ),
+
+                            const SizedBox(height: 20.0),
+
+                            _subscriptionsLoading ?
+                            Container(
+                                padding: const EdgeInsets.all(25.0),
+                                child: Center(
+                                  child: SizedBox(
+                                    height: 30.0,
+                                    width: 30.0,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                          color: CustomColors.primary,
+                                          strokeWidth: 4.0
+                                      ),
+                                    ),
+                                  ),
+                                )
+                            ) :
+                            (
+                                _subscriptions != null && _subscriptions!.isNotEmpty ? Column(
+                                  children: [
+                                    ..._subscriptions!.map<Container>((Subscription subscription) {
+                                      return Container(
+                                        decoration: BoxDecoration(
+                                            border: Border(
+                                                top: BorderSide(
+                                                    color: Colors.blueGrey.shade50
+                                                )
+                                            )
+                                        ),
+                                        padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
+                                        child: Material(
+                                          color: Colors.white,
+                                          child: InkWell(
+                                            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionDetailView(subscription: subscription))),
+                                            child: HomeSubscriptionItem(subscription: subscription),
+                                          ),
+                                        ),
+                                      );
+                                    }).toList()
+                                  ],
+                                ) :
+                                Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: Text(
+                                    _subscriptionsText,
+                                    style: TextStyle(
+                                        fontSize: 14.0,
+                                        fontStyle: FontStyle.italic,
+                                        color: Colors.blueGrey.shade500,
+                                        fontWeight: FontWeight.w900
+                                    ),
+                                  ),
+                                )
+                            )
+                          ],
                         ),
+                      ),
 
-                        const SizedBox(width: 12.0),
+                      const SizedBox(height: 30.0),
 
-                        Column(
+                      // Invoice Box
+                      Container(
+                        padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
+                        decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(25.0),
+                            boxShadow: [
+                              BoxShadow(
+                                offset: const Offset(16, 16),
+                                blurRadius: 26,
+                                color: Colors.blueGrey.shade900.withOpacity(0.1),
+                              )
+                            ]
+                        ),
+                        child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              "Invoices",
-                              style: TextStyle(
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 20.0
-                              ),
+                            Row(
+                              children: [
+                                Container(
+                                  height: 50.0,
+                                  width: 50.0,
+                                  decoration: BoxDecoration(
+                                      color: Colors.amber.shade50,
+                                      borderRadius: BorderRadius.circular(12.0),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          offset: const Offset(12, 11),
+                                          blurRadius: 26,
+                                          color: Colors.amber.shade500.withOpacity(0.1),
+                                        )
+                                      ]
+                                  ),
+                                  child: Icon(
+                                      Icons.receipt_long_rounded,
+                                      size: 24.0,
+                                      color: Colors.amber.shade800
+                                  ),
+                                ),
+
+                                const SizedBox(width: 12.0),
+
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Text(
+                                      "Invoices",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 20.0
+                                      ),
+                                    ),
+
+                                    Text(
+                                      "All unpaid credit invoices with amounts",
+                                      style: TextStyle(
+                                          color: Colors.grey.shade500,
+                                          fontSize: 14.0
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
                             ),
 
-                            Text(
-                              "All unpaid credit invoices with amounts",
-                              style: TextStyle(
-                                  color: Colors.grey.shade500,
-                                  fontSize: 14.0
-                              ),
-                            ),
+                            const SizedBox(height: 20.0),
+
+                            _invoicesLoading ?
+                            Container(
+                                padding: const EdgeInsets.all(25.0),
+                                child: Center(
+                                  child: SizedBox(
+                                    height: 30.0,
+                                    width: 30.0,
+                                    child: Center(
+                                      child: CircularProgressIndicator(
+                                          color: CustomColors.primary,
+                                          strokeWidth: 4.0
+                                      ),
+                                    ),
+                                  ),
+                                )
+                            ) :
+                            (_invoices != null && _invoices!.isNotEmpty ? Column(
+                              children: [
+                                ..._invoices!.map<Container>((Invoice invoice) {
+                                  return Container(
+                                      decoration: BoxDecoration(
+                                          border: Border(
+                                              top: BorderSide(
+                                                  color: Colors.blueGrey.shade50
+                                              )
+                                          )
+                                      ),
+                                      padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
+                                      child: HomeInvoiceItem(invoice: invoice)
+                                  );
+                                }).toList()
+                              ],
+                            ) :
+                            Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Text(
+                                  _invoicesText,
+                                  style: TextStyle(
+                                      fontSize: 14.0,
+                                      color: Colors.blueGrey.shade500,
+                                      fontWeight: FontWeight.w900,
+                                      fontStyle: FontStyle.italic
+                                  ),
+                                )
+                            ))
                           ],
-                        )
-                      ],
-                    ),
-
-                    const SizedBox(height: 20.0),
-
-                    _invoicesLoading ?
-                    Container(
-                      padding: const EdgeInsets.all(25.0),
-                      child: Center(
-                        child: SizedBox(
-                          height: 30.0,
-                          width: 30.0,
-                          child: Center(
-                            child: CircularProgressIndicator(
-                                color: CustomColors.primary,
-                                strokeWidth: 4.0
-                            ),
-                          ),
                         ),
-                      )
-                    ) :
-                    (_invoices != null && _invoices!.isNotEmpty ? Column(
-                      children: [
-                        ..._invoices!.map<Container>((Invoice invoice) {
-                          return Container(
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      top: BorderSide(
-                                          color: Colors.blueGrey.shade50
-                                      )
-                                  )
-                              ),
-                              padding: const EdgeInsets.only(top: 16.0, bottom: 16.0),
-                              child: HomeInvoiceItem(invoice: invoice)
-                          );
-                        }).toList()
-                      ],
-                    ) :
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Text(
-                        _invoicesText,
-                        style: TextStyle(
-                            fontSize: 14.0,
-                            color: Colors.blueGrey.shade500,
-                            fontWeight: FontWeight.w900,
-                            fontStyle: FontStyle.italic
-                        ),
-                      )
-                    ))
-                  ],
-                ),
-              ),
+                      ),
+                    ],
+                  ) :
+                  const SizedBox(height: 30.0,)
             ],
           ),
         ),

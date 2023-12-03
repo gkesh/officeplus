@@ -14,4 +14,5 @@ class AuthController {
   Future<User> register(User user) => _authService.register(user);
   Future<User?> auth() => _authService.auth();
   Future<Duration?> tokenExpiryDuration() => _authService.tokenExpiryDuration();
+  Future<bool?> verifyOtp(int id, String otp) => _authService.verifyOtp(id, otp);
 }

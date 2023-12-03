@@ -4,6 +4,7 @@ import 'package:officeplus/src/models/subscription.dart';
 import 'package:officeplus/src/models/transaction.dart';
 import 'package:officeplus/src/settings/settings_controller.dart';
 
+import '../models/user.dart';
 import '../payments/payment_create_view.dart';
 import './subscription_scan_view.dart';
 
@@ -17,10 +18,12 @@ import '../models/location.dart';
 
 class SubscriptionCreateView extends StatelessWidget {
   final Location location;
+  final User user;
 
   SubscriptionCreateView({
     super.key,
     required this.location,
+    required this.user,
     required this.settingsController
   });
 
@@ -44,7 +47,7 @@ class SubscriptionCreateView extends StatelessWidget {
       appBar: CustomAppBar(
         title: 'New Subscription',
         elevation: 0,
-        onBack: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionScanView(settingsController: settingsController,))),
+        onBack: () => Navigator.push(context, MaterialPageRoute(builder: (context) => SubscriptionScanView(settingsController: settingsController, user: user,))),
       ),
       body: SingleChildScrollView(
         child: Container(

@@ -87,9 +87,11 @@ class AuthService {
     if (response.statusCode == 200) {
       await storage.delete(key: "user");
       await storage.delete(key: "token");
+      await storage.delete(key: "maintenance");
     } else if (response.statusCode == 401) {
       await storage.delete(key: "user");
       await storage.delete(key: "token");
+      await storage.delete(key: "maintenance");
     } else {
       throw Exception("Failed to sign out user");
     }
@@ -116,6 +118,24 @@ class AuthService {
       return User.fromJson(jsonDecode(encodedUser));
     } else {
       return null;
+    }
+  }
+
+  Future<bool?> verifyOtp(int id, String otp) async {
+    final response = await http.post(
+      Uri.parse("${Routes.authApi}/verify/$id"),
+      body: {
+        'otp': otp
+      }
+    );
+
+    if (response.statusCode == 200) {
+      final Map<String, dynamic> data = jsonDecode(response.body) as Map<String, dynamic>;
+      if (data['verified']) {
+        return true;
+      } else {
+        return false;
+      }
     }
   }
 
