@@ -67,6 +67,10 @@
                         <div>
                             <button type="submit" class="flex w-full justify-center rounded-xl bg-accent p-4 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-gray-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Sign in</button>
                         </div>
+
+                        <div class="register-cta mt-20">
+                            <p>Don't have an account? <a class="text-accent" href="/register">Register</a></p>
+                        </div>
                     </form>
                 </div>
             </div>

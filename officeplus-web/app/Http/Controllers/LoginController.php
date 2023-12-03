@@ -21,6 +21,45 @@ class LoginController extends Controller
         return redirect()->intended('/');
     }
 
+    public function register() {
+        if (!Auth::check()) {
+            return view('auth.register');
+        }
+
+        return redirect()->intended('/');
+    }
+
+    public function store(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|between:2,100',
+            'email' => 'string|email|max:100',
+            'phone' => 'required|string|max:10',
+            'password' => 'required|string|confirmed|min:8'
+        ]);
+
+        $messages = array();
+
+        if (!$validator->fails()) {
+            $user = User::create([
+                'name' => $request->name,
+                'type' => UserType::ADMIN,
+                'email'=> $request->email,
+                'phone' => $request->phone,
+                'password' => bcrypt($request->password),
+                'active' => false
+            ]);
+
+            array_push($messages, new Message('User created successfully with id: '.$user->id, MessageType::SUCCESS));
+            return view('auth.login', ['messages' => $messages]);
+        }
+
+        foreach ($validator->errors()->all() as $error) {
+            array_push($messages, new Message($error, MessageType::ERROR));
+        }
+
+        return view('auth.register', ['messages' => $messages]);
+    }
+
     public function authenticate(Request $request): RedirectResponse
     {
         $user = User::wherePhone($request->input('phone'))->first();
@@ -55,6 +94,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         return redirect()->route('login')
-            ->withSuccess('You have logged out successfully!');;
+            ->withSuccess('You have logged out successfully!');
     }
 }

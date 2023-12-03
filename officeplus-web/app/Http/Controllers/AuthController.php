@@ -41,11 +41,11 @@ class AuthController extends Controller
             'name' => 'required|string|between:2,100',
             'email' => 'string|email|max:100',
             'phone' => 'required|string|max:10',
-            'password' => 'required|string|confirmed|min:8',
+            'password' => 'required|string|min:8',
             'type' => 'required|in:MEMBER,STAFF',
         ]);
 
-        if($validator->fails()){
+        if($validator->fails()) {
             return response()->json($validator->errors()->toJson(), 400);
         }
 
