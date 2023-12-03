@@ -37,7 +37,7 @@
         <section class="backdrop flex-auto w-3/4 max-sm:hidden h-screen overflow-hidden">
             <img class="h-full w-auto max-w-fit" src="{{ Vite::asset('resources/img/login.jpg') }}" alt="Background">
         </section>
-        <section class="form flex-auto bg-white h-screen w-1/4 max-sm:w-full flex justify-center items-center">
+        <section class="form flex-auto overflow-auto bg-white h-screen w-1/4 max-sm:w-full flex justify-center items-start">
             <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
                 <div class="sm:mx-auto sm:w-full sm:max-w-sm">
                     <img class="mx-auto h-20 w-auto" src="{{ Vite::asset('resources/img/logo.svg') }}" alt="OfficePlus">
