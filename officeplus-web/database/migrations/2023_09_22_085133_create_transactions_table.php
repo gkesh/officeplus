@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('subscription_id')->constrained()->cascadeOnDelete();
             $table->enum('state', ['PAID', 'PENDING', 'FAILED', 'REFUNDED'])->default('PENDING');
             $table->string('transaction_code')->unique();
-            $table->float('amount')->nullable(false);
+            $table->double('amount')->nullable(false);
             $table->enum('mode', ['IPAYMU', 'CREDIT', 'DEBIT', 'EMPLOYEE_CREDIT']);
             $table->timestamp('created_at')->default(DB::raw('CURRENT_TIMESTAMP'));
             $table->timestamp('updated_at')->default(DB::raw('CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP'));

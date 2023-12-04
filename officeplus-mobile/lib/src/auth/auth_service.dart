@@ -27,7 +27,12 @@ class AuthService {
         }
     );
 
-    return response.statusCode == 200;
+    if (response.statusCode == 200) {
+      final user = jsonDecode(response.body) as Map<String, dynamic>;
+      return user['active'] == 1;
+    }
+
+    return false;
   }
 
   Future<User> initialize(http.Response response) async {
@@ -137,6 +142,8 @@ class AuthService {
         return false;
       }
     }
+
+    return null;
   }
 
   Future<Duration?> tokenExpiryDuration() async {

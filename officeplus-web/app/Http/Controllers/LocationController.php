@@ -18,7 +18,10 @@ class LocationController extends Controller
     }
 
     public function findById($id) {
-        $location = Location::with(['devices'])->where('id', $id)->first();
+        $location = Location::with(['devices'])->where([
+            ['id', $id],
+            ['active', true]
+        ])->first();
 
         if (!$location) {
             return response()->json(['message'=> 'Location not found'], 404);

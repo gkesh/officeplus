@@ -49,9 +49,11 @@ class SubscriptionController extends Controller
                     'location_id' => $request->location_id,
                     'duration' => $request->duration,
                     'duration_unit' => $request->duration_unit,
-                    'active' => true,
+                    'active' => false,
                     'expiry_date' => $expiryDate,
                 ]);
+
+                $subscription->location = $location;
 
                 $message .= 'Successfully created transaction with id: ' . $subscription->id;
                 return response()->json([

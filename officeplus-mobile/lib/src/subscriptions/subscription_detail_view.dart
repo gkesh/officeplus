@@ -230,45 +230,51 @@ class _SubscriptionDetailState extends State<SubscriptionDetailView> {
               const SizedBox(height: 30.0),
 
               Wrap(
-                  children: _subscription.location!.devices != null && _subscription.location!.devices!.isNotEmpty ? _subscription.location!.devices!.asMap().entries.map<Container>((entry) => Container(
-                    margin: EdgeInsets.only(right: MediaQuery.sizeOf(context).width * 0.04),
-                    width: MediaQuery.sizeOf(context).width * 0.25,
-                    height: MediaQuery.sizeOf(context).width * 0.25,
-                    child: Material(
-                      borderRadius: BorderRadius.circular(24.0),
-                      child: InkWell(
-                        onTap: () {
-                          if (!_isToggling) {
-                            setState(() {
-                              _isToggling = true;
-                            });
+                  children: _subscription.location!.devices != null && _subscription.location!.devices!.isNotEmpty ? _subscription.location!.devices!.asMap().entries.map<Container>((entry) {
+                    if (_subscription.location!.devices![entry.key].active!) {
+                      return Container(
+                        margin: EdgeInsets.only(right: MediaQuery.sizeOf(context).width * 0.04),
+                        width: MediaQuery.sizeOf(context).width * 0.25,
+                        height: MediaQuery.sizeOf(context).width * 0.25,
+                        child: Material(
+                          borderRadius: BorderRadius.circular(24.0),
+                          child: InkWell(
+                            onTap: () {
+                              if (!_isToggling) {
+                                setState(() {
+                                  _isToggling = true;
+                                });
 
-                            Device device = _subscription.location!.devices![entry.key];
+                                Device device = _subscription.location!.devices![entry.key];
 
-                            widget.controller.toggleDevice(device.id).then((value) {
-                              setState(() {
-                                _subscription.location!.devices![entry.key].status = !device.status!;
-                                _isToggling = false;
-                              });
-                            }).catchError((e) {
-                              Fluttertoast.showToast(
-                                  msg: "Failed to perform action",
-                                  backgroundColor: CustomColors.primary,
-                                  textColor: Colors.white,
-                                  fontSize: 14.0,
-                                  gravity: ToastGravity.TOP
-                              );
+                                widget.controller.toggleDevice(device.id).then((value) {
+                                  setState(() {
+                                    _subscription.location!.devices![entry.key].status = !device.status!;
+                                    _isToggling = false;
+                                  });
+                                }).catchError((e) {
+                                  Fluttertoast.showToast(
+                                      msg: "Failed to perform action",
+                                      backgroundColor: CustomColors.primary,
+                                      textColor: Colors.white,
+                                      fontSize: 14.0,
+                                      gravity: ToastGravity.TOP
+                                  );
 
-                              setState(() {
-                                _isToggling = false;
-                              });
-                            });
-                          }
-                        },
-                        child: CustomDeviceToggle(device: entry.value),
-                      ),
-                    ),
-                  )).toList() : [
+                                  setState(() {
+                                    _isToggling = false;
+                                  });
+                                });
+                              }
+                            },
+                            child: CustomDeviceToggle(device: entry.value),
+                          ),
+                        ),
+                      );
+                    } else {
+                      return Container(width: 0,);
+                    }
+                  }).toList() : [
                     Container(
                       padding: const EdgeInsets.all(18.0),
                       width: MediaQuery.sizeOf(context).width * 0.85,

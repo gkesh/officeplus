@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:officeplus/src/home/home_view.dart';
+import 'package:officeplus/src/models/user.dart';
+import 'package:officeplus/src/settings/settings_controller.dart';
 
 import '../models/transaction.dart';
 
@@ -9,10 +12,14 @@ import '../components/custom_app_bar.dart';
 class PaymentSuccessView extends StatelessWidget {
   const PaymentSuccessView({
     super.key,
-    required this.transaction
+    required this.transaction,
+    required this.settingsController,
+    required this.user
   });
 
+  final User user;
   final Transaction transaction;
+  final SettingsController settingsController;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +42,9 @@ class PaymentSuccessView extends StatelessWidget {
               ),
               CustomButton(
                 text: "Finish",
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => HomeView(user: user, settingsController: settingsController)));
+                },
               )
             ],
           )

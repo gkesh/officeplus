@@ -53,20 +53,20 @@ class Subscription {
   });
 
   Map<String, dynamic> json() => {
-    'location_id': locationId,
-    'duration': duration,
+    'location_id': locationId.toString(),
+    'duration': duration.toString(),
     'duration_unit': unit!.str
   };
 
   factory Subscription.fromJson(Map<String, dynamic> json) {
     return Subscription(
-      id: json['id'] as int,
-      locationId: json['location_id'] as int,
+      id: (json['id'] is String ? int.parse(json['id']) : json['id'] as int),
+      locationId: (json['location_id'] is String ? int.parse(json['location_id']) : json['location_id'] as int),
       location: json['location'] != null
         ? Location.fromJson(json['location'])
         : null,
-      userId: json['user_id'] as int,
-      duration: json['duration'] as int,
+      userId: (json['user_id'] is String ? int.parse(json['user_id']) : json['user_id'] as int),
+      duration: (json['duration'] is String ? int.parse(json['duration']) : json['duration'] as int),
       unit: DurationUnit.values.byName(
         Casing.camelCase(json['duration_unit'])
       ),

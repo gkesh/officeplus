@@ -1,6 +1,6 @@
 class Routes {
   // Resource Endpoints
-  static const _serverUri = "http://192.168.18.155";
+  static const _serverUri = "http://192.168.1.144";
   static const _apiUri = "$_serverUri/api";
   static const locationApi = "$_apiUri/locations";
   static const subscriptionApi = "$_apiUri/subscriptions";
@@ -10,7 +10,7 @@ class Routes {
   static const authApi = "$_apiUri/auth";
 
   // IPaymu Endpoints
-  static const ipaymuDirectPaymentApi = "https://sandbox.ipaymu.com/api/v2/payment/direct";
+  static const ipaymuPaymentApi = "https://sandbox.ipaymu.com/api/v2/payment";
 
   // File Endpoints
   static const avatarsApi = "$_serverUri/avatars/";

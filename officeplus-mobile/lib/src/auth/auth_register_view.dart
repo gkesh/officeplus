@@ -104,12 +104,11 @@ class AuthRegisterView extends StatelessWidget {
                     // Spacing
                     const SizedBox(height: 30.0),
 
-                    // Password Field
                     CustomTextField(
                         controller: emailController,
                         label: 'Email',
                         hint: 'Enter Email Address',
-                        hideText: true
+                        hideText: false,
                     ),
 
                     // Spacing

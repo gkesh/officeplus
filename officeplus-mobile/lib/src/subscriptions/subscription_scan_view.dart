@@ -153,27 +153,27 @@ class _SubscriptionScanState extends State<SubscriptionScanView> {
                                                   )
                                           )
                                       );
-                                    }
-
-                                    if (location.state == LocationState.available) {
-                                      widget.controller.updateMaintenance(location.id, true).then((success) {
-                                        if (success) {
-                                          saveAndNavigate(context, location);
-                                        } else {
-                                          resetScan();
-                                        }
-                                      }).catchError((error) {
-                                        resetScan();
-                                        Fluttertoast.showToast(
-                                            msg: "Failed to update location state. Please retry!",
-                                            backgroundColor: CustomColors.primary,
-                                            textColor: Colors.white,
-                                            fontSize: 14.0,
-                                            gravity: ToastGravity.TOP
-                                        );
-                                      });
                                     } else {
-                                      saveAndNavigate(context, location);
+                                      if (location.state == LocationState.available) {
+                                        widget.controller.updateMaintenance(location.id, true).then((success) {
+                                          if (success) {
+                                            saveAndNavigate(context, location);
+                                          } else {
+                                            resetScan();
+                                          }
+                                        }).catchError((error) {
+                                          resetScan();
+                                          Fluttertoast.showToast(
+                                              msg: "Failed to update location state. Please retry!",
+                                              backgroundColor: CustomColors.primary,
+                                              textColor: Colors.white,
+                                              fontSize: 14.0,
+                                              gravity: ToastGravity.TOP
+                                          );
+                                        });
+                                      } else {
+                                        saveAndNavigate(context, location);
+                                      }
                                     }
                                   } else {
                                     Fluttertoast.showToast(

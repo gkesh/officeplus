@@ -127,7 +127,7 @@ class SubscriptionCreateView extends StatelessWidget {
                     locationId: location.id
                   );
 
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentCreateView(subscription: subscription, transactionMode: mode, settingsController: settingsController)));
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentCreateView(subscription: subscription, transactionMode: mode, settingsController: settingsController, user: user)));
                 }, text: "Proceed to Payment")
               ],
             ),

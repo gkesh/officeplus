@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Twilio\Rest\Client;
 use App\Models\User;
 use App\Models\UserType;
 use Validator;
@@ -26,7 +27,7 @@ class AuthController extends Controller
 
         $user = User::wherePhone($request->input('phone'))->first();
 
-        if ($user->type == UserType::ADMIN && $user->active) {
+        if ($user->type == UserType::ADMIN || !$user->active) {
             return response()->json(['error' => 'Invalid user type, please user member account.'], 401);
         }
 
@@ -35,6 +36,14 @@ class AuthController extends Controller
         }
 
         return $this->createNewToken($token);
+    }
+
+    private function sendMessage($message, $recipients) {
+        $account_sid = getenv("TWILIO_SID");
+        $auth_token = getenv("TWILIO_AUTH_TOKEN");
+        $twilio_number = getenv("TWILIO_NUMBER");
+        $client = new Client($account_sid, $auth_token);
+        $client->messages->create($recipients, ['from' => $twilio_number, 'body' => $message]);
     }
 
     public function register(Request $request) {
@@ -68,6 +77,7 @@ class AuthController extends Controller
         // ]);
 
         // Call mobile API to send OTP here
+        // $this->sendMessage('Please use the following OTP for your officeplus account activation :'.$otp, $request->phone);
 
         return response()->json([
             'message' => 'User successfully registered',

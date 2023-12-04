@@ -21,12 +21,14 @@ class Device {
   DeviceType? type;
   String? code;
   bool? status;
+  bool? active;
 
   Device({
     this.id,
     this.type,
     this.code,
-    this.status
+    this.status,
+    this.active
   });
   
   factory Device.fromJson(Map<String, dynamic> json) {
@@ -34,7 +36,8 @@ class Device {
       id: json['id'] as int,
       type: DeviceType.values.byName(Casing.camelCase(json['type'])),
       code: json['code'],
-      status: json['status']
+      status: json['status'],
+      active: json['active']
     );
   }
 }

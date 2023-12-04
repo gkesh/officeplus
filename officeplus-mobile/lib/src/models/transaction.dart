@@ -63,11 +63,11 @@ class Transaction {
   });
 
   Map<String, dynamic> json() => {
-    'subscription_id': subscription!.id,
+    'subscription_id': subscription!.id.toString(),
     'state': state!.str,
     'transaction_code': code,
     'mode': mode!.str,
-    'amount': amount
+    'amount': amount.toString()
   };
 
   factory Transaction.fromJson(Map<String, dynamic> json) {
@@ -77,7 +77,7 @@ class Transaction {
       state: TransactionState.values.byName(Casing.camelCase(json['state'])),
       code: json['code'],
       mode: TransactionMode.values.byName(Casing.camelCase(json['mode'])),
-      amount: json['amount'] as double
+      amount: double.parse(json['amount'])
     );
   }
 }

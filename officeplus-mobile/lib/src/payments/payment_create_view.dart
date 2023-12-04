@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:officeplus/src/payments/payment_controller.dart';
 import 'package:officeplus/src/payments/payment_service.dart';
+import 'package:officeplus/src/payments/payment_success_view.dart';
 
+import '../models/user.dart';
 import '../theme.dart';
 import '../settings/settings_controller.dart';
 
@@ -17,12 +19,14 @@ import '../components/custom_location_box.dart';
 class PaymentCreateView extends StatefulWidget {
   final Subscription subscription;
   final TransactionMode transactionMode;
+  final User user;
 
   const PaymentCreateView({
     super.key,
     required this.subscription,
     required this.settingsController,
-    required this.transactionMode
+    required this.transactionMode,
+    required this.user
   });
 
   final SettingsController settingsController;
@@ -225,6 +229,8 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                         fontSize: 14.0,
                         gravity: ToastGravity.TOP
                     );
+
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentSuccessView(transaction: transaction, settingsController: widget.settingsController, user: widget.user)));
                   }).catchError((error) {
                     Fluttertoast.showToast(
                         msg: error.toString(),
