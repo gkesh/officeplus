@@ -49,7 +49,6 @@ Route::group([
 ], function () {
     Route::controller(TransactionController::class)->group(function () {
         Route::middleware('jwt.auth')->post('/','store');
-        Route::middleware('jwt.auth')->get('/ipaymu-config', 'ipaymuConfig');
     });
 });
 

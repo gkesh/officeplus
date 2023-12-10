@@ -180,7 +180,7 @@ class _HomeState extends State<HomeView> {
     _initData();
 
     _timer = Timer.periodic(
-      const Duration(seconds: 5),
+      const Duration(seconds: 10),
       (_) => _initData(),
     );
   }

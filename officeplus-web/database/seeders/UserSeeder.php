@@ -32,6 +32,7 @@ class UserSeeder extends Seeder
             'email' => '00euclid@officeplus.com',
             'password' => Hash::make('password'),
             'type' => 'ADMIN',
+            'phone_verified_at' => now(),
             'phone' => '9864284002',
             'active' => true
         ]);

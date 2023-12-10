@@ -36,10 +36,10 @@ class SubscriptionCreateView extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<String> durationUnits = location.type == LocationType.desk ? ['Hour', 'Day']: ['Day'];
     final List<String> paymentMethods = [
-      "iPaymu",
+      "Midtrans",
       "Credit Card",
       "Debit Card",
-      "Employee Credit"
+      "Cash"
     ];
 
     return Scaffold(
@@ -109,7 +109,7 @@ class SubscriptionCreateView extends StatelessWidget {
 
                     CustomDropdownButton(
                         label: "Payment Method",
-                        selection: "IPAYMU",
+                        selection: "CASH",
                         items: paymentMethods,
                         controller: paymentTypeController
                     ),

@@ -52,6 +52,17 @@
             };
         </script>
     @endif
+    @if($current == "transactions")
+        <script lang="javascript">
+            const updateTransaction = (action, id) => {
+                const confirmPaid = confirm(`Are you sure you want to set this transaction as ${action}?`);
+
+                if (confirmPaid) {
+                    location.href = `/transactions/${id}/${action}`;
+                }
+            }
+        </script>
+    @endif
     <script lang="javascript">
         const search = (page) => {
             const keywords = document.getElementById("keyword")?.value;

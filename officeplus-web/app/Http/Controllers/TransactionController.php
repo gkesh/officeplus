@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Message;
+use App\Models\MessageType;
 use App\Models\Subscription;
 use App\Models\Transaction;
 use App\Models\TransactionState;
@@ -19,30 +21,7 @@ class TransactionController extends Controller
         return $this->list();
     }
 
-    public function ipaymuConfig() {
-        return response()->json([
-            'ipaymu_va' => env('IPAYMU_VA', null),
-            'ipaymu_api_key' => env('IPAYMU_API_KEY', null)
-        ]);
-    }
 
-    public function generateIpaymuSignature($jsonBody) {
-        $va = env('IPAYMU_VA', null);
-        $apiKey = env('IPAYMU_API_KEY', null);
-
-        $requestBody  = strtolower(hash('sha256', $jsonBody));
-        $stringToSign = strtoupper('POST') . ':' . $va . ':' . $requestBody . ':' . $apiKey;
-        $signature    = hash_hmac('sha256', $stringToSign, $apiKey);
-        $timestamp    = Date('YmdHis');
-
-        return array(
-            'Accept: application/json',
-            'Content-Type: application/json',
-            'va: ' . $va,
-            'signature: ' . $signature,
-            'timestamp: ' . $timestamp
-        );
-    }
 
     public function store(Request $request) {
         $message = '';
@@ -50,7 +29,8 @@ class TransactionController extends Controller
         $validator = Validator::make($request->all(), [
             'subscription_id' => ['required', 'string'],
             'state' => ['required', 'in:PAID,PENDING,FAILED,REFUNDED'],
-            'mode'=> ['required', 'in:IPAYMU,CREDIT,DEBIT,EMPLOYEE_CREDIT'],
+            'mode'=> ['required', 'in:MIDTRANS,CREDIT,DEBIT,CASH'],
+            'code' => ['required', 'string'],
             'amount' => ['required'],
         ]);
 
@@ -63,70 +43,30 @@ class TransactionController extends Controller
             try {
                 $subscription = Subscription::with(['location', 'user'])->where('id', '=', $request->subscription_id)->first();
 
-                if (! $subscription) {
+                if (!$subscription) {
                     throw new \Error('Cannot find subscription with id: ' . $request->subscription_id);
                 }
 
                 $transaction = Transaction::create([
                     'subscription_id'=> $request->subscription_id,
-                    'state' => TransactionState::PAID,
-                    'transaction_code' => strval(mt_rand(1000000, 9999999)),
+                    'transaction_code' => $request->code,
                     'amount' => $request->amount,
+                    'state' => $request->state,
                     'mode' => $request->mode
                 ]);
 
-                $subscription->active = true;
-                $subscription->save();
+                if ($request->mode != 'CASH') {
+                    $subscription->active = true;
+                    $subscription->save();
+                }
+
+                $transaction->subscription = $subscription;
 
                 $message .= 'Successfully created transaction with id: ' . $transaction->id;
                 return response()->json([
                     'message'=> $message,
                     'transaction' => $transaction
                 ], 201);
-
-                // Call Payment API
-                // $url = env('IPAYMU_URL', null);
-                // $ch = curl_init($url);
-
-                // $body['product'] = $subscription->location->title;
-                // $body['amount'] = $request->amount;
-                // $body['qty'] = '1';
-                // $body['price'] = $request->amount;
-                // $body['buyerName'] = $subscription->user->name;
-                // $body['buyerPhone'] = $subscription->user->phone;
-                // $body['buyerEmail'] = $subscription->user->email;
-                // $body['notifyUrl']  = 'https://your-website.com/callback-url';
-
-                // $jsonBody = json_encode($body, JSON_UNESCAPED_SLASHES);
-                // $headers = $this->generateIpaymuSignature($jsonBody);
-
-                // curl_setopt($ch, CURLOPT_HEADER, false);
-                // curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-
-                // curl_setopt($ch, CURLOPT_POST, count($body));
-                // curl_setopt($ch, CURLOPT_POSTFIELDS, $jsonBody);
-
-                // curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                // curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-                // curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-
-                // $err = curl_error($ch);
-                // $ret = curl_exec($ch);
-
-                // curl_close($ch);
-
-                // if($err) {
-                //     echo $err;
-                //     $message .= 'Failed with error: ' . $err;
-                //     return response()->json(['message' => $message], 500);
-                // } else {
-                //     $ret = json_decode($ret);
-                //     if($ret->Status == 200) {
-
-                //     } else {
-                //         echo $ret;
-                //     }
-                // }
             } catch (\Error $error) {
                 $message .= 'Failed with error: ' . $error->getMessage();
                 return response()->json(['message' => $message], 500);
@@ -134,7 +74,75 @@ class TransactionController extends Controller
         }
     }
 
-    public function finish(Request $request) {
+    public function setPaid(Request $request, string $transactionId) {
+        $messages = array();
+        $transaction = Transaction::find($transactionId);
 
+        if (!$transaction) {
+            array_push($messages, new Message('Transaction with id '.$transactionId.' not found in database', MessageType::ERROR));
+        } else {
+            try {
+                $subscription = Subscription::find($transaction->subscription_id);
+
+                if (!$subscription) {
+                    throw new \Error('Failed to find subscription for transaction: '.$transactionId);
+                }
+
+                $subscription->active = true;
+                $subscription->save();
+
+                $transaction->state = TransactionState::PAID;
+                $transaction->save();
+
+                array_push($messages, new Message('Transaction with id '.$transactionId.' set as paid', MessageType::SUCCESS));
+            } catch (\Error $error) {
+                array_push($messages, new Message('Failed with error: '.$error->getMessage(), MessageType::ERROR));
+            }
+        }
+
+        $urlComponents =  explode('?', $request->session()->previousUrl());
+        $url = '/transactions';
+
+        if (count($urlComponents) > 1 && $urlComponents[1]) {
+            $url .= '?'.$urlComponents[1];
+        }
+
+        return redirect($url)->with('messages', $messages);
+    }
+
+    public function setRefunded(Request $request, string $transactionId) {
+        $messages = array();
+        $transaction = Transaction::find($transactionId);
+
+        if (!$transaction) {
+            array_push($messages, new Message('Transaction with id '.$transactionId.' not found in database', MessageType::ERROR));
+        } else {
+            try {
+                $subscription = Subscription::find($transaction->subscription_id);
+
+                if (!$subscription) {
+                    throw new \Error('Failed to find subscription for transaction: '.$transactionId);
+                }
+
+                $subscription->active = false;
+                $subscription->save();
+
+                $transaction->state = TransactionState::REFUNDED;
+                $transaction->save();
+
+                array_push($messages, new Message('Transaction with id '.$transactionId.' set as refunded', MessageType::SUCCESS));
+            } catch (\Error $error) {
+                array_push($messages, new Message('Failed with error: '.$error->getMessage(), MessageType::ERROR));
+            }
+        }
+
+        $urlComponents =  explode('?', $request->session()->previousUrl());
+        $url = '/transactions';
+
+        if (count($urlComponents) > 1 && $urlComponents[1]) {
+            $url .= '?'.$urlComponents[1];
+        }
+
+        return redirect($url)->with('messages', $messages);
     }
 }

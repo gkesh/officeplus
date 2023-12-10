@@ -176,7 +176,6 @@ class LocationController extends Controller
 
     public function toggleActivation(Request $request, string $locationId) {
         $messages = array();
-
         $location = Location::find($locationId);
 
         if (!$location) {

@@ -7,5 +7,5 @@ class PaymentController {
 
   final PaymentService _paymentService;
 
-  Future<Transaction?> executeIPaymuPayment(Subscription subscription) => _paymentService.executeIPaymuPayment(subscription);
+  Future<Transaction?> executeCashPayment(Subscription subscription) => _paymentService.executeCashPayment(subscription);
 }

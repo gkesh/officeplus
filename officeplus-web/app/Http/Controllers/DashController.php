@@ -14,6 +14,12 @@ class DashController extends Controller
         $invoiceCount = Invoice::count();
         $outstandingInvoiceCount = Invoice::where('paid', false)->count();
 
+        $unpaidRatio = '-';
+
+        if ($invoiceCount > 0) {
+            $unpaidRatio = strval(intval($outstandingInvoiceCount) / intval($invoiceCount) * 100).' %';
+        }
+
         $stats = array(
             [
                 'title' => 'Total Users',
@@ -35,7 +41,7 @@ class DashController extends Controller
             ],
             [
                 'title' => 'Unpaid Invoice Ratio',
-                'value' => strval(intval($outstandingInvoiceCount) / intval($invoiceCount) * 100).' %',
+                'value' => $unpaidRatio,
                 'color' => 'green',
                 'icon' => 'lock-open'
             ]

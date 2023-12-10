@@ -9,10 +9,10 @@ enum TransactionState {
 }
 
 enum TransactionMode {
-  ipaymu,
+  midtrans,
   credit,
   debit,
-  employeeCredit
+  cash
 }
 
 extension TransactionStateString on TransactionState {
@@ -33,14 +33,14 @@ extension TransactionStateString on TransactionState {
 extension TransactionModeString on TransactionMode {
   String get str {
     switch (this) {
-      case TransactionMode.ipaymu:
-        return "IPAYMU";
+      case TransactionMode.midtrans:
+        return "MIDTRANS";
       case TransactionMode.credit:
         return "CREDIT";
       case TransactionMode.debit:
         return "DEBIT";
-      case TransactionMode.employeeCredit:
-        return "EMPLOYEE_CREDIT";
+      case TransactionMode.cash:
+        return "CASH";
     }
   }
 }
@@ -65,7 +65,7 @@ class Transaction {
   Map<String, dynamic> json() => {
     'subscription_id': subscription!.id.toString(),
     'state': state!.str,
-    'transaction_code': code,
+    'code': code,
     'mode': mode!.str,
     'amount': amount.toString()
   };
@@ -75,7 +75,7 @@ class Transaction {
       id: json['id'] as int,
       subscription: json['subscription'] != null ? Subscription.fromJson(json['subscription']): null,
       state: TransactionState.values.byName(Casing.camelCase(json['state'])),
-      code: json['code'],
+      code: json['transaction_code'],
       mode: TransactionMode.values.byName(Casing.camelCase(json['mode'])),
       amount: double.parse(json['amount'])
     );

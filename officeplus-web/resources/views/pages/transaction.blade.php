@@ -30,6 +30,9 @@
                                         class="px-5 py-3 border-b-2 border-gray-200 bg-red-200 text-left text-xs font-semibold text-red-600 uppercase tracking-wider">
                                         Date Created
                                     </th>
+                                    <th
+                                        class="px-5 py-3 border-b-2 border-gray-200 bg-red-200 text-left text-xs font-semibold text-red-600 uppercase tracking-wider">
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -80,6 +83,22 @@
                                             <p class="text-gray-900 whitespace-no-wrap">
                                                 {{ $transaction->created_at }}
                                             </p>
+                                        </td>
+                                        <td class="px-5 py-5 border-b border-gray-200 bg-white text-right font-bold italic">
+                                            @if ($transaction->state->text() == 'PENDING')
+                                                <a href="#"
+                                                    onclick="updateTransaction('paid', {{$transaction->id}})"
+                                                    class="inline-block text-gray-500 hover:text-gray-700">
+                                                    <i class="fa-solid fa-check"></i>&nbsp;&nbsp;Confirm Payment
+                                                </a>
+                                            @endif
+                                            @if ($transaction->state->text() == 'PAID')
+                                                <a href="#"
+                                                    onclick="updateTransaction('refunded', {{$transaction->id}})"
+                                                    class="inline-block text-gray-500 hover:text-gray-700">
+                                                    <i class="fa-solid fa-rotate-left"></i> Refund
+                                                </a>
+                                            @endif
                                         </td>
                                     </tr>
                                 @empty

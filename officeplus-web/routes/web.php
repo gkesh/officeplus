@@ -71,6 +71,8 @@ Route::prefix('users')->group(function () {
 Route::prefix('transactions')->group(function () {
     Route::controller(TransactionController::class)->group(function () {
         Route::get('/', 'index')->middleware('auth:web');
+        Route::get('/{transactionId}/paid', 'setPaid')->middleware('auth:web');
+        Route::get('/{transactionId}/refunded', 'setRefunded')->middleware('auth:web');
     });
 });
 

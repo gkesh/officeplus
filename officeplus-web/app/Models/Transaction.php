@@ -13,17 +13,17 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 enum Mode: string implements Badged {
     use Enumifier;
 
-    case IPAYMU = 'IPAYMU';
+    case CASH = 'CASH';
+    case MIDTRANS = 'MIDTRANS';
     case CREDIT = 'CREDIT';
     case DEBIT = 'DEBIT';
-    case EMPLOYEE_CREDIT = 'EMPLOYEE_CREDIT';
 
     public function badge(): Badge {
         return match($this) {
-            Mode::IPAYMU => new Badge('blue', 'wallet'),
+            Mode::CASH => New Badge('green', 'money-bill'),
+            Mode::MIDTRANS => new Badge('blue', 'wallet'),
             Mode::CREDIT => new Badge('amber', 'credit-card'),
-            Mode::DEBIT => new Badge('green', 'credit-card'),
-            Mode::EMPLOYEE_CREDIT => new Badge('red', 'helmet-safety')
+            Mode::DEBIT => new Badge('red', 'credit-card')
         };
     }
 }
@@ -42,6 +42,15 @@ enum TransactionState: string implements Badged {
             TransactionState::PENDING => new Badge('blue', 'arrows-spin'),
             TransactionState::FAILED => new Badge('red', 'xmark'),
             TransactionState::REFUNDED => new Badge('amber', 'rotate-left')
+        };
+    }
+
+    public function text(): string {
+        return match($this) {
+            TransactionState::PAID => 'PAID',
+            TransactionState::PENDING => 'PENDING',
+            TransactionState::FAILED => 'FAILED',
+            TransactionState::REFUNDED => 'REFUNDED'
         };
     }
 }

@@ -13,31 +13,41 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
+        // Clearing locations from inactive subscriptions
         $schedule->call(function () {
             $oneHourAgo = now()->subHour();
 
             DB::table('subscriptions')
                 ->where('expiry_date', '<', $oneHourAgo)
                 ->update(['active' => 0]);
-        })->everyMinute();
 
-        $schedule->call(function () {
             DB::table('locations')
                 ->join('subscriptions', 'locations.id', '=', 'subscriptions.location_id')
+                ->join('transactions', 'subscriptions.id', '=', 'transactions.subscription_id')
                 ->where([
                     ['locations.state','<>', 'AVAILABLE'],
-                    ['subscriptions.active', '=', 0]
+                    ['subscriptions.active', '=', 0],
+                    ['transactions.state', '<>', 'PENDING']
                 ])
                 ->update(['locations.state' => 'AVAILABLE']);
         })->everyMinute();
 
-        // $schedule->call(function () {
-        //     $fiftenMinutesAgo = now()->subMinutes(15);
+        // Clearing OTP and unverified users
+        $schedule->call(function () {
+            $oneHourAgo = now()->subHour();
 
-        //     DB::table('registration_otp')
-        //         ->where('created_at', '<', $fiftenMinutesAgo)
-        //         ->delete();
-        // })->everyMinute();
+            DB::table('users')
+                ->whereNull('phone_verified_at')
+                ->where([
+                    ['type', '<>', 'ADMIN'],
+                    ['created_at', '<', $oneHourAgo]
+                ])
+                ->delete();
+
+            DB::table('registration_otp')
+                ->where('expires_at', '<', now())
+                ->delete();
+        })->everyMinute();
     }
 
     /**

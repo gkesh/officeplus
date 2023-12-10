@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->nullable();
             $table->string('phone')->unique();
-            $table->timestamp('phone_verified_at')->nullable();
+            $table->timestamp('phone_verified_at')->nullable()->default(null);
             $table->string('password');
             $table->enum('type', ['ADMIN', 'STAFF', 'MEMBER']);
             $table->string('profile')->nullable();

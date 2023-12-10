@@ -1,3 +1,5 @@
+/** Ipaymu Model
+
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart' as crypto;
@@ -40,3 +42,5 @@ class IPaymu {
     };
   }
 }
+
+*/

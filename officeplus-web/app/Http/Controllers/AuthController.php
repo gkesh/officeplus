@@ -46,73 +46,109 @@ class AuthController extends Controller
         $client->messages->create($recipients, ['from' => $twilio_number, 'body' => $message]);
     }
 
-    public function register(Request $request) {
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|between:2,100',
-            'email' => 'string|email|max:100',
-            'phone' => 'required|string|max:10',
-            'password' => 'required|string|min:8',
-            'type' => 'required|in:MEMBER,STAFF',
-        ]);
-
-        if($validator->fails()) {
-            return response()->json($validator->errors()->toJson(), 400);
-        }
-
-        $user = User::create([
-            'name' => $request->name,
-            'type' => $request->type,
-            'email'=> $request->email,
-            'phone' => $request->phone,
-            'password' => bcrypt($request->password),
-            'active' => true
-        ]);
-
-        // $otp = strval(mt_rand(10000000, 99999999));
+    private function generateOtp($userId) {
+        $otp = strval(mt_rand(10000000, 99999999));
+        $expiresAt = date_add(new \DateTime(), date_interval_create_from_date_string('15 minutes'));
 
         // Create OTP for verification
-        // DB::table('registration_otp')->insert([
-        //     'user_id' => $user->id,
-        //     'code' => $otp
-        // ]);
+        DB::table('registration_otp')->insert([
+            'user_id' => $userId,
+            'code' => $otp,
+            'expires_at' => $expiresAt,
+        ]);
 
-        // Call mobile API to send OTP here
-        // $this->sendMessage('Please use the following OTP for your officeplus account activation :'.$otp, $request->phone);
+        return $otp;
+    }
 
-        return response()->json([
-            'message' => 'User successfully registered',
-            'user' => $user
-        ], 201);
+    public function resendOtp(Request $request, String $userId) {
+        try {
+            $user = User::find($userId);
+
+            if (!$user) {
+                return response()->json(['error' => 'User not found, please retry signup!'], 404);
+            }
+
+            DB::table('registration_otp')->where([
+                ['user_id', '=', $userId]
+            ])->delete();
+
+            // Call mobile API to send OTP here
+            $otp = $this->generateOtp($user->id);
+            $this->sendMessage('Here is your new OTP for your officeplus account activation :'.$otp, $user->phone);
+        } catch (\Error $error) {
+            $message .= 'Failed to resend OTP ' . $error->getMessage();
+            return response()->json(['message' => $message], 500);
+        }
+    }
+
+    public function register(Request $request) {
+        try {
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|between:2,100',
+                'email' => 'string|email|max:100',
+                'phone' => 'required|string|max:10',
+                'password' => 'required|string|min:8',
+                'type' => 'required|in:MEMBER,STAFF',
+            ]);
+
+            if($validator->fails()) {
+                return response()->json($validator->errors()->toJson(), 400);
+            }
+
+            $user = User::create([
+                'name' => $request->name,
+                'type' => $request->type,
+                'email'=> $request->email,
+                'phone' => $request->phone,
+                'password' => bcrypt($request->password),
+                'active' => true
+            ]);
+
+            // Call mobile API to send OTP here
+            // $otp = $this->generateOtp($user->id);
+            // $this->sendMessage('Please use the following OTP for your officeplus account activation :'.$otp, $request->phone);
+
+            return response()->json([
+                'message' => 'User successfully registered',
+                'user' => $user
+            ], 201);
+        } catch (\Error $error) {
+            $message .= 'Failed to register user: ' . $error->getMessage();
+            return response()->json(['message' => $message], 500);
+        }
     }
 
     public function verify(Request $request, String $userId) {
-        // Verify Registration OTP
-        $user = User::find($userId);
+        try {
+            $user = User::find($userId);
 
-        if (!$user) {
-            return response()->json(['error' => 'User not found'], 404);
+            if (!$user) {
+                return response()->json(['error' => 'User not found'], 404);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'otp' => 'required|string|min:6',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json($validator->errors()->toJson(), 400);
+            }
+
+            if (DB::table('registration_otp')->where([
+                ['user_id', '=', $userId],
+                ['code', '=', $request->otp]
+            ])->exists()) {
+                $user->active = true;
+                $user->save();
+
+                return response()->json(['verified' => true], 200);
+            }
+
+            return response()->json(['verified' => false], 200);
+        } catch (\Error $error) {
+            $message .= 'Failed to verify user: ' . $error->getMessage();
+            return response()->json(['message' => $message], 500);
         }
-
-        $validator = Validator::make($request->all(), [
-            'otp' => 'required|string|min:6',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json($validator->errors()->toJson(), 400);
-        }
-
-        if (DB::table('registration_otp')->where([
-            ['user_id', '=', $userId],
-            ['code', '=', $request->otp]
-        ])->exists()) {
-            // Activating user
-            $user->active = true;
-            $user->save();
-
-            return response()->json(['verified' => true], 200);
-        }
-
-        return response()->json(['verified' => false], 200);
     }
 
     public function logout() {

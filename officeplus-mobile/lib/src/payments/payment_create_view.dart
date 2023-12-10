@@ -37,6 +37,12 @@ class PaymentCreateView extends StatefulWidget {
 
 class _PaymentCreateState extends State<PaymentCreateView> {
   final PaymentController paymentController = PaymentController(PaymentService());
+  bool _isSending = false;
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -220,27 +226,56 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                   ),
                 ),
 
-                CustomButton(onTap: () {
-                  paymentController.executeIPaymuPayment(widget.subscription).then((transaction) {
-                    Fluttertoast.showToast(
-                        msg: "Transaction completed successfully: ${transaction!.code}",
-                        backgroundColor: CustomColors.primary,
-                        textColor: Colors.white,
-                        fontSize: 14.0,
-                        gravity: ToastGravity.TOP
-                    );
+                _isSending ?
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 30.0),
+                      child: SizedBox(
+                        height: 40.0,
+                        width: 40.0,
+                        child: CircularProgressIndicator(
+                          color: CustomColors.primary,
+                        ),
+                      ),
+                    )
+                  ) :
+                  CustomButton(onTap: () {
+                    if (!_isSending) {
+                      setState(() {
+                        _isSending = true;
+                      });
 
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentSuccessView(transaction: transaction, settingsController: widget.settingsController, user: widget.user)));
-                  }).catchError((error) {
-                    Fluttertoast.showToast(
-                        msg: error.toString(),
-                        backgroundColor: CustomColors.primary,
-                        textColor: Colors.white,
-                        fontSize: 14.0,
-                        gravity: ToastGravity.TOP
-                    );
-                  });
-                }, text: "Confirm Payment")
+                      if (widget.transactionMode == TransactionMode.cash) {
+                        paymentController.executeCashPayment(widget.subscription).then((transaction) {
+                          Fluttertoast.showToast(
+                              msg: "Transaction completed successfully: ${transaction!.code}",
+                              backgroundColor: CustomColors.primary,
+                              textColor: Colors.white,
+                              fontSize: 14.0,
+                              gravity: ToastGravity.TOP
+                          );
+
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentSuccessView(transaction: transaction, settingsController: widget.settingsController, user: widget.user)));
+                        }).catchError((error) {
+                          Fluttertoast.showToast(
+                              msg: error.toString(),
+                              backgroundColor: CustomColors.primary,
+                              textColor: Colors.white,
+                              fontSize: 14.0,
+                              gravity: ToastGravity.TOP
+                          );
+                        });
+                      } else {
+                        Fluttertoast.showToast(
+                            msg: "Sorry, this payment method is not yet available. Please select another option!",
+                            backgroundColor: CustomColors.primary,
+                            textColor: Colors.white,
+                            fontSize: 14.0,
+                            gravity: ToastGravity.TOP
+                        );
+                      }
+                    }
+                  }, text: "Confirm Payment")
               ],
             ),
           ),
