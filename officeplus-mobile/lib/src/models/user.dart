@@ -47,7 +47,7 @@ class User {
     'email': email,
     'phone': phone,
     'type': type!.str,
-    'profile': profile,
+    'profile': profile ?? '',
     'password': password
   };
 

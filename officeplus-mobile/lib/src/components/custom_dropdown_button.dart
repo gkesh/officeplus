@@ -50,7 +50,12 @@ class CustomDropdownButton extends StatelessWidget {
             items: items.map((String item) {
               return DropdownMenuItem(
                   value: item.toUpperCase().replaceAll(" ", "_"),
-                  child: Text(item)
+                  child: Text(
+                      item,
+                    style: TextStyle(
+                      color: item == 'Cash' ? Colors.grey.shade900: Colors.grey.shade500
+                    ),
+                  )
               );
             }).toList(),
             onChanged: (String? value) {

@@ -67,7 +67,7 @@ class AuthService {
     final String token = (await storage.read(key: "token"))!;
     final response = await http.post(
       Uri.parse("${Routes.authApi}/refresh"),
-      headers:{
+      headers: {
         'Authorization': 'Bearer $token'
       }
     );
@@ -109,7 +109,7 @@ class AuthService {
     );
 
     if (response.statusCode == 201) {
-      final Map<String, dynamic> user = (jsonDecode(response.body) as Map<String, dynamic>)['user'];
+      final Map<String, dynamic> user = jsonDecode(response.body) as Map<String, dynamic>;
       return User.fromJson(user);
     } else {
       throw Exception('Failed to register user');
@@ -128,7 +128,7 @@ class AuthService {
 
   Future<bool?> verifyOtp(int id, String otp) async {
     final response = await http.post(
-      Uri.parse("${Routes.authApi}/verify/$id"),
+      Uri.parse("${Routes.authApi}/$id/verify"),
       body: {
         'otp': otp
       }
@@ -144,6 +144,17 @@ class AuthService {
     }
 
     return null;
+  }
+
+  Future<bool> resendOtp(int id) async {
+    final response = await http.get(Uri.parse("${Routes.authApi}/$id/resend"));
+
+    if (response.statusCode == 200) {
+      final Map<String, dynamic> data = jsonDecode(response.body) as Map<String, dynamic>;
+      return data['success'] as bool;
+    }
+
+    return false;
   }
 
   Future<Duration?> tokenExpiryDuration() async {

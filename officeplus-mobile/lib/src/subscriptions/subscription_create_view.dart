@@ -1,11 +1,13 @@
 import 'package:dart_casing/dart_casing.dart';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:officeplus/src/models/subscription.dart';
 import 'package:officeplus/src/models/transaction.dart';
 import 'package:officeplus/src/settings/settings_controller.dart';
 
 import '../models/user.dart';
 import '../payments/payment_create_view.dart';
+import '../theme.dart';
 import './subscription_scan_view.dart';
 
 import '../components/custom_button.dart';
@@ -117,6 +119,18 @@ class SubscriptionCreateView extends StatelessWidget {
                 ),
                 CustomButton(onTap: () {
                   int? duration = int.tryParse(durationController.text);
+
+                  if (duration == null) {
+                    Fluttertoast.showToast(
+                        msg: "Please enter number for duration",
+                        backgroundColor: CustomColors.primary,
+                        textColor: Colors.white,
+                        fontSize: 14.0,
+                        gravity: ToastGravity.TOP
+                    );
+                    return;
+                  }
+
                   DurationUnit durationUnit = DurationUnit.values.byName(Casing.camelCase(durationUnitController.text));
                   TransactionMode mode = TransactionMode.values.byName(Casing.camelCase(paymentTypeController.text));
 

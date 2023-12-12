@@ -26,7 +26,8 @@ Route::group([
     Route::controller(AuthController::class)->group(function () {
         Route::post('/login', 'login');
         Route::post('/register', 'register');
-        Route::post('/verify/{id}', 'verify');
+        Route::post('/{id}/verify', 'verify');
+        Route::post('/{id}/resend', 'resendOtp');
         Route::middleware('jwt.auth')->get('/profile', 'userProfile');
         Route::middleware('jwt.auth')->post('/logout', 'logout');
         Route::middleware('jwt.auth')->post('/refresh', 'refresh');

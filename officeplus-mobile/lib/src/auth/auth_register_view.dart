@@ -2,12 +2,12 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:officeplus/src/auth/auth_controller.dart';
+import 'package:officeplus/src/auth/auth_token_view.dart';
 import 'package:officeplus/src/components/custom_button.dart';
 import 'package:officeplus/src/components/custom_text_field.dart';
 import 'package:officeplus/src/settings/settings_controller.dart';
 import 'package:officeplus/src/theme.dart';
 
-import '../home/home_view.dart';
 import '../models/user.dart';
 
 class AuthRegisterView extends StatelessWidget {
@@ -140,25 +140,28 @@ class AuthRegisterView extends StatelessWidget {
                         );
 
                         authController.register(user).then((account) {
-                          authController.login(account.phone!, user.password!).then((auth) {
-                            Fluttertoast.showToast(
-                                msg: "Registered successfully, Logging in!",
-                                backgroundColor: Colors.black54,
-                                textColor: Colors.white,
-                                fontSize: 14.0,
-                                gravity: ToastGravity.TOP
-                            );
-                            Navigator.push(context, MaterialPageRoute(builder: (context) => HomeView(user: auth, settingsController: settingsController)));
-                          }).catchError((e) {
-                            Fluttertoast.showToast(
-                                msg: "Failed automatic login, please try again!",
-                                backgroundColor: CustomColors.primary,
-                                textColor: Colors.white,
-                                fontSize: 14.0,
-                                gravity: ToastGravity.TOP
-                            );
-                            Navigator.pop(context);
-                          });
+                          account.password = user.password;
+
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => AuthTokenView(user: account, authController: authController, settingsController: settingsController)));
+                          // authController.login(account.phone!, user.password!).then((auth) {
+                          //   Fluttertoast.showToast(
+                          //       msg: "Registered successfully, Logging in!",
+                          //       backgroundColor: Colors.black54,
+                          //       textColor: Colors.white,
+                          //       fontSize: 14.0,
+                          //       gravity: ToastGravity.TOP
+                          //   );
+                          //   Navigator.push(context, MaterialPageRoute(builder: (context) => HomeView(user: auth, settingsController: settingsController)));
+                          // }).catchError((e) {
+                          //   Fluttertoast.showToast(
+                          //       msg: "Failed automatic login, please try again!",
+                          //       backgroundColor: CustomColors.primary,
+                          //       textColor: Colors.white,
+                          //       fontSize: 14.0,
+                          //       gravity: ToastGravity.TOP
+                          //   );
+                          //   Navigator.pop(context);
+                          // });
                         }).catchError((e) {
                           Fluttertoast.showToast(
                               msg: "Failed to create account!",

@@ -1,6 +1,7 @@
 import 'package:dart_casing/dart_casing.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:intl/intl.dart';
 import 'package:officeplus/src/payments/payment_controller.dart';
 import 'package:officeplus/src/payments/payment_service.dart';
 import 'package:officeplus/src/payments/payment_success_view.dart';
@@ -38,6 +39,7 @@ class PaymentCreateView extends StatefulWidget {
 class _PaymentCreateState extends State<PaymentCreateView> {
   final PaymentController paymentController = PaymentController(PaymentService());
   bool _isSending = false;
+  final NumberFormat currencyForm = NumberFormat("###,###.0#", "en_US");
 
   @override
   void initState() {
@@ -113,7 +115,7 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                             child: Padding(
                               padding: EdgeInsets.all(18.0),
                               child: Text(
-                                "Rate",
+                                "Rate (Rp.)",
                                 style: TextStyle(
                                   fontSize: 14.0,
                                   fontWeight: FontWeight.w900,
@@ -161,11 +163,11 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                             child: Padding(
                               padding: const EdgeInsets.all(18.0),
                               child: Text(
-                                (
+                                currencyForm.format((
                                     widget.subscription.unit == DurationUnit.hour
                                         ? widget.subscription.location!.rateHourly
                                         : widget.subscription.location!.rateDaily
-                                ).toString(),
+                                )!.toInt()),
                                 style: const TextStyle(
                                     fontSize: 14.0
                                 ),
@@ -188,7 +190,7 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                                 child: Padding(
                                   padding: EdgeInsets.all(18.0),
                                   child: Text(
-                                    "Total",
+                                    "Total (Rp.)",
                                     style: TextStyle(
                                       fontSize: 14.0,
                                       fontWeight: FontWeight.w900
@@ -212,7 +214,7 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                               child: Padding(
                                 padding: const EdgeInsets.all(18.0),
                                 child: Text(
-                                  widget.subscription.total.toString(),
+                                  currencyForm.format(int.parse(widget.subscription.total.toStringAsFixed(0))),
                                   style: const TextStyle(
                                       fontSize: 14.0,
                                       fontWeight: FontWeight.w900

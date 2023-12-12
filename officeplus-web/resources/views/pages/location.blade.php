@@ -78,13 +78,13 @@
                                         <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                             @if($location->rate_hourly)
                                                 <p class="text-gray-900 whitespace-no-wrap">
-                                                    <small class="font-semibold">Rp.</small> {{ $location->rate_hourly }} <span class="text-gray-400 italic">/ per hour</span>
+                                                    <small class="font-semibold">Rp.</small> {{ number_format($location->rate_hourly)}} <span class="text-gray-400 italic">/ per hour</span>
                                                 </p>
                                             @endif
 
                                             @if ($location->rate_daily)
                                             <p class="text-gray-900 whitespace-no-wrap">
-                                                <small class="font-semibold">Rp.</small> {{ $location->rate_daily }} <span class="text-gray-400 italic">/ per day</span>
+                                                <small class="font-semibold">Rp.</small> {{ number_format($location->rate_daily) }} <span class="text-gray-400 italic">/ per day</span>
                                             </p>
                                             @endif
                                         </td>

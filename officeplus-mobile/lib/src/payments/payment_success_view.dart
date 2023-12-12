@@ -37,8 +37,8 @@ class PaymentSuccessView extends StatelessWidget {
             children: [
               const CustomNotice(
                 icon: Icons.sentiment_very_satisfied_outlined,
-                name: "Payment Successful!",
-                message: "Your payment via IPaymu was processed successfully and your subscription was activated!",
+                name: "Subscription Created!",
+                message: "Please go to your cashier to complete your payment and activate your subscription!",
               ),
               CustomButton(
                 text: "Finish",

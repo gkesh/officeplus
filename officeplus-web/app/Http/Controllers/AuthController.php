@@ -12,7 +12,7 @@ use Validator;
 class AuthController extends Controller
 {
     public function __construct() {
-        $this->middleware('auth:api', ['except' => ['login', 'register']]);
+        $this->middleware('auth:api', ['except' => ['login', 'register', 'verify', 'resendOtp']]);
     }
 
     public function login(Request $request) {
@@ -75,6 +75,7 @@ class AuthController extends Controller
             // Call mobile API to send OTP here
             $otp = $this->generateOtp($user->id);
             $this->sendMessage('Here is your new OTP for your officeplus account activation :'.$otp, $user->phone);
+            return response()->json(['message' => 'New OTP generated and sent', 'success' => true], 500);
         } catch (\Error $error) {
             $message .= 'Failed to resend OTP ' . $error->getMessage();
             return response()->json(['message' => $message], 500);
@@ -101,12 +102,13 @@ class AuthController extends Controller
                 'email'=> $request->email,
                 'phone' => $request->phone,
                 'password' => bcrypt($request->password),
-                'active' => true
+                'active' => true,
+                'profile' => 'profile_placeholder.png'
             ]);
 
             // Call mobile API to send OTP here
-            // $otp = $this->generateOtp($user->id);
-            // $this->sendMessage('Please use the following OTP for your officeplus account activation :'.$otp, $request->phone);
+            $otp = $this->generateOtp($user->id);
+            $this->sendMessage('Please use the following OTP for your officeplus account activation :'.$otp, getenv('TWILIO_COUNTRY_CODE').$request->phone);
 
             return response()->json([
                 'message' => 'User successfully registered',
