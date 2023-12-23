@@ -2,6 +2,7 @@ import 'package:dart_casing/dart_casing.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
+import 'package:officeplus/src/notifications.dart';
 import 'package:officeplus/src/payments/payment_controller.dart';
 import 'package:officeplus/src/payments/payment_service.dart';
 import 'package:officeplus/src/payments/payment_success_view.dart';
@@ -121,6 +122,7 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                                   fontWeight: FontWeight.w900,
                                   color: Colors.white
                                 ),
+                                textAlign: TextAlign.end,
                               )
                             )
                           )
@@ -167,10 +169,11 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                                     widget.subscription.unit == DurationUnit.hour
                                         ? widget.subscription.location!.rateHourly
                                         : widget.subscription.location!.rateDaily
-                                )!.toInt()),
+                                )).split(".")[0],
                                 style: const TextStyle(
-                                    fontSize: 14.0
+                                  fontSize: 14.0
                                 ),
+                                textAlign: TextAlign.end,
                               )
                             )
                           )
@@ -214,11 +217,12 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                               child: Padding(
                                 padding: const EdgeInsets.all(18.0),
                                 child: Text(
-                                  currencyForm.format(int.parse(widget.subscription.total.toStringAsFixed(0))),
+                                  currencyForm.format(widget.subscription.total).split(".")[0],
                                   style: const TextStyle(
                                       fontSize: 14.0,
                                       fontWeight: FontWeight.w900
                                   ),
+                                  textAlign: TextAlign.end,
                                 )
                               )
                             )
@@ -256,6 +260,22 @@ class _PaymentCreateState extends State<PaymentCreateView> {
                               fontSize: 14.0,
                               gravity: ToastGravity.TOP
                           );
+                          
+                          Duration notificationTriggerDuration = widget.subscription.unit! == DurationUnit.day ? Duration(days: widget.subscription.duration!): Duration(hours: widget.subscription.duration!); 
+                          Notifications().scheduleNotification(
+                            id: transaction.subscription!.id!,
+                            title: "Subscription expiring soon!",
+                            body: "Your subscription to ${widget.subscription.location!.title} is about to expire, please renew your subscription or prepare for checkout immediately",
+                            triggerDuration: notificationTriggerDuration
+                          ).then((value) {
+                            Fluttertoast.showToast(
+                                msg: "Notification for subscription expiry scheduled for ${DateTime.now().add(notificationTriggerDuration)}",
+                                backgroundColor: CustomColors.primary,
+                                textColor: Colors.white,
+                                fontSize: 14.0,
+                                gravity: ToastGravity.TOP
+                            );
+                          });
 
                           Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentSuccessView(transaction: transaction, settingsController: widget.settingsController, user: widget.user)));
                         }).catchError((error) {

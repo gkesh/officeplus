@@ -1,6 +1,6 @@
 class Routes {
   // Resource Endpoints
-  static const _serverUri = "http://192.168.10.116";
+  static const _serverUri = "http://192.168.18.155";
   static const _apiUri = "$_serverUri/api";
   static const locationApi = "$_apiUri/locations";
   static const subscriptionApi = "$_apiUri/subscriptions";

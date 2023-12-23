@@ -8,11 +8,13 @@ class HomeInvoiceItem extends StatelessWidget {
 
   const HomeInvoiceItem({
     super.key,
-    required this.invoice
+    required this.invoice,
   });
 
   @override
   Widget build(BuildContext context) {
+    final NumberFormat currencyForm = NumberFormat("###,###.0#", "en_US");
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -43,7 +45,7 @@ class HomeInvoiceItem extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(bottom: 5.0),
           child: Text(
-            'Rp. ${invoice.total!}',
+            'Rp. ${currencyForm.format(invoice.total).split(".")[0]}',
             style: TextStyle(
                 color: Colors.blueGrey.shade500,
                 fontWeight: FontWeight.w900,
