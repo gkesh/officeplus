@@ -25,7 +25,7 @@ enum DeviceType: string implements Badged {
 
     public function text(): string {
         return match($this) {
-            DeviceType::Light => 'Light',
+            DeviceType::LIGHT => 'Light',
             DeviceType::LOCK => 'Lock'
         };
     }
